@@ -16,7 +16,7 @@ TUNA-RUST는 투싼 NX4의 순정 내비·계기판과 콤마4, Jetson을 연동
 
 [![Mapbox 예시. 같은 170m 우회전에서 물음표가 있을 때는 경로가 짧고, 확인되면 오른쪽으로 이어집니다.](https://raw.githubusercontent.com/wiki/TUNAISGOD/openpilot/images/tuna/mapbox-turn.png)](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Mapbox)
 
-[**Mapbox 그림 9장으로 보는 회전·진출·합류·지하주차장**](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Mapbox) · [순정 내비 연동 설정](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Map)
+[**Mapbox 그림 10장으로 보는 회전·진출·합류·지하주차장**](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Mapbox) · [순정 내비 연동 설정](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Map)
 
 가상 도로 예시입니다. 순정 안내는 양쪽 모두 우회전입니다. 왼쪽은 어느 길로 꺾는지 확인 중이고, 오른쪽은 지도와 연결된 상태입니다.
 
@@ -35,11 +35,17 @@ TUNA-RUST는 투싼 NX4의 순정 내비·계기판과 콤마4, Jetson을 연동
 
 ## 최근 변경
 
-**2026년 12월 15일 · [배포판 `9e5fc9ee`](https://github.com/TUNAISGOD/openpilot/commit/9e5fc9ee6533de02503d22f811e4e6d0bb1d9427)**에서 순정 안내를 사용할 수 있는 조건과 회전 표시를 개선하고 Jetlink의 지연 원인을 확인할 수 있게 했습니다. 아래 그림은 가상 주행 예시입니다.
+**2026년 12월 15일 · [배포판 `888d17ac`](https://github.com/TUNAISGOD/openpilot/commit/888d17ac35d743bde59368a245d5531b0ecdbb47)**에서는 다음 회전 안내를 기다리는 중에도 진행 방향이 확인되면 당근웹 지도가 차가 가는 쪽을 위로 보여 줍니다. 멀리서 미리 받은 첫 회전도 교차로 근처에서 다시 확인합니다.
+
+[![같은 도로의 가상 예시. 왼쪽은 북쪽이 위인 위치 점, 오른쪽은 차가 진행하는 방향이 위인 화살표입니다.](https://raw.githubusercontent.com/wiki/TUNAISGOD/openpilot/images/tuna/mapbox-heading.png)](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Mapbox)
+
+[지도에서 물음표가 사라지는 조건](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Map) · [콤마4의 초록색 NOO와 주황색 테두리](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Display) · [모델 지도 확인 기록](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Logs)
+
+아래는 앞선 버전부터 표시하는 Jetlink 지연 안내의 가상 예시입니다.
 
 [![외부 모델 응답 지연이 주황색 Link delay로 나타난 콤마4 화면](https://raw.githubusercontent.com/wiki/TUNAISGOD/openpilot/images/tuna/c4-link-delay.png)](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Display)
 
-[Jetlink 지연 읽기](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Display) · [45초가 지나면 바뀌는 지도](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Mapbox) · [주차 후 수동 업데이트](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Updates) · [콤마4 실행 파일 묶음](https://github.com/TUNAISGOD/openpilot/releases/tag/tuna-c4-2c1a294d2521b3dc512bfa86aa35a904d9f98787)
+[Jetlink 지연 읽기](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Display) · [45초가 지나면 바뀌는 지도](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Mapbox) · [주차 후 수동 업데이트](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Updates) · [콤마4 실행 파일 묶음](https://github.com/TUNAISGOD/openpilot/releases/tag/tuna-c4-947247c4a31df837115bcd9f009ca602b14a3f92)
 
 **처음 전환할 때** 재부팅 중에도 인터넷을 연결해 두세요. 콤마4는 PC에서 미리 빌드한 실행 파일을 설치합니다. 기존 자산을 재사용하면 첫 전환은 당근웹 Git Pull부터 정상 화면까지 약 3~8분으로 예상합니다.
 

@@ -1,8 +1,8 @@
 # TUNA-RUST 기능별 위키
 
-<!-- tuna-source 9e5fc9ee6533de02503d22f811e4e6d0bb1d9427 -->
+<!-- tuna-source 888d17ac35d743bde59368a245d5531b0ecdbb47 -->
 
-[**콤마4 화면 예시와 NOO 색상**](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Display) · [**Mapbox 상황별 그림 9장**](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Mapbox) · [지도 설정](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Map) · [**주차 후 수동 Git Pull**](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Updates)
+[**콤마4 화면 예시와 NOO 색상**](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Display) · [**Mapbox 상황별 그림 10장**](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Mapbox) · [지도 설정](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Map) · [**주차 후 수동 Git Pull**](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Updates)
 
 [공개 브랜치](https://github.com/TUNAISGOD/openpilot/tree/TUNA-RUST) · [변경 이력](https://github.com/TUNAISGOD/openpilot/commits/TUNA-RUST) · [업데이트 방법](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Updates) · [한국어 설정 사전 259개](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Settings)
 
@@ -10,7 +10,18 @@
 
 ## 이번 버전의 변경점
 
-2026년 12월 15일 [배포판 `9e5fc9ee`](https://github.com/TUNAISGOD/openpilot/commit/9e5fc9ee6533de02503d22f811e4e6d0bb1d9427) 기준입니다. [콤마4 실행 파일 묶음](https://github.com/TUNAISGOD/openpilot/releases/tag/tuna-c4-2c1a294d2521b3dc512bfa86aa35a904d9f98787)은 [빌드 소스 `2c1a294d`](https://github.com/TUNAISGOD/openpilot/commit/2c1a294d2521b3dc512bfa86aa35a904d9f98787)에서 만들었습니다. 당근웹의 [수동 Git Pull](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Updates)을 사용하세요.
+2026년 12월 15일 [배포판 `888d17ac`](https://github.com/TUNAISGOD/openpilot/commit/888d17ac35d743bde59368a245d5531b0ecdbb47) 기준입니다. [콤마4 실행 파일 묶음](https://github.com/TUNAISGOD/openpilot/releases/tag/tuna-c4-947247c4a31df837115bcd9f009ca602b14a3f92)은 [빌드 소스 `947247c4`](https://github.com/TUNAISGOD/openpilot/commit/947247c4a31df837115bcd9f009ca602b14a3f92)에서 만들었습니다. 당근웹의 [수동 Git Pull](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Updates)을 사용하세요.
+
+| 기능 | 확인할 수 있는 변화 |
+|---|---|
+| [당근웹 진행 방향](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Mapbox) | 순정 안내를 기다리거나 안내가 만료돼도 방향을 알면 차량 앞쪽이 위로 보입니다. 방향을 모르면 점으로 표시합니다. |
+| [먼 곳에서 받은 첫 회전](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Map) | 순정 경로가 유지되면 225m 이내에서 첫 회전을 다시 확인합니다. 갈림길이나 유턴이 모호하면 물음표를 유지합니다. |
+| [콤마4 NOO](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Display) | 화면 표시와 별도로 두 번의 차량 위치와 같은 교차로를 대조한 뒤 모델에 지도를 전달합니다. |
+| [확인 기록](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Logs) | 첫 회전 검토 중과 지도 생성 성공을 구분합니다. |
+
+수동 업데이트 후 당근웹을 새로고침하세요. 별도 설정은 추가하지 않았습니다. 기존 투싼 DBC·CAN 해석과 감속 목표, Jetlink 경고 및 조향 설정은 그대로입니다. 공개 전 PC에서 이전 버전의 주행 기록을 재생하고 ARM64 설치를 점검했습니다. 새 버전의 실차 동작은 아직 확인하지 않았습니다.
+
+### 앞선 배포판 `9e5fc9ee`에서 이어지는 기능
 
 | 기능 | 확인할 수 있는 변화 |
 |---|---|
@@ -23,7 +34,7 @@
 | [79 · USB 안정성](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Jetson) | 주 요청을 먼저 처리하고 CCNC는 한 건씩 전송합니다. 보조 응답이 밀리면 보조 전송을 보류합니다. |
 | [80 · 콤마4 지연 표시](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Display) | 최근 상태에 따라 주황색 `Link delay`와 `Link unstable`이 보입니다. |
 
-투싼 DBC·CAN 해석과 선행차 제동 로직은 유지했습니다. 순정 계기판 신호등 테두리는 검증 전이라 포함하지 않았습니다. 실제 차에서 USB 지연과 이번 버전의 화면·부팅은 아직 확인하지 않았습니다.
+투싼 DBC·CAN 해석과 선행차 제동 로직은 유지했습니다. 순정 계기판 신호등 테두리는 검증 전이라 포함하지 않았습니다. 주행 중 연결 상태와 모델 입력 여부는 각각 확인해야 합니다.
 
 ## 이전 버전의 변경점
 
@@ -57,6 +68,8 @@
 |---|---|
 | 설정 이름을 보고 어떤 기능인지 알고 싶어요 | [메뉴별 한국어 설명과 설정 키](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Settings) |
 | 새 버전이 있어도 주차한 뒤 직접 받고 싶어요 | [처음 연결할 때와 다음 업데이트의 차이](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Updates) |
+| 순정 안내를 기다리는데 지도가 북쪽을 향해요 | [진행 방향과 위치 점](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Map) |
+| 멀리서 받은 첫 회전 때 NOO가 켜지나요? | [두 번의 위치 확인과 NOO 조건](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Jetson) |
 | 지도에 `? TURN > 170 M`이 계속 떠요 | [회전 방향, 물음표, 남은 거리 읽는 법](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Map) |
 | 분기 앞에서 경로선이 끊기거나 직진선이 짧아요 | [지도 탐색 거리와 회전 후 경로 유지](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Map) |
 | 순정 내비와 지도가 일치했는데 감속하지 않았어요 | [표시와 속도 제어의 조건](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Driving) |

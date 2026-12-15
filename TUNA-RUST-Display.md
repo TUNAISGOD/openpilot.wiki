@@ -66,6 +66,18 @@
 
 **초록색 NOO만으로 자동회전이나 감속 여부를 판단할 수 없습니다.** [속도 제어 조건](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Driving)과 [당근웹의 지도 표시 조건](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Map)은 각각 다릅니다.
 
+### 순정 안내 중 NOO를 비교해 보세요
+
+아래는 **콤마4 본체 가상 예시**입니다. 오른쪽 위 JetSON 정보와 오른쪽 아래 운전자 모니터링 영상 사이에 있는 NOO를 확인하세요.
+
+| 안내 중 모델 지도가 유효하지 않은 예 | 모델에 전달할 지도가 확인된 예 |
+|---|---|
+| ![가상 콤마4 화면. JetSON 정보 아래 NOO가 주황색 테두리로 표시됩니다.](https://raw.githubusercontent.com/wiki/TUNAISGOD/openpilot/images/tuna/c4-approach-wait.png) | ![가상 콤마4 화면. 같은 위치의 NOO가 초록색 바탕으로 표시됩니다.](https://raw.githubusercontent.com/wiki/TUNAISGOD/openpilot/images/tuna/c4-approach-map.png) |
+
+오른쪽처럼 초록색이 되려면 실제로 유효한 모델용 지도가 있어야 합니다. 첫 회전을 멀리서만 수신했다면 차량 위치가 두 번 바뀌는 동안 같은 교차로인지 따로 확인합니다. 위치를 놓치거나 운전자가 페달을 밟으면 이 방식의 입력을 중단합니다. 대기 중에는 안내 상태에 따라 흰 테두리도 보일 수 있습니다.
+
+[당근웹에 화살표만 보이는 경우](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Mapbox) · [첫 회전에서 NOO가 잠깐만 보이는 이유](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Jetson)
+
 ## 4. JetSON 패널의 지연 표시
 
 두 그림은 **콤마4 본체 가상 예시**입니다. 오른쪽 위의 두 번째 줄을 보세요. 패널의 주황색은 외부 모델의 응답 지연입니다. NOO 배지나 도로 신호등과는 별개입니다.
@@ -103,7 +115,7 @@
 
 ## 6. TURN, RAMP, MERGE는 어디에 표시될까요?
 
-[**당근웹 Mapbox 예시 9장 보기**](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Mapbox)에서 실제 표시 문구와 회색 경로선의 변화를 나란히 확인할 수 있습니다.
+[**당근웹 Mapbox 예시 10장 보기**](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Mapbox)에서 실제 표시 문구와 회색 경로선의 변화를 나란히 확인할 수 있습니다.
 
 콤마4 속도 패널의 `FORK`·`MERGE`는 순정 안내 신호를 읽습니다. **당근웹 → 주행 화면 → 영역 2 → Mapbox** 또는 **내비게이션** 페이지에서는 실제 도로 연결과 차량 위치도 함께 확인합니다. 두 곳의 문구와 표시 시점은 서로 다를 수 있습니다.
 
