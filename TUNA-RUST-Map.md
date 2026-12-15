@@ -2,6 +2,10 @@
 
 [위키 홈](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST) · [감속 조건](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Driving) · [NOO 배지](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Jetson)
 
+[![당근웹 Mapbox 예시. 흰 도로 위 회색 경로와 좌회전 안내, 차량 화살표를 번호로 설명합니다.](https://raw.githubusercontent.com/wiki/TUNAISGOD/openpilot/images/tuna/mapbox-guide.png)](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Mapbox)
+
+[**Mapbox 예시 8장 자세히 보기**](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Mapbox)에서 가상 교차로의 물음표, 우회전 전후, 진출과 합류, 터널과 지하주차장 위치 표시를 비교할 수 있습니다.
+
 ## 처음 사용할 때
 
 1. 정차한 상태에서 당근 설정의 **주행 제어 → 속도·감속 → 커브·턴 → vNAVI 경로주행**을 확인합니다. 설정 키는 `VehicleNaviRouteDrive`이며 기본값은 꺼짐입니다.

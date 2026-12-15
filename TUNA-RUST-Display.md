@@ -64,6 +64,8 @@
 
 ## 5. TURN, RAMP, MERGE는 어디에 표시될까요?
 
+[**당근웹 Mapbox 예시 8장 보기**](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Mapbox)에서 실제 표시 문구와 회색 경로선의 변화를 나란히 확인할 수 있습니다.
+
 콤마4 기본 주행 화면의 NOO 자리에서는 위의 세 가지 색상을 확인합니다. 회전 방향과 거리는 **당근웹 → 주행 화면 → 영역 2 → Mapbox** 또는 **내비게이션** 페이지에서 확인하세요.
 
 | 당근웹 지도 예시 | 의미 |

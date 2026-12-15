@@ -10,7 +10,15 @@ TUNA-RUST는 투싼 NX4의 순정 내비·계기판과 콤마4, Jetson을 연동
 
 [**콤마4 예시 화면 전체 보기**](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Display) · [V8과 T6w5 전환](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Jetson) · [당근웹 지도 표시](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Map)
 
-위 그림은 가상 배경과 예시 수치로 구성했습니다. 오른쪽 위 첫 줄은 Jetson, 세 번째 줄은 콤마4의 상태입니다. 지도에 보이는 `TURN`과 `RAMP`는 당근웹에서 확인하세요.
+위 그림은 가상 배경과 예시 수치로 구성했습니다. 오른쪽 위 첫 줄은 Jetson, 세 번째 줄은 콤마4의 상태입니다.
+
+## 당근웹의 Mapbox 화면이 궁금하신가요?
+
+[![Mapbox 예시. 같은 170m 우회전에서 물음표가 있을 때는 경로가 짧고, 확인되면 오른쪽으로 이어집니다.](https://raw.githubusercontent.com/wiki/TUNAISGOD/openpilot/images/tuna/mapbox-turn.png)](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Mapbox)
+
+[**Mapbox 그림 8장으로 보는 회전·진출·합류·지하주차장**](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Mapbox) · [순정 내비 연동 설정](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Map)
+
+가상 도로 예시입니다. 순정 안내는 양쪽 모두 우회전입니다. 왼쪽은 어느 길로 꺾는지 확인 중이고, 오른쪽은 지도와 연결된 상태입니다.
 
 ## 무엇을 확인하고 싶으신가요?
 
