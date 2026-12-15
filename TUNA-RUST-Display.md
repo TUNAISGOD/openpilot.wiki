@@ -66,13 +66,23 @@
 
 **초록색 NOO만으로 자동회전이나 감속 여부를 판단할 수 없습니다.** [속도 제어 조건](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Driving)과 [당근웹의 지도 표시 조건](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Map)은 각각 다릅니다.
 
-## 4. 숫자가 사라지거나 빨갛게 보이면
+## 4. JetSON 패널의 지연 표시
+
+두 그림은 **콤마4 본체 가상 예시**입니다. 오른쪽 위의 두 번째 줄을 보세요. 패널의 주황색은 외부 모델의 응답 지연입니다. NOO 배지나 도로 신호등과는 별개입니다.
+
+| 한 프레임이 50ms를 넘은 예 | 연속으로 50ms를 넘은 예 |
+|---|---|
+| ![T6w5 주황색 테두리와 Link delay 53ms](https://raw.githubusercontent.com/wiki/TUNAISGOD/openpilot/images/tuna/c4-link-delay.png) | ![N16 v8 주황색 테두리와 Link unstable 61ms](https://raw.githubusercontent.com/wiki/TUNAISGOD/openpilot/images/tuna/c4-link-unstable.png) |
+
+`Link delay`와 `Link unstable`은 두 모델 모두에서 나타날 수 있습니다. 같은 모델과 연결에서 최근 2초 이내에 확인한 상태만 표시합니다. 이미 연결 오류가 발생한 경우 오류 표시가 우선합니다. 급작스러운 단절은 사전 표시 없이 발생할 수 있습니다. 수동 조작 경고가 뜨면 즉시 직접 운전하고 주차한 뒤 [진단 기록](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Logs)을 확인하세요.
+
+### 숫자가 사라지거나 빨갛게 보이면
 
 | 표시 예시 | 의미 |
 |---|---|
 | `Latency -- ms` | 해당 모델의 새 프레임을 아직 확인하지 못했거나 측정값이 없습니다. 0ms라는 뜻은 아닙니다. |
 | 초록색 `Latency 37.7 ms` | 이번 프레임의 실행 시간이 50ms 이하입니다. |
-| 빨간색 `Latency 52.6 ms` 또는 `Latency >50 ms` | 표시 기준인 50ms를 넘었습니다. 계속 반복되면 주차 후 연결 상태와 온도를 확인합니다. |
+| 빨간색 `Latency 52.6 ms` 또는 `Latency >50 ms` | 50ms를 넘었으나 최신 지연 상태를 따로 표시할 수 없는 경우입니다. 계속 반복되면 주차 후 연결 상태와 온도를 확인합니다. |
 | `jetSON WAIT` · `jetSON RETRY` | 호스트와 연결 중이거나 재연결을 시도하고 있습니다. |
 | `jetSON DATA?` | 연결 준비 후 상태 정보가 오래됐거나 최신 상태를 확인하지 못했습니다. |
 | `jetSON HOT` · `jetSON ERROR` | 호스트가 경고 또는 오류를 보고했습니다. 주차 후 당근웹의 Jetson 상태와 [진단 로그](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Logs)를 확인합니다. |
@@ -93,7 +103,7 @@
 
 ## 6. TURN, RAMP, MERGE는 어디에 표시될까요?
 
-[**당근웹 Mapbox 예시 8장 보기**](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Mapbox)에서 실제 표시 문구와 회색 경로선의 변화를 나란히 확인할 수 있습니다.
+[**당근웹 Mapbox 예시 9장 보기**](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Mapbox)에서 실제 표시 문구와 회색 경로선의 변화를 나란히 확인할 수 있습니다.
 
 콤마4 속도 패널의 `FORK`·`MERGE`는 순정 안내 신호를 읽습니다. **당근웹 → 주행 화면 → 영역 2 → Mapbox** 또는 **내비게이션** 페이지에서는 실제 도로 연결과 차량 위치도 함께 확인합니다. 두 곳의 문구와 표시 시점은 서로 다를 수 있습니다.
 

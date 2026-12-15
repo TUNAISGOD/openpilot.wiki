@@ -1,8 +1,8 @@
 # TUNA-RUST 기능별 위키
 
-<!-- tuna-source 97b63e3de9da4896b5a83f9a925543350a0c7923 -->
+<!-- tuna-source 9e5fc9ee6533de02503d22f811e4e6d0bb1d9427 -->
 
-[**콤마4 화면 예시와 NOO 색상**](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Display) · [**Mapbox 상황별 그림 8장**](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Mapbox) · [지도 설정](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Map) · [**주차 후 수동 Git Pull**](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Updates)
+[**콤마4 화면 예시와 NOO 색상**](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Display) · [**Mapbox 상황별 그림 9장**](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Mapbox) · [지도 설정](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Map) · [**주차 후 수동 Git Pull**](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Updates)
 
 [공개 브랜치](https://github.com/TUNAISGOD/openpilot/tree/TUNA-RUST) · [변경 이력](https://github.com/TUNAISGOD/openpilot/commits/TUNA-RUST) · [업데이트 방법](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Updates) · [한국어 설정 사전 259개](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Settings)
 
@@ -10,7 +10,22 @@
 
 ## 이번 버전의 변경점
 
-한국어 안내 기준은 [2026년 12월 15일 · `97b63e3d`](https://github.com/TUNAISGOD/openpilot/commit/97b63e3de9da4896b5a83f9a925543350a0c7923)입니다. [기능 변경 커밋](https://github.com/TUNAISGOD/openpilot/commit/c00cb54ba927881c0238e151d66f740736f8ddcc)에 이어 업데이트 예상 시간을 읽기 쉽게 고쳤습니다. 주차 후 당근웹에서 [수동 Git Pull](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Updates)을 실행하고 재부팅 후 기기에서 받은 버전과 빌드된 버전이 일치하는지 확인하세요.
+2026년 12월 15일 [배포판 `9e5fc9ee`](https://github.com/TUNAISGOD/openpilot/commit/9e5fc9ee6533de02503d22f811e4e6d0bb1d9427) 기준입니다. [콤마4 실행 파일 묶음](https://github.com/TUNAISGOD/openpilot/releases/tag/tuna-c4-2c1a294d2521b3dc512bfa86aa35a904d9f98787)은 [빌드 소스 `2c1a294d`](https://github.com/TUNAISGOD/openpilot/commit/2c1a294d2521b3dc512bfa86aa35a904d9f98787)에서 만들었습니다. 당근웹의 [수동 Git Pull](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Updates)을 사용하세요.
+
+| 기능 | 확인할 수 있는 변화 |
+|---|---|
+| [순정 안내와 NOO](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Jetson) | 외부에서 제한속도만 전할 때 순정 경로를 모델 지도로 사용할 수 있습니다. |
+| [완만한 회전](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Map) | 35~45도 사이의 완만한 길도 직진로와 구별되고 거리가 맞으면 연결합니다. |
+| [연속 회전](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Map) | 반대 방향의 다음 후보도 같은 경로에서 반복 확인되면 앞 회전 통과 후 검토합니다. |
+| [선택 정보 만료](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Mapbox) | 45초 뒤 회전 안내는 지우고 위치가 맞을 때만 접근선을 잠시 남깁니다. |
+| [77 · 지연 기록](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Logs) | 주 모델과 USB의 단계별 시간을 콤마4에 임시 기록합니다. |
+| [78 · 동시 통신](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Jetson) | T6w5와 CCNC의 응답이 섞여도 주 응답으로 잘못 쓰지 않는지 시험했습니다. |
+| [79 · USB 안정성](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Jetson) | 주 요청을 먼저 처리하고 CCNC는 한 건씩 전송합니다. 보조 응답이 밀리면 보조 전송을 보류합니다. |
+| [80 · 콤마4 지연 표시](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Display) | 최근 상태에 따라 주황색 `Link delay`와 `Link unstable`이 보입니다. |
+
+투싼 DBC·CAN 해석과 선행차 제동 로직은 유지했습니다. 순정 계기판 신호등 테두리는 검증 전이라 포함하지 않았습니다. 실제 차에서 USB 지연과 이번 버전의 화면·부팅은 아직 확인하지 않았습니다.
+
+## 이전 버전의 변경점
 
 | 번호 | 무엇이 달라졌나요? |
 |---|---|
@@ -25,7 +40,7 @@
 
 투싼 NX4의 DBC와 CAN 신호 해석, 속도·조향 제어 조건은 그대로입니다. 39번 정지 판단 변경은 제외했습니다. 이 버전은 PC에서 빌드와 회귀 시험을 마쳤으며 화면 그림은 가상 예시입니다.
 
-## 직전 배포에서 이어지는 기능
+## 앞선 배포에서 이어지는 기능
 
 | 어디에서 | 무엇이 달라졌나요? |
 |---|---|
@@ -74,6 +89,9 @@
 | 37 | 주행 중 콤마4 본체의 업데이트 버튼 비활성화 | [업데이트 방법과 예상 시간](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Updates) |
 | 38 | 차로변경 첫 음성 안내 후 남은 카운트다운 재생 | [차로변경 안내](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Driving) |
 | 67 | 콤마4 주행 화면을 그리는 시간과 CPU 사용 시간 기록 | [렌더링 진단](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Logs) |
+| 순정 안내 4건 | 제한속도 단독 메시지 구별, 완만한 회전과 연속 회전 표시, 안내 만료 시 접근선 정리 | [지도 표시](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Map) · [NOO](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Jetson) |
+| 77~80 | Jetlink 구간별 지연 기록, 주행 모델과 보조 통신의 우선순위 및 콤마4 지연 표시 | [Jetson 연결](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Jetson) · [진단 기록](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Logs) |
+| 배포 | 콤마4용 ARM64 실행 파일을 PC에서 빌드하고 수동 업데이트 때 무결성 확인 | [설치와 복구](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Updates) |
 | 번호 외 | Jetson USB의 V8·T6w5 선택, 콤마4 모델명과 NOO 배지, 당근비전 | [모델과 화면](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Jetson) |
 
 ## 적용 범위

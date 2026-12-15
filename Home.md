@@ -16,7 +16,7 @@ TUNA-RUST는 투싼 NX4의 순정 내비·계기판과 콤마4, Jetson을 연동
 
 [![Mapbox 예시. 같은 170m 우회전에서 물음표가 있을 때는 경로가 짧고, 확인되면 오른쪽으로 이어집니다.](https://raw.githubusercontent.com/wiki/TUNAISGOD/openpilot/images/tuna/mapbox-turn.png)](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Mapbox)
 
-[**Mapbox 그림 8장으로 보는 회전·진출·합류·지하주차장**](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Mapbox) · [순정 내비 연동 설정](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Map)
+[**Mapbox 그림 9장으로 보는 회전·진출·합류·지하주차장**](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Mapbox) · [순정 내비 연동 설정](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Map)
 
 가상 도로 예시입니다. 순정 안내는 양쪽 모두 우회전입니다. 왼쪽은 어느 길로 꺾는지 확인 중이고, 오른쪽은 지도와 연결된 상태입니다.
 
@@ -35,9 +35,19 @@ TUNA-RUST는 투싼 NX4의 순정 내비·계기판과 콤마4, Jetson을 연동
 
 ## 최근 변경
 
-[2026년 12월 15일 · `97b63e3d`](https://github.com/TUNAISGOD/openpilot/commit/97b63e3de9da4896b5a83f9a925543350a0c7923)에는 지도 재연결·빈 타일 복구, 물음표 안내 진단, 분기·합류와 속도 표시, 콤마4 본체 업데이트 제한, 차로변경 음성과 화면 렌더링 진단이 포함됩니다. [8가지 변경 사항](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST)과 [주차 후 수동 Git Pull 방법과 예상 시간](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Updates)을 확인하세요.
+**2026년 12월 15일 · [배포판 `9e5fc9ee`](https://github.com/TUNAISGOD/openpilot/commit/9e5fc9ee6533de02503d22f811e4e6d0bb1d9427)**에서 순정 안내를 사용할 수 있는 조건과 회전 표시를 개선하고 Jetlink의 지연 원인을 확인할 수 있게 했습니다. 아래 그림은 가상 주행 예시입니다.
 
-[직전 배포분](https://github.com/TUNAISGOD/openpilot/commit/1823b5d009d62c319ef90ebfa299c9436daf1fce)의 수동 Git Pull, 차량 위치를 활용한 지도 표시, 회전 후 최대 500m 연장과 램프 안내, 자동 로그 업로드 중단도 유지합니다.
+[![외부 모델 응답 지연이 주황색 Link delay로 나타난 콤마4 화면](https://raw.githubusercontent.com/wiki/TUNAISGOD/openpilot/images/tuna/c4-link-delay.png)](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Display)
+
+[Jetlink 지연 읽기](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Display) · [45초가 지나면 바뀌는 지도](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Mapbox) · [주차 후 수동 업데이트](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Updates) · [콤마4 실행 파일 묶음](https://github.com/TUNAISGOD/openpilot/releases/tag/tuna-c4-2c1a294d2521b3dc512bfa86aa35a904d9f98787)
+
+**처음 전환할 때** 재부팅 중에도 인터넷을 연결해 두세요. 콤마4는 PC에서 미리 빌드한 실행 파일을 설치합니다. 기존 자산을 재사용하면 첫 전환은 당근웹 Git Pull부터 정상 화면까지 약 3~8분으로 예상합니다.
+
+### 이전 버전
+
+[2026년 12월 15일 · `97b63e3d`](https://github.com/TUNAISGOD/openpilot/commit/97b63e3de9da4896b5a83f9a925543350a0c7923)에는 지도 재연결·빈 타일 복구, 물음표 안내 진단, 분기·합류와 속도 표시, 콤마4 본체 업데이트 제한, 차로변경 음성과 화면 렌더링 진단이 포함됩니다. [기능별 안내](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST)과 [주차 후 수동 Git Pull 방법과 예상 시간](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Updates)을 확인하세요.
+
+[앞선 배포분](https://github.com/TUNAISGOD/openpilot/commit/1823b5d009d62c319ef90ebfa299c9436daf1fce)의 수동 Git Pull, 차량 위치를 활용한 지도 표시, 회전 후 최대 500m 연장과 램프 안내, 자동 로그 업로드 중단도 유지합니다.
 
 [TUNA-RUST 변경 이력](https://github.com/TUNAISGOD/openpilot/commits/TUNA-RUST)에서 배포된 커밋을 확인할 수 있습니다. 이전 버전의 설명은 그 커밋의 `docs/TUNA-RUST` 폴더에서 확인하세요.
 
