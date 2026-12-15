@@ -2,6 +2,8 @@
 
 [위키 홈](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST) · [순정 내비와 Mapbox](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Map) · [수동 업데이트](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Updates)
 
+[**콤마4에서 T6w5와 V8이 보이는 모습 비교**](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Display)
+
 ## V8과 T6w5 선택
 
 1. 주차 후 당근웹 도구에서 **외부 주행 모델 → Jetson Orin USB**를 확인합니다.
@@ -17,11 +19,13 @@
 | T6w5 선택 불가 | USB 호스트 종류와 지원 기능, T6w5 엔진 캐시, 응답 시간과 모델 규격을 확인합니다. 준비되지 않은 엔진은 선택할 수 없습니다. |
 | 내부 모델에 CD210 등 다른 이름이 표시됨 | 콤마 내부 모델과 Jetson 모델은 별도로 관리합니다. 외부 모델 선택이 내부 모델을 교체하지 않습니다. |
 
-모델명 옆의 온도, CPU 사용률과 지연은 Jetson 상태를 보여 줍니다. 연결이 준비된 상태에서도 이름이 표시될 수 있습니다. 모델명 색만으로 특정 프레임이 실제 제어에 사용됐다고 판정할 수 없습니다.
+첫 줄은 Jetson 모델명과 온도입니다. 두 번째 줄의 `Latency`는 주행 프레임의 실행 시간입니다. 세 번째 줄의 `COMMA` 온도와 `CPU` 사용률은 모두 콤마4의 값입니다. 연결이 준비된 상태에서도 이름이 표시될 수 있어, 모델명 색만으로 특정 프레임의 제어 사용 여부를 판단할 수 없습니다.
 
 ## NOO 표시
 
-콤마3·4 주행 화면과 당근비전에서 내비 지도 입력 상태를 확인할 수 있습니다. 콤마4에서는 Jetson 정보·도로명 아래에 배지가 놓입니다.
+콤마3·4 주행 화면과 당근비전에서 내비 지도 입력 상태를 확인할 수 있습니다. 콤마4에서는 주로 오른쪽 위에 표시됩니다. Jetson 패널과 디버그 정보가 있으면 그 아래에 표시합니다.
+
+![NOO 상태별 예시. 초록은 지도 입력 확인, 흰색은 경로 대기, 주황은 지도 입력 확인 필요](https://raw.githubusercontent.com/wiki/TUNAISGOD/openpilot/images/tuna/c4-noo.png)
 
 | 표시 | 의미 |
 |---|---|

@@ -1,8 +1,25 @@
 # TUNA-RUST 기능별 위키
 
+<!-- tuna-source 1823b5d009d62c319ef90ebfa299c9436daf1fce -->
+
+[**콤마4 화면 예시와 NOO 색상**](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Display) · [**당근웹에서 지도 보기**](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Map) · [**주차 후 수동 Git Pull**](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Updates)
+
 [공개 브랜치](https://github.com/TUNAISGOD/openpilot/tree/TUNA-RUST) · [변경 이력](https://github.com/TUNAISGOD/openpilot/commits/TUNA-RUST) · [업데이트 방법](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Updates) · [한국어 설정 사전 259개](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Settings)
 
 투싼 NX4 HEV PE, 콤마4, USB로 연결한 Jetson Orin Nano Super 조합을 중심으로 정리한 개인 배포판입니다. 다른 차량에서는 순정 내비 신호, 계기판 옵션과 사용할 수 있는 기능이 다릅니다. 이 브랜치의 기능은 운전자 보조용입니다. 화면 표시를 근거로 차량이 스스로 회전하거나 감속할 것으로 판단하지 마세요.
+
+## 이번 버전의 변경점
+
+한국어 안내 기준은 [2026년 12월 15일 · `1823b5d0`](https://github.com/TUNAISGOD/openpilot/commit/1823b5d009d62c319ef90ebfa299c9436daf1fce)입니다. 먼저 기기에서 받은 버전과 [빌드된 버전](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Updates)이 일치하는지 확인하세요.
+
+| 어디에서 | 무엇이 달라졌나요? |
+|---|---|
+| [당근웹 업데이트](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Updates) | 저장 이력이 짧은 기기도 지정한 원격 브랜치만 확인합니다. 현재 커밋에서 이어지는 변경만 수동으로 받습니다. |
+| [터널과 지하주차장](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Map) | 콤마 위치가 끊기면 유효한 차량 좌표로 지도를 표시합니다. 방향이 없으면 북쪽을 위로 두고 점만 표시합니다. |
+| [경로 표시](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Map) | 지도가 차를 따라 부드럽게 움직입니다. 확인된 회전 뒤에는 최대 500m까지 선이 이어지고, 새 분기가 불명확하면 일찍 끊깁니다. |
+| [진출과 합류](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Map) | 조건이 맞으면 `EXIT`, `RAMP`, `MERGE` 순서로 보입니다. 불확실한 안내는 물음표를 유지합니다. |
+| [모델용 지도](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Jetson) | 처리 시간이 짧으면 약 250ms 간격으로 갱신합니다. 500ms 이상 지난 지도는 사용하지 않습니다. |
+| [주행 로그와 영상](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Logs) | 자동 외부 전송을 중단합니다. 기기 기록, 직접 선택한 전송과 다운로드는 유지됩니다. |
 
 ## 지금 확인하려는 것은 무엇인가요?
 
@@ -43,4 +60,4 @@
 - 05·06의 미확정 신호는 21~25에서 분석합니다. 14·15의 후측방 레이더 연구 결과로 자동 조향을 추가하지 않았습니다.
 - 13번 자동추월·자동복귀와 20번 Google Drive·Road Viewer 자동 업로드는 보류 상태입니다.
 - 21~25와 26-7은 PC에서 기록을 분석합니다. 검증 결과를 차량에 보내 속도나 조향을 변경하지 않습니다.
-- 터널에서 차량 좌표로 지도를 복구하는 추가 패치, 부드러운 지도 추종 시안, 별도 `RAMP`·`MERGE` 문구와 국내 지도 전환은 이 배포본에 포함되지 않습니다.
+- 국내 지도 제공처의 데이터를 모델에 넣는 작업은 보류 중입니다. 차량 GPS 보조 표시와 500m 연장은 화면용이며, 모델용 256×256 지도에는 별도 기준을 적용합니다.

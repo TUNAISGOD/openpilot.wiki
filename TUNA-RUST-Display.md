@@ -1,0 +1,76 @@
+# 콤마4 화면 읽는 법
+
+[기능별 안내](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST) · [Jetson 모델 선택](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Jetson) · [당근웹 지도](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Map) · [업데이트](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Updates)
+
+**오른쪽 위 첫 줄에서 연결된 모델 이름을 확인하세요.** 그 아래에는 지연시간과 콤마4 상태가 나옵니다. `NOO` 배지는 모델용 경로 지도가 들어오는지 보여 줍니다.
+
+이 그림은 콤마4 주행 화면의 배치를 재현한 **설명용 예시**입니다. 시각, 온도, 지연시간, 도로명과 배경은 가상입니다. 설정에 따라 시계, 디버그 정보, 배지의 위치와 크기가 달라질 수 있습니다.
+
+## 1. T6w5가 연결됐을 때
+
+![콤마4 화면 예시. 오른쪽 위에 JetSON T6w5와 54°C, 아래에 Latency 37.7 ms, COMMA 40°C와 CPU 43%, 흰색 NOO가 보임](https://raw.githubusercontent.com/wiki/TUNAISGOD/openpilot/images/tuna/c4-t6w5.png)
+
+| 표시 | 이렇게 읽으세요 |
+|---|---|
+| `JetSON T6w5 · 54°C` | 연결된 모델은 N16 KR T6w5입니다. 첫 줄 온도는 Jetson에서 보낸 값입니다. |
+| `Latency 37.7 ms` | Jetlink가 보고한 주행 프레임의 실행 시간입니다. 개별 프레임의 값이므로 장시간 평균이나 전체 USB 왕복시간과 다를 수 있습니다. |
+| `COMMA 40°C / CPU 43%` | 두 값 모두 **콤마4**의 CPU 정보입니다. 왼쪽이 평균 온도, 오른쪽이 평균 사용률입니다. |
+| `SR: 13.8`과 도로명 | 디버그 정보 표시를 켰을 때 나타날 수 있습니다. SR은 조향비입니다. |
+| 흰색 `NOO` | 이 예시에서는 연결된 모델이 경로를 기다리고 있습니다. |
+
+## 2. V8이 연결됐을 때
+
+![콤마4 화면 예시. T6w5와 같은 위치에 jetSON N16 v8, 그 아래에 Latency 39.5 ms가 보임](https://raw.githubusercontent.com/wiki/TUNAISGOD/openpilot/images/tuna/c4-v8.png)
+
+**당근웹에서 T6w5를 골랐는데도 `jetSON N16 v8`이 보인다면** 아직 V8이 연결돼 있습니다. 주차 상태에서 당근웹의 **도구 → 외부 주행 모델 → Jetson Orin USB**를 엽니다.
+
+1. **Jetlink 호스트에 보낸 선택**에서 요청한 모델을 확인합니다.
+2. **Jetlink 호스트 실행 중**에서 연결된 모델을 확인합니다. 재연결 대기 중에는 두 이름이 다를 수 있습니다.
+3. 계속 V8이면 [엔진 준비와 복귀 조건](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Jetson)을 확인합니다. T6w5는 Jetson USB 전용이며 콤마4 내부 모델 선택과 별개입니다.
+
+모델명이 표시돼도 준비 상태일 수 있습니다. 실제 주행 프레임이 갱신되는지는 두 번째 줄도 함께 확인하세요. 두 그림의 숫자는 모델 성능을 비교한 측정값이 아닙니다.
+
+## 3. NOO 색상은 무엇이 다를까요?
+
+![NOO 배지 세 가지 예시. 초록색 바탕은 지도 입력 확인, 흰색 테두리는 경로 대기, 주황색 테두리는 지도 입력 확인 필요](https://raw.githubusercontent.com/wiki/TUNAISGOD/openpilot/images/tuna/c4-noo.png)
+
+| 배지 모습 | 의미와 확인할 점 |
+|---|---|
+| 초록색 바탕 | 최근에 유효한 모델용 지도가 있었습니다. 지도가 잠깐 끊겨도 마지막 유효 시점부터 약 2초간 초록색이 유지될 수 있습니다. |
+| 흰색 테두리 | 안내 경로를 기다립니다. 목적지 설정과 경로 안내 시작 여부를 확인합니다. |
+| 주황색 테두리 | 모델용 지도를 확인할 수 없습니다. 안내가 켜져 있다면 위치 수신, 지도 연결, 네트워크 상태를 확인합니다. |
+| 배지 없음 | 최근 지도 요청이 없거나 외부 모델의 활성 조건을 충족하지 않은 경우입니다. 먼저 모델 연결과 주행 상태를 확인합니다. |
+
+**초록색 NOO만으로 자동회전이나 감속 여부를 판단할 수 없습니다.** [속도 제어 조건](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Driving)과 [당근웹의 지도 표시 조건](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Map)은 각각 다릅니다.
+
+## 4. 숫자가 사라지거나 빨갛게 보이면
+
+| 표시 예시 | 의미 |
+|---|---|
+| `Latency -- ms` | 해당 모델의 새 프레임을 아직 확인하지 못했거나 측정값이 없습니다. 0ms라는 뜻은 아닙니다. |
+| 초록색 `Latency 37.7 ms` | 이번 프레임의 실행 시간이 50ms 이하입니다. |
+| 빨간색 `Latency 52.6 ms` 또는 `Latency >50 ms` | 표시 기준인 50ms를 넘었습니다. 계속 반복되면 주차 후 연결 상태와 온도를 확인합니다. |
+| `jetSON WAIT` · `jetSON RETRY` | 호스트와 연결 중이거나 재연결을 시도하고 있습니다. |
+| `jetSON DATA?` | 연결 준비 후 상태 정보가 오래됐거나 최신 상태를 확인하지 못했습니다. |
+| `jetSON HOT` · `jetSON ERROR` | 호스트가 경고 또는 오류를 보고했습니다. 주차 후 당근웹의 Jetson 상태와 [진단 로그](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Logs)를 확인합니다. |
+
+온도와 사용률은 반올림한 숫자가 다음 기준을 넘으면 빨간색으로 바뀝니다. 각 장치의 보호 동작이나 정지 기준과는 별개입니다.
+
+| 화면 위치 | 빨간색으로 바뀌는 표시값 |
+|---|---|
+| 첫 줄의 Jetson 온도 | 70°C 초과 |
+| 세 번째 줄의 콤마 CPU 온도 | 65°C 초과 |
+| 세 번째 줄의 콤마 CPU 사용률 | 80% 초과 |
+
+## 5. TURN, RAMP, MERGE는 어디에 표시될까요?
+
+콤마4 기본 주행 화면의 NOO 자리에서는 위의 세 가지 색상을 확인합니다. 회전 방향과 거리는 **당근웹 → 주행 화면 → 영역 2 → Mapbox** 또는 **내비게이션** 페이지에서 확인하세요.
+
+| 당근웹 지도 예시 | 의미 |
+|---|---|
+| `? TURN > 170 M` | 우회전 안내를 받았지만 지도에서 어느 길로 이어지는지 아직 확인하지 못했습니다. |
+| `TURN > 170 M` | 지도에서 우회전할 길이 확인됐습니다. 왼쪽이면 `<`가 표시됩니다. |
+| `EXIT > 300 M` → `RAMP` → `MERGE 120 M` | 오른쪽 진출로, 연결로 주행, 본선 합류 안내의 예시입니다. 각 단계의 근거가 부족하면 해당 문구가 생략됩니다. |
+| `LAST FIX` | 마지막으로 위치를 확인한 지점 주변 배경만 잠시 유지합니다. |
+
+[지도 표시와 GPS 대기 자세히 보기](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Map) · [모델 표시 코드](https://github.com/TUNAISGOD/openpilot/blob/TUNA-RUST/rust/crates/ui-application/src/onroad/hud/jetson.rs) · [NOO 색상](https://github.com/TUNAISGOD/openpilot/blob/TUNA-RUST/rust/crates/ui-application/src/onroad/hud/noo.rs) · [지도 입력 판정](https://github.com/TUNAISGOD/openpilot/blob/TUNA-RUST/rust/crates/mapsd/src/noo.rs)

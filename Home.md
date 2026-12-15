@@ -1,21 +1,33 @@
-# 오픈파일럿 한국어 안내
+# TUNA-RUST 한국어 사용 안내
 
 **[TUNA-RUST 기능별 안내](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST)** · **[한국어 설정 사전](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Settings)** · [공개 브랜치 열기](https://github.com/TUNAISGOD/openpilot/tree/TUNA-RUST)
 
 TUNA-RUST는 투싼 NX4의 순정 내비·계기판과 콤마4, Jetson을 연동한 개인 배포 브랜치입니다. 처음 설치된 브랜치가 다르면 먼저 수동 업데이트 안내에서 최초 연결 절차를 확인하세요.
+
+## 콤마4 화면을 처음 보시나요?
+
+[![콤마4 T6w5 주행 화면 예시. 오른쪽 위에 모델명, 실행 시간, 콤마 상태와 NOO 배지가 표시됩니다.](https://raw.githubusercontent.com/wiki/TUNAISGOD/openpilot/images/tuna/c4-t6w5.png)](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Display)
+
+[**콤마4 예시 화면 전체 보기**](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Display) · [V8과 T6w5 전환](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Jetson) · [당근웹 지도 표시](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Map)
+
+위 그림은 가상 배경과 예시 수치로 구성했습니다. 오른쪽 위 첫 줄은 Jetson, 세 번째 줄은 콤마4의 상태입니다. 지도에 보이는 `TURN`과 `RAMP`는 당근웹에서 확인하세요.
 
 ## 무엇을 확인하고 싶으신가요?
 
 | 궁금한 내용 | 설명 |
 |---|---|
 | 차에서 원할 때만 업데이트하려면? | [처음 한 번 연결하고 이후에는 당근웹에서 받기](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Updates) |
+| NOO가 주황색이거나 지연시간이 `-- ms`로 보이면? | [콤마4 상태별 화면과 확인 순서](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Display) |
+| 지하에서 지도가 사라지거나 램프를 지나고 있다면? | [차량 GPS, 마지막 위치, RAMP와 MERGE](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Map) |
 | 지도에 `? TURN > 170 M`이 뜨는 이유는? | [좌우회전과 진출 표시, 거리, 자동 배율과 GPS 대기](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Map) |
 | 순정 안내와 지도 방향이 같은데 왜 감속하지 않았을까? | [분기 감속 조건, CCNC 계기판과 차로변경](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Driving) |
 | T6w5를 선택했는데 왜 V8이 보일까? | [Jetson USB 연결, 실제 실행 모델과 NOO 색상](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Jetson) |
 | 주행을 다시 확인하려면? | [시간대로 영상·로그 받기와 감속 원인 대조](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Logs) |
 | 설정 이름이나 메뉴 위치를 찾으려면? | [이 브랜치의 메뉴 259개를 한국어로 검색하기](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Settings) |
 
-## 버전 확인
+## 최근 변경
+
+[2026년 12월 15일 배포분](https://github.com/TUNAISGOD/openpilot/commit/1823b5d009d62c319ef90ebfa299c9436daf1fce)에는 수동 Git Pull, 차량 위치를 활용한 지도 표시, 회전 후 최대 500m 연장과 램프 안내, 자동 로그 업로드 중단이 포함됩니다. [이번 버전의 적용 범위](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST)를 확인하세요.
 
 [TUNA-RUST 변경 이력](https://github.com/TUNAISGOD/openpilot/commits/TUNA-RUST)에서 배포된 커밋을 확인할 수 있습니다. 이전 버전의 설명은 그 커밋의 `docs/TUNA-RUST` 폴더에서 확인하세요.
 
