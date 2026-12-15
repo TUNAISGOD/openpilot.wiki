@@ -1,6 +1,6 @@
 # TUNA-RUST 기능별 위키
 
-<!-- tuna-source 1823b5d009d62c319ef90ebfa299c9436daf1fce -->
+<!-- tuna-source c00cb54ba927881c0238e151d66f740736f8ddcc -->
 
 [**콤마4 화면 예시와 NOO 색상**](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Display) · [**Mapbox 상황별 그림 8장**](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Mapbox) · [지도 설정](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Map) · [**주차 후 수동 Git Pull**](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Updates)
 
@@ -10,7 +10,22 @@
 
 ## 이번 버전의 변경점
 
-한국어 안내 기준은 [2026년 12월 15일 · `1823b5d0`](https://github.com/TUNAISGOD/openpilot/commit/1823b5d009d62c319ef90ebfa299c9436daf1fce)입니다. 먼저 기기에서 받은 버전과 [빌드된 버전](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Updates)이 일치하는지 확인하세요.
+한국어 안내 기준은 [2026년 12월 15일 · `c00cb54b`](https://github.com/TUNAISGOD/openpilot/commit/c00cb54ba927881c0238e151d66f740736f8ddcc)입니다. 공개 브랜치를 받으려면 주차 후 당근웹에서 [수동 Git Pull](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Updates)을 실행합니다. 재부팅 후 기기에서 받은 버전과 빌드된 버전이 일치하는지 확인하세요.
+
+| 번호 | 무엇이 달라졌나요? |
+|---|---|
+| [27 · 지도 복구](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Map) | 일시적인 연결 오류는 먼저 2초 뒤 재시도하고, 실패가 반복되면 간격을 최대 30초까지 늘립니다. |
+| [28 · 빈 타일](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Mapbox) | 이전에 0바이트로 저장된 Mapbox 지도 조각을 다시 확인합니다. |
+| [33 · 물음표 진단](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Logs) | `? TURN`·`? EXIT`가 남은 이유와 확인 또는 해제 과정을 로컬 로그에 남깁니다. |
+| [34 · 분기와 합류](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Display) | 콤마 속도 패널 위에 `FORK`·`MERGE`와 거리, 확인된 방향이 나타납니다. |
+| [35 · 커브와 램프](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Driving) | 일반 감속 사유와 별도로 `curve`·`ramp`·`vturn` 속도를 표시합니다. 콤마4에서는 이 칸을 DM 왼쪽에 배치합니다. |
+| [37 · 본체 업데이트](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Updates) | 주행 중에는 콤마4 본체 업데이트 버튼을 잠급니다. 당근웹과 복구 화면에서는 주차 여부를 직접 확인하세요. |
+| [38 · 차로변경 음성](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Driving) | 첫 문장이 끝난 뒤 유효한 카운트만 재생합니다. 긴급 경고가 우선입니다. |
+| [67 · 화면 진단](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Logs) | 콤마4 화면을 그리는 데 쓴 시간과 스레드 CPU 시간을 `uiC4`로 기록합니다. |
+
+투싼 NX4의 DBC와 CAN 신호 해석, 속도·조향 제어 조건은 그대로입니다. 39번 정지 판단 변경은 제외했습니다. 이 버전은 PC에서 빌드와 회귀 시험을 마쳤으며 화면 그림은 가상 예시입니다.
+
+## 직전 배포에서 이어지는 기능
 
 | 어디에서 | 무엇이 달라졌나요? |
 |---|---|
@@ -53,6 +68,12 @@
 | 26-1~6 | 직진 연장, 회전 후 유지, 자동 배율, 공통 경로, 경로 변경·취소, 타일 캐시 | [경로 표시](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Map) |
 | 26-7 | 독립 영상과 안내 후보 비교 | [오프라인 검증](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Logs) |
 | 26-8·9 | IC·JC 진출과 시내 연속 회전의 지도 연결 | [분기 표시](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Map) |
+| 27·28 | 네트워크가 복구되면 지도를 다시 요청하고 예전 빈 타일을 재확인 | [지도 복구](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Map) |
+| 33 | `? TURN`·`? EXIT`가 남는 이유와 확인·해제 과정 기록 | [진단 기록 읽기](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Logs) |
+| 34·35 | 분기·합류 안내와 커브·램프 속도 칸 분리, 콤마4 운전자 화면 공간 확보 | [주행 화면](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Driving) |
+| 37 | 주행 중 콤마4 본체의 업데이트 버튼 비활성화 | [업데이트 방법과 예상 시간](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Updates) |
+| 38 | 차로변경 첫 음성 안내 후 남은 카운트다운 재생 | [차로변경 안내](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Driving) |
+| 67 | 콤마4 주행 화면을 그리는 시간과 CPU 사용 시간 기록 | [렌더링 진단](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Logs) |
 | 번호 외 | Jetson USB의 V8·T6w5 선택, 콤마4 모델명과 NOO 배지, 당근비전 | [모델과 화면](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Jetson) |
 
 ## 적용 범위

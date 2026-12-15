@@ -6,11 +6,11 @@ TUNA-RUST는 투싼 NX4의 순정 내비·계기판과 콤마4, Jetson을 연동
 
 ## 콤마4 화면을 처음 보시나요?
 
-[![콤마4 T6w5 주행 화면 예시. 오른쪽 위에 모델명, 실행 시간, 콤마 상태와 NOO 배지가 표시됩니다.](https://raw.githubusercontent.com/wiki/TUNAISGOD/openpilot/images/tuna/c4-t6w5.png)](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Display)
+[![콤마4 가상 예시. 왼쪽 분기 300m, 램프 참고 속도 62와 그 오른쪽에 운전자 모니터링 영상이 보입니다.](https://raw.githubusercontent.com/wiki/TUNAISGOD/openpilot/images/tuna/c4-fork.png)](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Display)
 
 [**콤마4 예시 화면 전체 보기**](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Display) · [V8과 T6w5 전환](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Jetson) · [당근웹 지도 표시](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Map)
 
-위 그림은 가상 배경과 예시 수치로 구성했습니다. 오른쪽 위 첫 줄은 Jetson, 세 번째 줄은 콤마4의 상태입니다.
+위 그림은 가상 배경과 예시 수치로 구성했습니다. 오른쪽 위 첫 줄은 Jetson, 세 번째 줄은 콤마4의 상태입니다. 오른쪽 아래에는 운전자 모니터링(DM) 영상과 상태 문구가 표시됩니다. 바로 왼쪽에 램프·커브 속도가 나옵니다.
 
 ## 당근웹의 Mapbox 화면이 궁금하신가요?
 
@@ -35,7 +35,9 @@ TUNA-RUST는 투싼 NX4의 순정 내비·계기판과 콤마4, Jetson을 연동
 
 ## 최근 변경
 
-[2026년 12월 15일 배포분](https://github.com/TUNAISGOD/openpilot/commit/1823b5d009d62c319ef90ebfa299c9436daf1fce)에는 수동 Git Pull, 차량 위치를 활용한 지도 표시, 회전 후 최대 500m 연장과 램프 안내, 자동 로그 업로드 중단이 포함됩니다. [이번 버전의 적용 범위](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST)를 확인하세요.
+[2026년 12월 15일 · `c00cb54b`](https://github.com/TUNAISGOD/openpilot/commit/c00cb54ba927881c0238e151d66f740736f8ddcc)에 지도 재연결·빈 타일 복구, 물음표 안내 진단, 분기·합류와 속도 표시, 콤마4 본체 업데이트 제한, 차로변경 음성과 화면 렌더링 진단을 반영했습니다. [8가지 변경 사항](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST)과 [주차 후 수동 Git Pull 방법](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Updates)을 확인하세요.
+
+[직전 배포분](https://github.com/TUNAISGOD/openpilot/commit/1823b5d009d62c319ef90ebfa299c9436daf1fce)의 수동 Git Pull, 차량 위치를 활용한 지도 표시, 회전 후 최대 500m 연장과 램프 안내, 자동 로그 업로드 중단도 유지합니다.
 
 [TUNA-RUST 변경 이력](https://github.com/TUNAISGOD/openpilot/commits/TUNA-RUST)에서 배포된 커밋을 확인할 수 있습니다. 이전 버전의 설명은 그 커밋의 `docs/TUNA-RUST` 폴더에서 확인하세요.
 

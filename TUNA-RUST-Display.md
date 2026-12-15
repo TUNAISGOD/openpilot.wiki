@@ -6,6 +6,29 @@
 
 이 그림은 콤마4 주행 화면의 배치를 재현한 **설명용 예시**입니다. 시각, 온도, 지연시간, 도로명과 배경은 가상입니다. 설정에 따라 시계, 디버그 정보, 배지의 위치와 크기가 달라질 수 있습니다.
 
+## 분기와 합류 때 DM 화면 옆에 무엇이 보이나요?
+
+**오른쪽 아래 운전자 모니터링(DM) 영상과 그 아래 상태 문구를 한 칸으로 확보했습니다.** 커브·램프 속도는 DM 왼쪽, 기어 표시 위에 나옵니다. NOO 배지는 DM 위에 놓입니다. 그날의 속도나 안내 유무에 따라 운전자 영상 위치가 이동하지 않습니다.
+
+### 왼쪽 분기 300m 전
+
+![가상 콤마4 주행 화면. 왼쪽 분기 300m, 카메라 70과 램프 62가 나란히 보이고 오른쪽 아래 DM FACE 영상은 가려지지 않음](https://raw.githubusercontent.com/wiki/TUNAISGOD/openpilot/images/tuna/c4-fork.png)
+
+| 화면에서 찾을 곳 | 그림 읽기 |
+|---|---|
+| 왼쪽 위 시계 아래 | `<- FORK 300m`은 300m 앞 왼쪽 분기 안내입니다. |
+| 큰 흰색 숫자와 초록색 숫자 | 이 예시의 현재 속도는 78km/h, 설정 속도는 90km/h입니다. |
+| 기어 위의 두 칸 | `cam 70`은 카메라 감속 사유와 속도, `ramp 62`는 순정 내비의 램프 참고 속도입니다. 두 숫자가 보인다고 두 가지 감속이 동시에 실행되는 것은 아닙니다. |
+| 오른쪽 아래 | `DM FACE`는 운전자 얼굴을 인식한 상태입니다. 그림에서는 실제 운전자 대신 가상의 실루엣을 사용했습니다. |
+
+### 오른쪽 합류 120m 전
+
+![가상 콤마4 주행 화면. 오른쪽 합류 120m, 커브 68, 기어 D, 흰색 NOO와 빨간색 DM ALERT가 각각 다른 칸에 표시됨](https://raw.githubusercontent.com/wiki/TUNAISGOD/openpilot/images/tuna/c4-merge.png)
+
+`MERGE -> 120m`는 오른쪽 합류 안내입니다. `curve 68`은 커브에 관한 속도 표시이고, 비전 기반 선회 속도는 같은 자리에 `vturn`으로 나옵니다. `DM ALERT`는 운전자 주의 경고입니다. 실제로 큰 경고창이 표시되면 화면 구성이 달라질 수 있습니다.
+
+순정 안내 정보가 오래됐거나 외부 경로가 우선하면 순정 분기 안내가 사라질 수 있습니다. 분기와 합류 안내가 나타나는 조건은 [계기판과 감속 안내](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Driving)에서 확인하세요.
+
 ## 1. T6w5가 연결됐을 때
 
 ![콤마4 화면 예시. 오른쪽 위에 JetSON T6w5와 54°C, 아래에 Latency 37.7 ms, COMMA 40°C와 CPU 43%, 흰색 NOO가 보임](https://raw.githubusercontent.com/wiki/TUNAISGOD/openpilot/images/tuna/c4-t6w5.png)
@@ -62,11 +85,17 @@
 | 세 번째 줄의 콤마 CPU 온도 | 65°C 초과 |
 | 세 번째 줄의 콤마 CPU 사용률 | 80% 초과 |
 
-## 5. TURN, RAMP, MERGE는 어디에 표시될까요?
+## 5. 주행 중에는 본체 업데이트 버튼이 어떻게 보이나요?
+
+![콤마4 기기 설정 예시. 주행 중에는 update openpilot 문구가 흐리고 주행 종료 후 대기 상태에서는 밝음](https://raw.githubusercontent.com/wiki/TUNAISGOD/openpilot/images/tuna/c4-update.png)
+
+왼쪽과 오른쪽은 같은 버튼의 서로 다른 상태입니다. 콤마4가 주행 상태인 동안은 본체에서 새 버전을 확인하거나 다운로드하거나 업데이트를 위해 재부팅할 수 없습니다. 주차 후에는 [당근웹 Git Pull 절차와 예상 시간](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Updates)을 참고하세요.
+
+## 6. TURN, RAMP, MERGE는 어디에 표시될까요?
 
 [**당근웹 Mapbox 예시 8장 보기**](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Mapbox)에서 실제 표시 문구와 회색 경로선의 변화를 나란히 확인할 수 있습니다.
 
-콤마4 기본 주행 화면의 NOO 자리에서는 위의 세 가지 색상을 확인합니다. 회전 방향과 거리는 **당근웹 → 주행 화면 → 영역 2 → Mapbox** 또는 **내비게이션** 페이지에서 확인하세요.
+콤마4 속도 패널의 `FORK`·`MERGE`는 순정 안내 신호를 읽습니다. **당근웹 → 주행 화면 → 영역 2 → Mapbox** 또는 **내비게이션** 페이지에서는 실제 도로 연결과 차량 위치도 함께 확인합니다. 두 곳의 문구와 표시 시점은 서로 다를 수 있습니다.
 
 | 당근웹 지도 예시 | 의미 |
 |---|---|
