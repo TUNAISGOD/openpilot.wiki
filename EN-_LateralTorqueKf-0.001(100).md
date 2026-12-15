@@ -1,0 +1,33 @@
+<!-- CARROT:GENERATED schema="1" locale="en" group="STEER_TORQUE_COEFF" param="LateralTorqueKf" -->
+<!-- CARROT:AUTHORING guide="https://github.com/ajouatom/openpilot/blob/carrot-wip/tools/docs/wiki_settings/AUTHORING_GUIDE.md" editable="CARROT:MANUAL only" -->
+# \_LateralTorqueKf\*0.001(100)
+
+**Menu:** Driving \> Steering \> Advanced Torque \> Torque Coefficients
+
+---
+
+<!-- CARROT:SETTING:BEGIN LateralTorqueKf -->
+<a id="LateralTorqueKf"></a>
+
+## \_LateralTorqueKf\*0.001(100)
+
+`LateralTorqueKf`
+
+Steering Feedforward Correction — 85 Recommended
+
+<!-- CARROT:AUTO:BEGIN LateralTorqueKf -->
+<!-- CARROT:AUTO:SOURCE facts="dfdc64375132ae1d5b99da2e46fca03b3bf92c247880c96e7620f7876e7ac736" semantic="ea6d27099c3e8610130f74384cd9fe8bee6c2a22a6291c942b50541fc25fcd81" review="needs_review" -->
+<!-- CARROT:SECTION:BEGIN OVERVIEW -->
+- **Type:** Number
+- **Default:** `100`
+- **Range:** `0` ~ `200`
+- **Step:** `1`
+- **Menu:** Driving \> Steering \> Advanced Torque \> Torque Coefficients
+<!-- CARROT:SECTION:END OVERVIEW -->
+<!-- CARROT:AUTO:END LateralTorqueKf -->
+
+<!-- CARROT:MANUAL:BEGIN LateralTorqueKf -->
+<!-- CARROT:REVIEW reviewed-for="" -->
+<!-- CARROT:MANUAL:END LateralTorqueKf -->
+
+<!-- CARROT:SETTING:END LateralTorqueKf -->

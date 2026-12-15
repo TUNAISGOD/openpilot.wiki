@@ -1,0 +1,33 @@
+<!-- CARROT:GENERATED schema="1" locale="en" group="INDICATOR_AUTO" param="AutoBlinkerControl" -->
+<!-- CARROT:AUTHORING guide="https://github.com/ajouatom/openpilot/blob/carrot-wip/tools/docs/wiki_settings/AUTHORING_GUIDE.md" editable="CARROT:MANUAL only" -->
+# Automatic turn signals
+
+**Menu:** Vehicle & Hardware \> Indicator Control \> Automatic Indication
+
+---
+
+<!-- CARROT:SETTING:BEGIN AutoBlinkerControl -->
+<a id="AutoBlinkerControl"></a>
+
+## Automatic turn signals
+
+`AutoBlinkerControl`
+
+0: Off (Bluetooth one-touch remains). 1: Hold Bluetooth signals started at or below 5 km/h until the turn completes; indicate from the ATC audioTurn cue through intersection stops until the vehicle turns and the steering returns near center. 2: Also indicate during actual ATC lane changes, excluding waiting. Same direction cancels a hold; opposite direction switches. Stock lever has priority. Requires a supported Jetson USB-CAN/B1 vehicle. ATC permits one retry after confirmed transmission without illumination. A confirmed straight passage using a valid TBT point and raw vehicle GPS cancels the indication. Uncertain location disables this location-based cancellation. TBT turns track the audioTurn distance and wheel-speed travel through 30m past the turn. After selected-side steering exceeds 30 degrees and heading rotates at least 20 degrees, wheel return within ±20 degrees at 1km/h or above immediately ends the hold. Pre-turn traffic-light waits remain held. A fresh next-turn cue is handed over at completion; after steering at least 30 degrees toward the turn, driver torque carrying the wheel across zero into the opposite direction cancels it. A TBT hold with confirmed transmission and illumination continues through a receiver driver\_override status. Immediate OEM lamp extinction is not guaranteed. Cruise CANCEL stops automatic indicator requests and releases an automatic hold. Parking maneuvers no longer trigger an indication until SET/RES or +/− clears the cruise cancel state. The stock lever and explicit Bluetooth indicator buttons remain available. The supported Panda/SPAS output uses these same settings and decisions. It is available on camera-SCC CAN-FD with ECAN SPAS 0x165 (24 bytes), 0x16A (32 bytes) and stalk 0x3C1 (8 bytes), without a model-name restriction. Confirmed USB2CAN/BT2CAN TBT holds retain the existing receiver driver\_override handling. A verified physical lever operation on Panda/SPAS ends the TBT hold.
+
+<!-- CARROT:AUTO:BEGIN AutoBlinkerControl -->
+<!-- CARROT:AUTO:SOURCE facts="54b0b78dcfc311550ba5365a7b9d66dedd13c3dc048b3c364a81c470f5e02a55" semantic="e0ecb85fea532699add33a42e471543aa382c66610e9e449e5e3a74c0de08b3e" review="needs_review" -->
+<!-- CARROT:SECTION:BEGIN OVERVIEW -->
+- **Type:** Segmented choice
+- **Default:** `0`
+- **Range:** `0` ~ `2`
+- **Step:** `1`
+- **Menu:** Vehicle & Hardware \> Indicator Control \> Automatic Indication
+<!-- CARROT:SECTION:END OVERVIEW -->
+<!-- CARROT:AUTO:END AutoBlinkerControl -->
+
+<!-- CARROT:MANUAL:BEGIN AutoBlinkerControl -->
+<!-- CARROT:REVIEW reviewed-for="" -->
+<!-- CARROT:MANUAL:END AutoBlinkerControl -->
+
+<!-- CARROT:SETTING:END AutoBlinkerControl -->
