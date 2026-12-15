@@ -35,7 +35,7 @@ TUNA-RUST는 투싼 NX4의 순정 내비·계기판과 콤마4, Jetson을 연동
 
 ## 최근 변경
 
-[2026년 12월 15일 · `c00cb54b`](https://github.com/TUNAISGOD/openpilot/commit/c00cb54ba927881c0238e151d66f740736f8ddcc)에 지도 재연결·빈 타일 복구, 물음표 안내 진단, 분기·합류와 속도 표시, 콤마4 본체 업데이트 제한, 차로변경 음성과 화면 렌더링 진단을 반영했습니다. [8가지 변경 사항](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST)과 [주차 후 수동 Git Pull 방법](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Updates)을 확인하세요.
+[2026년 12월 15일 · `97b63e3d`](https://github.com/TUNAISGOD/openpilot/commit/97b63e3de9da4896b5a83f9a925543350a0c7923)에는 지도 재연결·빈 타일 복구, 물음표 안내 진단, 분기·합류와 속도 표시, 콤마4 본체 업데이트 제한, 차로변경 음성과 화면 렌더링 진단이 포함됩니다. [8가지 변경 사항](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST)과 [주차 후 수동 Git Pull 방법과 예상 시간](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Updates)을 확인하세요.
 
 [직전 배포분](https://github.com/TUNAISGOD/openpilot/commit/1823b5d009d62c319ef90ebfa299c9436daf1fce)의 수동 Git Pull, 차량 위치를 활용한 지도 표시, 회전 후 최대 500m 연장과 램프 안내, 자동 로그 업로드 중단도 유지합니다.
 

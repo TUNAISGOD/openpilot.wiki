@@ -1,6 +1,6 @@
 # TUNA-RUST 기능별 위키
 
-<!-- tuna-source c00cb54ba927881c0238e151d66f740736f8ddcc -->
+<!-- tuna-source 97b63e3de9da4896b5a83f9a925543350a0c7923 -->
 
 [**콤마4 화면 예시와 NOO 색상**](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Display) · [**Mapbox 상황별 그림 8장**](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Mapbox) · [지도 설정](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Map) · [**주차 후 수동 Git Pull**](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Updates)
 
@@ -10,7 +10,7 @@
 
 ## 이번 버전의 변경점
 
-한국어 안내 기준은 [2026년 12월 15일 · `c00cb54b`](https://github.com/TUNAISGOD/openpilot/commit/c00cb54ba927881c0238e151d66f740736f8ddcc)입니다. 공개 브랜치를 받으려면 주차 후 당근웹에서 [수동 Git Pull](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Updates)을 실행합니다. 재부팅 후 기기에서 받은 버전과 빌드된 버전이 일치하는지 확인하세요.
+한국어 안내 기준은 [2026년 12월 15일 · `97b63e3d`](https://github.com/TUNAISGOD/openpilot/commit/97b63e3de9da4896b5a83f9a925543350a0c7923)입니다. [기능 변경 커밋](https://github.com/TUNAISGOD/openpilot/commit/c00cb54ba927881c0238e151d66f740736f8ddcc)에 이어 업데이트 예상 시간을 읽기 쉽게 고쳤습니다. 주차 후 당근웹에서 [수동 Git Pull](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Updates)을 실행하고 재부팅 후 기기에서 받은 버전과 빌드된 버전이 일치하는지 확인하세요.
 
 | 번호 | 무엇이 달라졌나요? |
 |---|---|
