@@ -29,17 +29,25 @@
 
 순정 안내 정보가 오래됐거나 외부 경로가 우선하면 순정 분기 안내가 사라질 수 있습니다. 분기와 합류 안내가 나타나는 조건은 [계기판과 감속 안내](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Driving)에서 확인하세요.
 
+## Springbok 연결 표시
+
+![콤마4 가상 화면. 오른쪽 위에 Springbok과 젯슨 온도 54°C가 보이고 아래에 지연시간과 콤마 온도, CPU 사용률이 표시됩니다.](https://raw.githubusercontent.com/wiki/TUNAISGOD/openpilot/images/tuna/c4-springbok.png)
+
+**첫 줄의 `Springbok · 54°C`**는 모델 이름과 Jetson 온도입니다. 두 번째 줄은 지연시간이고 세 번째 줄은 콤마4 온도와 CPU 사용률입니다. 그림의 **38.2 ms** 등은 설명용 가상 값입니다. 실제 차량에서 측정한 성능은 아직 확인 전입니다.
+
+당근웹에서는 **Springbok 1.0**으로 선택합니다. 연결 직후에는 첫 지연값이 들어올 때까지 `Latency -- ms`가 보일 수 있습니다. 지연 경고와 T6w5·V8 표시는 이전과 같습니다.
+
 ## Scarab과 Springbok을 어떻게 구분하나요?
 
-![콤마4 가상 예시. 왼쪽은 흰색 SCARAB, 오른쪽은 jetSON Springbok 1.0과 지연값 대기 표시입니다. 아래의 빨간 SCARAB ERROR는 CD210 복귀 예시입니다.](https://raw.githubusercontent.com/wiki/TUNAISGOD/openpilot/images/tuna/c4-model-choices.png)
+![콤마4 가상 예시. 왼쪽은 흰색 SCARAB, 오른쪽은 Springbok과 Jetson 온도, 지연시간을 보여 줍니다. 아래의 빨간 SCARAB ERROR는 CD210 복귀 예시입니다.](https://raw.githubusercontent.com/wiki/TUNAISGOD/openpilot/images/tuna/c4-model-choices-springbok.png)
 
-**왼쪽은 콤마4 단독, 오른쪽은 Jetson 연결을 가정한 가상 화면**입니다. 아래 빨간 배지는 별도의 로딩 실패 예시입니다. 그림의 온도와 CPU 수치는 예시이며 `Latency -- ms`는 아직 표시할 지연값이 없다는 뜻입니다.
+**왼쪽은 콤마4 단독, 오른쪽은 Jetson 연결을 가정한 가상 화면**입니다. 아래 빨간 배지는 별도의 로딩 실패 예시입니다. 각 화면의 숫자는 예시입니다.
 
 | 오른쪽 위 표시 | 의미와 확인 방법 |
 |---|---|
 | 흰색 `SCARAB` | 내부 모델로 Scarab을 불러왔습니다. 당근웹 **지난 주행 모델**에서도 확인할 수 있습니다. |
 | 빨간색 `SCARAB ERROR` | 선택한 Scarab을 불러오지 못해 CD210으로 복귀했습니다. **지난 주행 모델** 옆의 실패 사유를 확인하세요. |
-| `jetSON Springbok 1.0` | 연결된 Jetson 모델의 식별값이 Springbok과 일치합니다. 당근웹에 저장한 이름만으로는 이 표시가 바뀌지 않습니다. |
+| `Springbok` | 연결된 Jetson 모델의 식별값이 Springbok과 일치합니다. 당근웹에 저장한 이름만으로는 이 표시가 바뀌지 않습니다. |
 
 Jetlink 연결·복구나 외부 GPU 상태가 우선 표시되면 내부 모델 배지가 가려질 수 있습니다. 두 모델 모두 NOO용 지도와 내비 명령을 받지 않습니다. 안내가 보이더라도 모델이 목적지 경로를 따라간다는 뜻은 아닙니다.
 

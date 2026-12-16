@@ -36,13 +36,13 @@ TUNA-RUST는 투싼 NX4의 순정 내비·계기판과 콤마4, Jetson을 연동
 
 ## 최근 변경
 
-**2026년 12월 16일 · [배포판 `4b39b7bf`](https://github.com/TUNAISGOD/openpilot/commit/4b39b7bfe31f6b6c364010830262aee828ad3551)**에서 콤마4 단독용 **Scarab 1.0**과 Jetson Orin USB용 **Springbok 1.0**을 따로 선택할 수 있습니다. 업데이트 후에도 기존 T6w5 선택이 유지됩니다.
+**2026년 12월 16일 · [배포판 `b733901f`](https://github.com/TUNAISGOD/openpilot/commit/b733901f3ec3ffeb5f30474cc6e2e53723dad453)**에서 콤마4에 연결된 모델 이름을 **Springbok**으로 줄였습니다. 오른쪽 위에 모델 이름과 Jetson 온도가 함께 보입니다. 당근웹의 **Springbok 1.0**과 기존 T6w5 선택은 그대로입니다.
 
-[![콤마4 가상 예시. 왼쪽은 흰색 SCARAB, 오른쪽은 jetSON Springbok 1.0과 지연값 대기 표시입니다. 아래의 빨간 SCARAB ERROR는 CD210 복귀 예시입니다.](https://raw.githubusercontent.com/wiki/TUNAISGOD/openpilot/images/tuna/c4-model-choices.png)](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Display)
+[![콤마4 가상 예시. 왼쪽은 흰색 SCARAB, 오른쪽은 Springbok과 Jetson 온도, 지연시간을 보여 줍니다. 아래의 빨간 SCARAB ERROR는 CD210 복귀 예시입니다.](https://raw.githubusercontent.com/wiki/TUNAISGOD/openpilot/images/tuna/c4-model-choices-springbok.png)](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Display)
 
 Scarab 실행 파일은 업데이트에 포함됩니다. Springbok은 Jetson에 전용 엔진을 따로 준비해야 합니다. 두 신규 모델은 NOO를 지원하지 않으며 실차 검증 전입니다.
 
-[장치별 모델 선택 방법](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Jetson) · [한국어 릴리스 노트와 콤마4 패키지](https://github.com/TUNAISGOD/openpilot/releases/tag/tuna-c4-52c57b88703ae46a9e5c938ba29304be6b99625f) · [수동 업데이트](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Updates)
+[장치별 모델 선택 방법](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Jetson) · [한국어 릴리스 노트와 콤마4 패키지](https://github.com/TUNAISGOD/openpilot/releases/tag/tuna-c4-facd6df064f7bcac6ac12c97369a632b18487c5a) · [수동 업데이트](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Updates)
 
 ### 앞선 내비 표시 개선
 

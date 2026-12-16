@@ -1,6 +1,6 @@
 # TUNA-RUST 기능별 위키
 
-<!-- tuna-source 4b39b7bfe31f6b6c364010830262aee828ad3551 -->
+<!-- tuna-source b733901f3ec3ffeb5f30474cc6e2e53723dad453 -->
 
 [**콤마4 화면 예시와 NOO 색상**](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Display) · [**Mapbox 상황별 그림 10장**](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Mapbox) · [지도 설정](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Map) · [**주차 후 수동 Git Pull**](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Updates)
 
@@ -10,15 +10,17 @@
 
 ## 이번 버전의 변경점
 
-2026년 12월 16일 [배포판 `4b39b7bf`](https://github.com/TUNAISGOD/openpilot/commit/4b39b7bfe31f6b6c364010830262aee828ad3551) 기준입니다. [한국어 릴리스 노트와 콤마4 패키지](https://github.com/TUNAISGOD/openpilot/releases/tag/tuna-c4-52c57b88703ae46a9e5c938ba29304be6b99625f) · [빌드 소스 `52c57b88`](https://github.com/TUNAISGOD/openpilot/commit/52c57b88703ae46a9e5c938ba29304be6b99625f) · [당근웹 수동 Git Pull](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Updates)
+2026년 12월 16일 [배포판 `b733901f`](https://github.com/TUNAISGOD/openpilot/commit/b733901f3ec3ffeb5f30474cc6e2e53723dad453) 기준입니다. [한국어 릴리스 노트와 콤마4 패키지](https://github.com/TUNAISGOD/openpilot/releases/tag/tuna-c4-facd6df064f7bcac6ac12c97369a632b18487c5a) · [빌드 소스 `facd6df0`](https://github.com/TUNAISGOD/openpilot/commit/facd6df064f7bcac6ac12c97369a632b18487c5a) · [당근웹 수동 Git Pull](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Updates)
 
-당근웹 **도구 → 외부 주행 모델 → 모델 변경**에서 두 장치의 선택을 각각 저장합니다. 기존 설정과 기본 내부 모델 CD210은 유지됩니다.
+**콤마4 오른쪽 위에 `Springbok`과 Jetson 온도가 표시됩니다.** 큰 화면에서도 같은 이름을 씁니다. 지연시간과 상태 경고는 그대로입니다. [가상 화면 예시 보기](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Display)
+
+당근웹 **도구 → 외부 주행 모델 → 모델 변경**에서는 정식 이름인 **Springbok 1.0**을 사용합니다. 두 장치의 선택을 각각 저장할 수 있습니다. 기존 설정과 기본 내부 모델 CD210은 유지됩니다.
 
 | 기능 | 확인할 수 있는 변화 |
 |---|---|
 | [콤마4 단독](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Jetson) | **내부 주행 모델 → Scarab 1.0**을 선택하면 다음 시동에 내부 모델로 불러옵니다. |
 | [Jetson Orin USB](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Jetson) | 준비된 **Springbok 1.0**을 T6w5와 별도로 선택합니다. 저장한 이름과 실제로 연결된 모델을 구분합니다. |
-| [콤마4 화면 예시](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Display) | `SCARAB`, `SCARAB ERROR`와 `jetSON Springbok 1.0`의 의미를 비교할 수 있습니다. |
+| [콤마4 화면 예시](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Display) | `SCARAB`, `SCARAB ERROR`와 `Springbok`의 의미를 비교할 수 있습니다. |
 
 두 신규 모델은 NOO를 지원하지 않습니다. 주행 중 내부 모델 동시 대기 전환은 기존 T6w5와 CD210 조합에 한정됩니다. 새 모델의 실차 동작과 50ms 이내 처리는 아직 확인하지 않았습니다.
 
