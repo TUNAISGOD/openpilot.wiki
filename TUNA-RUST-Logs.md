@@ -31,7 +31,7 @@
 
 `stock_turn`과 `stock_ramp`는 각각 시내 회전과 진출 분기에서 선택될 수 있는 속도 상한입니다. 상한이 당시 설정속도보다 높으면 실제 속도에 영향을 주지 않을 수 있습니다. 지도에 회전이 표시된 시각만으로 감속 원인을 정하기 어렵습니다.
 
-## 물음표와 화면 지연 확인하기
+## 경로 확인과 화면 지연 살펴보기
 
 당근웹에서 문제가 생긴 시각의 원본 주행 로그를 내려받아 PC에서 `logMessage`의 이벤트 이름을 검색합니다. 이 두 진단을 위해 추가로 켜야 하는 전송 설정은 없습니다.
 
@@ -49,9 +49,24 @@
 
 이벤트에 남는 안내 종류와 방향은 각각 `maneuver`, `side`입니다. 이 진단에는 좌표나 도로명을 추가하지 않습니다. 원본 주행 로그의 다른 항목에는 위치 정보가 포함될 수 있습니다.
 
+### 순정 내비가 켜져도 NOO가 대기하는 이유
+
+`mapsdTurn`은 화면 안내, `mapsdStatus`는 모델용 지도 처리 상황을 나타냅니다. 같은 시간대의 두 기록을 함께 확인하세요.
+
+| `mapsdStatus`에 집계되는 값 | 의미 |
+|---|---|
+| `stock_recalculating` · `stock_wait_selection` | 순정 내비 재탐색 중 · 새 경로 선택 대기 |
+| `stock_wait_turn` · `stock_outside_window` | 새 회전 대기 · 아직 처리 거리 밖 |
+| `stock_position` | 유효한 위치나 이동 정보 대기 |
+| `stock_pedal` · `stock_opposite` | 가속·브레이크 페달 입력 · 반대쪽 방향지시등 |
+| `stock_match_pending` · `stock_exit_pending` | 회전 또는 진출 분기와 도로 일치 확인 대기 |
+| `stock_ready` | 일반 순정 회전 또는 분기의 모델용 지도 생성 성공 |
+
+일반 `route` 대기도 남아 있습니다. 지도 생성 기록만으로 실제 조향 또는 감속 여부를 알 수는 없습니다.
+
 ### 먼 곳에서 받은 첫 회전 확인하기
 
-`mapsdTurn`의 `outside_window`는 아직 연결할 거리 밖인 경우입니다. `mapsdStatus`의 `approach_pending`은 첫 회전의 모델용 지도를 검토 중일 때, `approach_ready`는 검증을 마친 유효한 지도를 만들었을 때 기록됩니다. 웹의 물음표, 모델의 지도 입력, 차량의 감속 여부는 각각 따로 확인하세요.
+`mapsdTurn`의 `outside_window`는 아직 연결할 거리 밖인 경우입니다. `mapsdStatus`의 `approach_pending`은 첫 회전의 모델용 지도를 검토 중일 때, `approach_ready`는 검증을 마친 유효한 지도를 만들었을 때 기록됩니다. 웹의 경로 확인 문구, 모델의 지도 입력, 차량의 감속 여부는 각각 따로 확인하세요.
 
 ## PC에서 수행하는 검증
 
@@ -71,6 +86,10 @@
 [구간 선택 코드](https://github.com/TUNAISGOD/openpilot/blob/TUNA-RUST/rust/crates/carrot-server/src/dashcam/download_range.rs) · [TAR 전송 코드](https://github.com/TUNAISGOD/openpilot/blob/TUNA-RUST/rust/crates/carrot-server/src/dashcam/download_stream.rs)
 
 ## Jetlink 연결 지연 확인
+
+주행 로그에서 `modelV2`의 Jetlink 상태와 `controlsState`를 같은 시각에 비교합니다. `delayMonoTime`은 최근 지연의 단조 시각을 담습니다. 값이 바뀔 때 한 건으로 세면 됩니다. 지연 음성은 기존 경고에 양보하므로 지연 건수와 실제 재생 횟수는 다를 수 있습니다.
+
+실험 기능으로 같은 프레임의 내부 결과를 채택하면 `nativeStandby`가 해당 프레임에만 표시됩니다. `handoffMonoTime`은 전환이나 손실 시점, `standbyGuard`는 해당 조합의 인계 보호 사용 여부입니다. `controlsState.jetlinkHandoffBlocked`가 켜진 경우에는 조향 인계를 거부한 것입니다. 모델이 내부로 바뀐 사실만으로 조향이 계속됐다고 판단할 수 없습니다.
 
 주차한 뒤 재부팅 전에 확인합니다. 콤마4의 임시 메모리에 다음 두 파일을 남깁니다.
 

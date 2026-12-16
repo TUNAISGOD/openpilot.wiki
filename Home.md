@@ -14,7 +14,7 @@ TUNA-RUST는 투싼 NX4의 순정 내비·계기판과 콤마4, Jetson을 연동
 
 ## 당근웹의 Mapbox 화면이 궁금하신가요?
 
-[![Mapbox 예시. 같은 170m 우회전에서 물음표가 있을 때는 경로가 짧고, 확인되면 오른쪽으로 이어집니다.](https://raw.githubusercontent.com/wiki/TUNAISGOD/openpilot/images/tuna/mapbox-turn.png)](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Mapbox)
+[![가상 교차로에서 도로를 확인할 때는 CHECKING ROUTE가 보이고, 확인된 뒤에는 TURN과 우회전 방향이 보입니다.](https://raw.githubusercontent.com/wiki/TUNAISGOD/openpilot/images/tuna/mapbox-turn.png)](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Mapbox)
 
 [**Mapbox 그림 10장으로 보는 회전·진출·합류·지하주차장**](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Mapbox) · [순정 내비 연동 설정](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Map)
 
@@ -27,7 +27,7 @@ TUNA-RUST는 투싼 NX4의 순정 내비·계기판과 콤마4, Jetson을 연동
 | 차에서 원할 때만 업데이트하려면? | [처음 한 번 연결하고 이후에는 당근웹에서 받기](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Updates) |
 | NOO가 주황색이거나 지연시간이 `-- ms`로 보이면? | [콤마4 상태별 화면과 확인 순서](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Display) |
 | 지하에서 지도가 사라지거나 램프를 지나고 있다면? | [차량 GPS, 마지막 위치, RAMP와 MERGE](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Map) |
-| 지도에 `? TURN > 170 M`이 뜨는 이유는? | [좌우회전과 진출 표시, 거리, 자동 배율과 GPS 대기](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Map) |
+| `WAITING FOR ROUTE`와 `CHECKING ROUTE`는 어떻게 다른가요? | [새 경로 대기와 교차로 확인](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Mapbox) |
 | 순정 안내와 지도 방향이 같은데 왜 감속하지 않았을까? | [분기 감속 조건, CCNC 계기판과 차로변경](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Driving) |
 | T6w5를 선택했는데 왜 V8이 보일까? | [Jetson USB 연결, 실제 실행 모델과 NOO 색상](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Jetson) |
 | 주행을 다시 확인하려면? | [시간대로 영상·로그 받기와 감속 원인 대조](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Logs) |
@@ -35,11 +35,19 @@ TUNA-RUST는 투싼 NX4의 순정 내비·계기판과 콤마4, Jetson을 연동
 
 ## 최근 변경
 
+**2026년 12월 16일 · [배포판 `81e42e47`](https://github.com/TUNAISGOD/openpilot/commit/81e42e47fbe5a2604a3e5a7bb685bb5f11a36496)**에서 경로가 바뀌면 이전 회전과 초록색 NOO를 지우고 새 안내를 확인합니다. 당근비전의 감속 이유도 비전 커브 `VTURN`, 좌우회전 `TURN`, 내비 커브 `CURVE`, 연결로 `RAMP`로 구분합니다.
+
+[한국어 릴리스 노트와 콤마4 패키지](https://github.com/TUNAISGOD/openpilot/releases/tag/tuna-c4-3e0d086491257f7bf8b15620f55f6e75be548b95) · [당근웹 수동 업데이트](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Updates) · [NOO가 다시 켜지는 조건](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Display)
+
+[![가상 지도 예시. 왼쪽은 WAITING FOR ROUTE가 뜬 새 경로 대기 상태이고 오른쪽은 CHECKING ROUTE가 뜬 도로 확인 상태입니다.](https://raw.githubusercontent.com/wiki/TUNAISGOD/openpilot/images/tuna/mapbox-reroute.png)](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Mapbox)
+
+### 이전 배포
+
 **2026년 12월 15일 · [배포판 `888d17ac`](https://github.com/TUNAISGOD/openpilot/commit/888d17ac35d743bde59368a245d5531b0ecdbb47)**에서는 다음 회전 안내를 기다리는 중에도 진행 방향이 확인되면 당근웹 지도가 차가 가는 쪽을 위로 보여 줍니다. 멀리서 미리 받은 첫 회전도 교차로 근처에서 다시 확인합니다.
 
 [![같은 도로의 가상 예시. 왼쪽은 북쪽이 위인 위치 점, 오른쪽은 차가 진행하는 방향이 위인 화살표입니다.](https://raw.githubusercontent.com/wiki/TUNAISGOD/openpilot/images/tuna/mapbox-heading.png)](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Mapbox)
 
-[지도에서 물음표가 사라지는 조건](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Map) · [콤마4의 초록색 NOO와 주황색 테두리](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Display) · [모델 지도 확인 기록](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Logs)
+[지도에서 회전 방향을 표시하는 조건](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Map) · [콤마4의 초록색 NOO와 주황색 테두리](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Display) · [모델 지도 확인 기록](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Logs)
 
 아래는 앞선 버전부터 표시하는 Jetlink 지연 안내의 가상 예시입니다.
 

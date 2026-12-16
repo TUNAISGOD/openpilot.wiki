@@ -8,32 +8,33 @@
 
 번호, A·B 표시와 그림 바깥 설명은 이 안내를 위해 덧붙였습니다. 아래 지도는 가상의 도로입니다. 이미지를 누르면 크게 볼 수 있습니다.
 
-## 1. 우회전인데 물음표가 남는 이유
+## 1. 회전할 도로를 확인하는 동안
 
-![같은 170m 우회전 상황 비교. 왼쪽은 물음표가 있고 회색 선이 교차로 전에 끊깁니다. 오른쪽은 물음표가 없고 선이 오른쪽으로 꺾입니다.](https://raw.githubusercontent.com/wiki/TUNAISGOD/openpilot/images/tuna/mapbox-turn.png)
+![가상 우회전 예시. A는 CHECKING ROUTE와 교차로 앞에서 끝나는 선, B는 TURN > 170 M과 오른쪽으로 이어진 선입니다.](https://raw.githubusercontent.com/wiki/TUNAISGOD/openpilot/images/tuna/mapbox-turn.png)
 
 **A와 B 모두 순정 내비가 알려 준 거리는 169m입니다.** 1km 미만에서는 10m 단위로 올림해 `170 M`으로 표시합니다. 달라진 것은 지도에서 어느 도로로 이어지는지 확인했는지입니다.
 
 | 화면의 문구 | 읽는 방법 |
 |---|---|
-| `? TURN > 170 M` | 약 170m 앞 **우회전** 정보를 받았습니다. 어느 도로로 꺾는지 확인하는 중입니다. |
+| `CHECKING ROUTE` | 회전할 길을 확인하고 있습니다. 확인 전에는 방향과 회전 거리를 숨깁니다. |
 | `TURN > 170 M` | 방향과 거리가 맞는 우회전 도로를 확인했습니다. 회색 선이 오른쪽으로 이어집니다. |
 | `TURN < 90 M` | 약 90m 앞 **좌회전** 도로를 확인했습니다. |
-| `TURN ? 90 M` | 방향 자리에 물음표가 있으면 좌우 어느 쪽인지 아직 정할 수 없습니다. |
+| `AHEAD 1.1 KM` | 아직 멀리 있는 안내입니다. 우선 거리만 보여 줍니다. |
+| `WAITING FOR ROUTE` | 새 순정 경로 선택을 기다리고 있습니다. |
 
-**물음표는 일정 시간이 지나면 사라지는 표시가 아닙니다.** 같은 방향의 분기가 가깝게 붙어 있거나, 순정 안내 거리와 지도상 교차로가 어긋나거나, 주변 지도 조각이 부족하면 계속 남을 수 있습니다. A처럼 회색 선이 교차로 앞에서 끝나도 그 지점이 목적지라는 뜻은 아닙니다.
+같은 방향의 분기가 가깝게 붙어 있거나, 순정 안내 거리와 지도상 교차로가 어긋나거나, 주변 지도 조각이 부족하면 도로 확인이 길어질 수 있습니다. A처럼 선이 교차로 앞에서 끝나도 목적지에 도착했다는 뜻은 아닙니다.
 
-### 1km 전에 받은 회전인데 가까워져도 물음표가 남는다면
+### 먼 곳에서 한 번 받은 회전 안내
 
-순정 내비가 회전을 미리 한 번에 알려 주고 가까워져도 다시 보내지 않는 경우가 있습니다. 예를 들어 첫 좌회전을 1km 앞에서 반복해서 받은 뒤 같은 경로가 계속 확인되면 225m 이내에서 교차로를 다시 찾습니다. 같은 방향의 도로가 여러 개이거나 유턴과 구별하기 어려우면 계속 `? TURN`으로 표시될 수 있습니다.
+순정 내비가 여러 회전을 미리 알려 준 뒤 근처에서 다시 보내지 않는 경우가 있습니다. 첫 회전을 멀리서 반복 수신하고 같은 경로가 다시 선택되면 225m 이내에서 교차로를 재확인할 수 있습니다. 도로가 여러 개이거나 유턴과 구별하기 어려우면 방향을 확정하지 않습니다.
 
 [첫 회전 재확인 조건](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Map) · [NOO에서 지도 입력을 확인하는 방법](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Jetson)
 
 ### 글자가 각져 보일 때
 
-![정지 지도에서 픽셀 글씨로 표시한 물음표와 TURN > 170 M. 차량 아래에 문구가 있습니다.](https://raw.githubusercontent.com/wiki/TUNAISGOD/openpilot/images/tuna/mapbox-still.png)
+![정지 이미지에서 차량 화살표 아래에 CHECKING ROUTE 문구가 보이는 가상 교차로입니다.](https://raw.githubusercontent.com/wiki/TUNAISGOD/openpilot/images/tuna/mapbox-still.png)
 
-정차 중이거나 움직이는 지도를 사용할 수 없을 때는 정지 이미지가 보일 수 있습니다. 이때 글꼴과 문구 위치가 조금 달라집니다. 물음표의 뜻은 같습니다. 정차 중에도 같은 회전에 대해 새 거리 정보가 들어오면 숫자가 바뀔 수 있습니다.
+정차 중이거나 움직이는 지도를 사용할 수 없을 때는 정지 이미지가 보일 수 있습니다. 글꼴과 문구 위치가 달라도 의미는 같습니다. 확인된 회전은 정차 중에도 새 거리 정보가 들어오면 숫자가 바뀔 수 있습니다.
 
 ### 다음 안내가 없어도 차가 가는 쪽을 위로 보여 줍니다
 
@@ -57,11 +58,13 @@
 
 회전 각도가 35° 이상 45° 미만이면 직진로가 뚜렷하고 순정 안내와 지도 거리의 차이가 15m 이내인지 확인합니다. 같은 쪽에 다른 후보가 있으면 연결을 보류합니다. 좌회전 직후 우회전처럼 다음 안내가 일찍 들어와도 해당 분기가 도로와 맞아야 다음 선이 이어집니다.
 
-### 45초가 지나면 회전선은 어떻게 되나요?
+### 길을 잘못 들거나 경로가 만료된 경우
 
-![가상 지도 왼쪽에는 TURN 우회전 170m와 교차로를 잇는 회색 선이 있고, 오른쪽에는 안내 문구 없이 첫 분기 앞까지만 선이 남습니다.](https://raw.githubusercontent.com/wiki/TUNAISGOD/openpilot/images/tuna/mapbox-expiry.png)
+![가상 경로 변경 예시. A는 차량 방향만 유지한 새 선택 대기, B는 교차로 진입 전까지 회색 선을 그린 도로 확인 상태입니다.](https://raw.githubusercontent.com/wiki/TUNAISGOD/openpilot/images/tuna/mapbox-reroute.png)
 
-A는 순정 안내와 지도의 우회전이 일치한 상태입니다. B는 선택 경로 정보가 45초 동안 갱신되지 않아 안내가 만료된 예시입니다. 이때 `TURN`·`RAMP`·`MERGE`를 지웁니다. 유효한 위치가 이전 접근로와 맞으면 최대 12초 동안 전방 120m 이내에서 첫 분기 앞까지만 선이 남습니다. 위치만 확인되면 도로 배경만 보일 수 있습니다. 배율도 달라질 수 있습니다.
+A는 이전 안내가 끝나고 새 경로 선택을 기다리는 상태입니다. 순정 경로 선택 정보가 45초 동안 갱신되지 않으면 이전 회전·진출·연결로·합류 문구를 지웁니다. 위치와 진행 방향이 유효하면 차량 화살표를 유지합니다. 이전 접근로와 계속 일치할 때는 최대 12초 동안 전방 120m 안의 첫 분기 전까지 접근선이 남을 수 있습니다.
+
+B는 안내와 지도 도로를 대조하는 상태입니다. 순정 내비가 새 경로를 보내더라도 주변 도로를 확인하기 전에는 이전 경로의 방향을 다시 표시하지 않습니다. 재탐색 신호가 들어오면 이전 안내를 지우며, 두 화면이 항상 순서대로 나타나지는 않습니다.
 
 이 선은 화면에만 쓰입니다. [모델이 순정 경로를 받는 조건](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Jetson)과 NOO 배지 색상은 별도로 확인하세요.
 
@@ -69,9 +72,9 @@ A는 순정 안내와 지도의 우회전이 일치한 상태입니다. B는 선
 
 ### 진출하기 전
 
-![진출로 대조. A는 ? EXIT > 300 M으로 직진 접근선만 표시됩니다. B는 EXIT > 300 M으로 회색 선이 우측 출구로 이어집니다.](https://raw.githubusercontent.com/wiki/TUNAISGOD/openpilot/images/tuna/mapbox-exit.png)
+![가상 진출로 예시. A는 CHECKING ROUTE와 접근선, B는 EXIT > 300 M과 오른쪽 진출로를 잇는 선입니다.](https://raw.githubusercontent.com/wiki/TUNAISGOD/openpilot/images/tuna/mapbox-exit.png)
 
-`EXIT > 300 M`은 약 300m 앞 오른쪽 진출 안내입니다. 왼쪽 진출이면 `<`가 보입니다. 가까운 진출로가 두 개이거나 옆길을 구별하기 어려우면 A처럼 물음표가 남을 수 있습니다.
+`EXIT > 300 M`은 약 300m 앞 오른쪽 진출 안내입니다. 왼쪽 진출이면 `<`가 보입니다. 가까운 진출로가 두 개이거나 옆길을 구별하기 어려우면 A처럼 `CHECKING ROUTE`를 표시합니다.
 
 ### 연결로를 타고 본선에 합류할 때
 
@@ -108,7 +111,7 @@ A는 순정 안내와 지도의 우회전이 일치한 상태입니다. B는 선
 
 핫스팟이 끊겼다가 돌아오면 이전에 저장된 지도 조각부터 사용합니다. 요청이 실패하면 2초, 4초, 8초, 16초, 이후 최대 30초 간격으로 다시 시도합니다. 이전 버전이 저장한 0바이트 Mapbox 타일은 연결할 수 있을 때 다시 확인합니다. 서버에도 해당 도로가 없다면 빈 배경이 유지될 수 있습니다.
 
-그림과 같이 `? TURN`이 계속 나타나면 [진단 기록 읽기](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Logs)에서 `mapsdTurn`의 보류 사유를 확인하세요. 예를 들어 `tile_coverage`는 지도 범위 부족, `competing_junction`은 비슷한 분기가 여럿인 경우입니다. 물음표가 사라졌다면 `confirmed`와 `cleared`를 구분하세요. 후자는 안내가 확인되기 전에 사라진 경우입니다.
+`CHECKING ROUTE`가 오래 지속되면 [진단 기록 읽기](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Logs)에서 `mapsdTurn`의 보류 사유를 확인하세요. `tile_coverage`는 지도 범위 부족, `competing_junction`은 비슷한 분기가 여럿인 경우입니다. `confirmed`는 확인 성공, `cleared`는 확인 전 안내 해제입니다.
 
 | 화면의 실제 문구 | 먼저 확인할 것 |
 |---|---|
@@ -124,6 +127,8 @@ A는 순정 안내와 지도의 우회전이 일치한 상태입니다. B는 선
 
 ---
 
-**예시 제작 기준** · [TUNA-RUST 1823b5d0](https://github.com/TUNAISGOD/openpilot/commit/1823b5d009d62c319ef90ebfa299c9436daf1fce)의 [지도 렌더러](https://github.com/TUNAISGOD/openpilot/blob/1823b5d009d62c319ef90ebfa299c9436daf1fce/rust/crates/mapsd/src/renderer.rs), [안내 문구](https://github.com/TUNAISGOD/openpilot/blob/1823b5d009d62c319ef90ebfa299c9436daf1fce/rust/crates/mapsd/src/display.rs), [당근웹 지도 표시](https://github.com/TUNAISGOD/openpilot/blob/1823b5d009d62c319ef90ebfa299c9436daf1fce/openpilot/selfdrive/carrot/web/js/shared/map_follow.js)를 사용했습니다. 가상 도로에서 회전·진출 안내를 대조하고, 회전 후 위치와 연결로·합류 단계는 설명용으로 지정했습니다. 실제 차량의 사진, GPS 기록이나 실주행 검증 자료는 포함하지 않았습니다.
+**재탐색·회전·진출 예시**는 [이번 배포의 표시 코드](https://github.com/TUNAISGOD/openpilot/blob/3e0d086491257f7bf8b15620f55f6e75be548b95/rust/crates/mapsd/src/display.rs)와 가상 도로로 만들었습니다. 실차 주행 사진이나 실제 위치가 포함되지 않았습니다.
+
+**그 밖의 예시 제작 기준** · [TUNA-RUST 1823b5d0](https://github.com/TUNAISGOD/openpilot/commit/1823b5d009d62c319ef90ebfa299c9436daf1fce)의 [지도 렌더러](https://github.com/TUNAISGOD/openpilot/blob/1823b5d009d62c319ef90ebfa299c9436daf1fce/rust/crates/mapsd/src/renderer.rs), [안내 문구](https://github.com/TUNAISGOD/openpilot/blob/1823b5d009d62c319ef90ebfa299c9436daf1fce/rust/crates/mapsd/src/display.rs), [당근웹 지도 표시](https://github.com/TUNAISGOD/openpilot/blob/1823b5d009d62c319ef90ebfa299c9436daf1fce/openpilot/selfdrive/carrot/web/js/shared/map_follow.js)를 사용했습니다. 가상 도로에서 회전·진출 안내를 대조하고, 회전 후 위치와 연결로·합류 단계는 설명용으로 지정했습니다. 실제 차량의 사진, GPS 기록이나 실주행 검증 자료는 포함하지 않았습니다.
 
 [지도 설정과 세부 조건](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Map) · [콤마4 화면 읽는 법](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Display) · [기능별 목차](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST)

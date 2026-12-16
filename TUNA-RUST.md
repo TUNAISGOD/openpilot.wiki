@@ -1,6 +1,6 @@
 # TUNA-RUST 기능별 위키
 
-<!-- tuna-source 888d17ac35d743bde59368a245d5531b0ecdbb47 -->
+<!-- tuna-source 81e42e47fbe5a2604a3e5a7bb685bb5f11a36496 -->
 
 [**콤마4 화면 예시와 NOO 색상**](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Display) · [**Mapbox 상황별 그림 10장**](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Mapbox) · [지도 설정](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Map) · [**주차 후 수동 Git Pull**](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Updates)
 
@@ -10,14 +10,15 @@
 
 ## 이번 버전의 변경점
 
-2026년 12월 15일 [배포판 `888d17ac`](https://github.com/TUNAISGOD/openpilot/commit/888d17ac35d743bde59368a245d5531b0ecdbb47) 기준입니다. [콤마4 실행 파일 묶음](https://github.com/TUNAISGOD/openpilot/releases/tag/tuna-c4-947247c4a31df837115bcd9f009ca602b14a3f92)은 [빌드 소스 `947247c4`](https://github.com/TUNAISGOD/openpilot/commit/947247c4a31df837115bcd9f009ca602b14a3f92)에서 만들었습니다. 당근웹의 [수동 Git Pull](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Updates)을 사용하세요.
+2026년 12월 16일 [배포판 `81e42e47`](https://github.com/TUNAISGOD/openpilot/commit/81e42e47fbe5a2604a3e5a7bb685bb5f11a36496) 기준입니다. [한국어 릴리스 노트와 콤마4 패키지](https://github.com/TUNAISGOD/openpilot/releases/tag/tuna-c4-3e0d086491257f7bf8b15620f55f6e75be548b95) · [빌드 소스 `3e0d0864`](https://github.com/TUNAISGOD/openpilot/commit/3e0d086491257f7bf8b15620f55f6e75be548b95) · [당근웹 수동 Git Pull](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Updates)
 
 | 기능 | 확인할 수 있는 변화 |
 |---|---|
-| [당근웹 진행 방향](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Mapbox) | 순정 안내를 기다리거나 안내가 만료돼도 방향을 알면 차량 앞쪽이 위로 보입니다. 방향을 모르면 점으로 표시합니다. |
-| [먼 곳에서 받은 첫 회전](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Map) | 순정 경로가 유지되면 225m 이내에서 첫 회전을 다시 확인합니다. 갈림길이나 유턴이 모호하면 물음표를 유지합니다. |
-| [콤마4 NOO](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Display) | 화면 표시와 별도로 두 번의 차량 위치와 같은 교차로를 대조한 뒤 모델에 지도를 전달합니다. |
-| [확인 기록](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Logs) | 첫 회전 검토 중과 지도 생성 성공을 구분합니다. |
+| [당근웹 Mapbox](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Mapbox) | 새 선택을 기다리는 동안 `WAITING FOR ROUTE`, 교차로 확인 중에는 `CHECKING ROUTE`를 표시합니다. |
+| [순정 내비 연동](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Map) | 재탐색이 시작되면 지난 방향을 지웁니다. 같은 쪽의 새 회전도 새로 확인합니다. |
+| [콤마4 NOO](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Display) | 이전 지도가 철회되면 초록 표시를 지웁니다. 새 모델용 지도가 유효해지면 다시 표시합니다. |
+| [당근비전과 미니 HUD](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Display) | 목표속도를 정한 감속 이유를 `VTURN`, `TURN`, `CURVE`, `RAMP` 등으로 구분합니다. |
+| [확인 기록](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Logs) | 새 안내 대기와 위치·방향·운전자 개입 등으로 지도를 만들지 못한 경우를 구분합니다. |
 
 수동 업데이트 후 당근웹을 새로고침하세요. 별도 설정은 추가하지 않았습니다. 기존 투싼 DBC·CAN 해석과 감속 목표, Jetlink 경고 및 조향 설정은 그대로입니다. 공개 전 PC에서 이전 버전의 주행 기록을 재생하고 ARM64 설치를 점검했습니다. 새 버전의 실차 동작은 아직 확인하지 않았습니다.
 
@@ -42,7 +43,7 @@
 |---|---|
 | [27 · 지도 복구](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Map) | 일시적인 연결 오류는 먼저 2초 뒤 재시도하고, 실패가 반복되면 간격을 최대 30초까지 늘립니다. |
 | [28 · 빈 타일](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Mapbox) | 이전에 0바이트로 저장된 Mapbox 지도 조각을 다시 확인합니다. |
-| [33 · 물음표 진단](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Logs) | `? TURN`·`? EXIT`가 남은 이유와 확인 또는 해제 과정을 로컬 로그에 남깁니다. |
+| [33 · 경로 확인 기록](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Logs) | 회전과 진출 안내를 확인하거나 해제한 이유를 로컬 로그에 남깁니다. |
 | [34 · 분기와 합류](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Display) | 콤마 속도 패널 위에 `FORK`·`MERGE`와 거리, 확인된 방향이 나타납니다. |
 | [35 · 커브와 램프](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Driving) | 일반 감속 사유와 별도로 `curve`·`ramp`·`vturn` 속도를 표시합니다. 콤마4에서는 이 칸을 DM 왼쪽에 배치합니다. |
 | [37 · 본체 업데이트](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Updates) | 주행 중에는 콤마4 본체 업데이트 버튼을 잠급니다. 당근웹과 복구 화면에서는 주차 여부를 직접 확인하세요. |
@@ -58,7 +59,7 @@
 | [당근웹 업데이트](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Updates) | 저장 이력이 짧은 기기도 지정한 원격 브랜치만 확인합니다. 현재 커밋에서 이어지는 변경만 수동으로 받습니다. |
 | [터널과 지하주차장](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Map) | 콤마 위치가 끊기면 유효한 차량 좌표로 지도를 표시합니다. 방향이 없으면 북쪽을 위로 두고 점만 표시합니다. |
 | [경로 표시](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Map) | 지도가 차를 따라 부드럽게 움직입니다. 확인된 회전 뒤에는 최대 500m까지 선이 이어지고, 새 분기가 불명확하면 일찍 끊깁니다. |
-| [진출과 합류](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Map) | 조건이 맞으면 `EXIT`, `RAMP`, `MERGE` 순서로 보입니다. 불확실한 안내는 물음표를 유지합니다. |
+| [진출과 합류](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Map) | 조건이 맞으면 `EXIT`, `RAMP`, `MERGE` 순서로 보입니다. 방향이 불확실하면 확정된 진출 표시를 숨깁니다. |
 | [모델용 지도](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Jetson) | 처리 시간이 짧으면 약 250ms 간격으로 갱신합니다. 500ms 이상 지난 지도는 사용하지 않습니다. |
 | [주행 로그와 영상](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Logs) | 자동 외부 전송을 중단합니다. 기기 기록, 직접 선택한 전송과 다운로드는 유지됩니다. |
 
@@ -67,10 +68,12 @@
 | 상황 | 열어볼 문서 |
 |---|---|
 | 설정 이름을 보고 어떤 기능인지 알고 싶어요 | [메뉴별 한국어 설명과 설정 키](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Settings) |
+| 콤마4에서 ‘젯슨 지연’이 들렸어요 | [50ms 안내와 내부 모델 전환 조건](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Jetson) |
+| 자동 방향지시등을 취소하거나 사각지대 경고를 확인하고 싶어요 | [ATC 방향지시등과 BSD 경고](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Driving) |
 | 새 버전이 있어도 주차한 뒤 직접 받고 싶어요 | [처음 연결할 때와 다음 업데이트의 차이](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Updates) |
 | 순정 안내를 기다리는데 지도가 북쪽을 향해요 | [진행 방향과 위치 점](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Map) |
 | 멀리서 받은 첫 회전 때 NOO가 켜지나요? | [두 번의 위치 확인과 NOO 조건](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Jetson) |
-| 지도에 `? TURN > 170 M`이 계속 떠요 | [회전 방향, 물음표, 남은 거리 읽는 법](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Map) |
+| 지도에서 `CHECKING ROUTE`가 계속 떠요 | [회전 방향과 남은 거리 읽는 법](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Map) |
 | 분기 앞에서 경로선이 끊기거나 직진선이 짧아요 | [지도 탐색 거리와 회전 후 경로 유지](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Map) |
 | 순정 내비와 지도가 일치했는데 감속하지 않았어요 | [표시와 속도 제어의 조건](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Driving) |
 | 계기판의 주변 차량과 주황색 차선 표시가 궁금해요 | [CCNC 계기판과 차로변경](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Driving) |
@@ -97,7 +100,7 @@
 | 26-7 | 독립 영상과 안내 후보 비교 | [오프라인 검증](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Logs) |
 | 26-8·9 | IC·JC 진출과 시내 연속 회전의 지도 연결 | [분기 표시](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Map) |
 | 27·28 | 네트워크가 복구되면 지도를 다시 요청하고 예전 빈 타일을 재확인 | [지도 복구](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Map) |
-| 33 | `? TURN`·`? EXIT`가 남는 이유와 확인·해제 과정 기록 | [진단 기록 읽기](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Logs) |
+| 33 | 회전·진출을 보류하거나 확인·해제한 이유 기록 | [진단 기록 읽기](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Logs) |
 | 34·35 | 분기·합류 안내와 커브·램프 속도 칸 분리, 콤마4 운전자 화면 공간 확보 | [주행 화면](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Driving) |
 | 37 | 주행 중 콤마4 본체의 업데이트 버튼 비활성화 | [업데이트 방법과 예상 시간](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Updates) |
 | 38 | 차로변경 첫 음성 안내 후 남은 카운트다운 재생 | [차로변경 안내](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Driving) |

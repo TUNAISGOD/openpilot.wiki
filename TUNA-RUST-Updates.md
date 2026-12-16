@@ -11,9 +11,15 @@ PC에서 개인 저장소에 변경을 올리고, 콤마에서는 주차 후 당
 | 이 문서에서 추가하는 원격 이름 | `tuna` |
 | 콤마가 따라갈 원격 브랜치 | `tuna/TUNA-RUST` |
 
+## 업데이트 후 달라지는 소리
+
+콤마4에서 [Jetson 지연 음성](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Jetson)과 [ATC 방향지시등 사용 중 사각지대 경고](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Driving)를 들을 수 있습니다. 별도 음원 다운로드나 Jetson 재설치는 필요 없습니다. 내부 모델의 동시 대기 기능은 기본으로 꺼져 있습니다.
+
 ## 평소 업데이트
 
-[진행 방향과 첫 회전 확인 기능이 포함된 배포본 `888d17ac`](https://github.com/TUNAISGOD/openpilot/commit/888d17ac35d743bde59368a245d5531b0ecdbb47)은 기존 사전 컴파일 버전 `9e5fc9ee`에서 아래 표의 **새 설치 도우미를 사용한 이후 업데이트** 절차로 받습니다. 업데이트 뒤 당근웹을 새로고침하면 지도 표시가 갱신됩니다. 순정 내비의 다음 회전을 기다리는 동안에도 차량 방향을 확인할 수 있습니다.
+2026년 12월 16일 [배포판 `81e42e47`](https://github.com/TUNAISGOD/openpilot/commit/81e42e47fbe5a2604a3e5a7bb685bb5f11a36496)은 순정 내비 재탐색과 당근비전 감속 이유 표시를 개선합니다. [한국어 릴리스 노트와 ARM64 패키지](https://github.com/TUNAISGOD/openpilot/releases/tag/tuna-c4-3e0d086491257f7bf8b15620f55f6e75be548b95)에서 변경점과 검증 범위를 확인할 수 있습니다.
+
+이전 배포판 `c5a6aae3`에서 주차 후 당근웹 **Git Pull**을 사용하세요. 콤마4용 실행 파일 91개를 담은 249.0 MiB 패키지를 사용합니다. 안정적인 Wi-Fi에서 소스와 패키지 준비는 약 1~4분, 검증·설치·재부팅과 정상 화면 복귀를 포함한 총시간은 약 2~6분으로 추정합니다. 네트워크와 저장 공간에 따라 더 걸릴 수 있습니다. 복귀 후 당근웹을 새로고침하세요.
 
 이미 위 표대로 연결돼 있다면 이 절만 따라 하세요.
 
