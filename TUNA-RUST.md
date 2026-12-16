@@ -1,6 +1,6 @@
 # TUNA-RUST 기능별 위키
 
-<!-- tuna-source b733901f3ec3ffeb5f30474cc6e2e53723dad453 -->
+<!-- tuna-source d9d8160b4bb00ceec42462bfec352779a204b3d1 -->
 
 [**콤마4 화면 예시와 NOO 색상**](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Display) · [**Mapbox 상황별 그림 10장**](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Mapbox) · [지도 설정](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Map) · [**주차 후 수동 Git Pull**](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Updates)
 
@@ -10,9 +10,11 @@
 
 ## 이번 버전의 변경점
 
-2026년 12월 16일 [배포판 `b733901f`](https://github.com/TUNAISGOD/openpilot/commit/b733901f3ec3ffeb5f30474cc6e2e53723dad453) 기준입니다. [한국어 릴리스 노트와 콤마4 패키지](https://github.com/TUNAISGOD/openpilot/releases/tag/tuna-c4-facd6df064f7bcac6ac12c97369a632b18487c5a) · [빌드 소스 `facd6df0`](https://github.com/TUNAISGOD/openpilot/commit/facd6df064f7bcac6ac12c97369a632b18487c5a) · [당근웹 수동 Git Pull](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Updates)
+2026년 12월 16일 [배포판 `d9d8160b`](https://github.com/TUNAISGOD/openpilot/commit/d9d8160b4bb00ceec42462bfec352779a204b3d1) 기준입니다. [한국어 릴리스 노트와 콤마4 패키지](https://github.com/TUNAISGOD/openpilot/releases/tag/tuna-c4-bc8b08ae9ca0f1202608b059b77e6ef4457fc32b) · [빌드 소스 `bc8b08ae`](https://github.com/TUNAISGOD/openpilot/commit/bc8b08ae9ca0f1202608b059b77e6ef4457fc32b) · [당근웹 수동 Git Pull](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Updates)
 
-**콤마4 오른쪽 위에 `Springbok`과 Jetson 온도가 표시됩니다.** 큰 화면에서도 같은 이름을 씁니다. 지연시간과 상태 경고는 그대로입니다. [가상 화면 예시 보기](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Display)
+콤마4 설정속도 옆 감속·램프·커브 숫자를 키웠습니다. 투싼 NX4의 차간 단계 알림, 내비별 카메라 감속 시간과 Jetson 전방 모델 준비 방식도 바뀌었습니다. [콤마4 가상 예시](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Display) · [내비와 차간거리](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Driving) · [Jetson 보조 인식](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Jetson)
+
+### 기존 모델 선택과 연결 표시
 
 당근웹 **도구 → 외부 주행 모델 → 모델 변경**에서는 정식 이름인 **Springbok 1.0**을 사용합니다. 두 장치의 선택을 각각 저장할 수 있습니다. 기존 설정과 기본 내부 모델 CD210은 유지됩니다.
 

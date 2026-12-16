@@ -10,9 +10,11 @@
 
 **오른쪽 아래 운전자 모니터링(DM) 영상과 그 아래 상태 문구를 한 칸으로 확보했습니다.** 커브·램프 속도는 DM 왼쪽, 기어 표시 위에 나옵니다. NOO 배지는 DM 위에 놓입니다. 그날의 속도나 안내 유무에 따라 운전자 영상 위치가 이동하지 않습니다.
 
+초록색 설정속도 옆 감속 사유와 커브·램프의 두 자리 숫자를 설정속도 크기에 맞췄습니다. 세 자리 숫자나 긴 문구는 해당 칸에 맞게 줄여 표시합니다. 감속 계산에는 영향을 주지 않습니다.
+
 ### 왼쪽 분기 300m 전
 
-![가상 콤마4 주행 화면. 왼쪽 분기 300m, 카메라 70과 램프 62가 나란히 보이고 오른쪽 아래 DM FACE 영상은 가려지지 않음](https://raw.githubusercontent.com/wiki/TUNAISGOD/openpilot/images/tuna/c4-fork.png)
+![가상 콤마4 화면. 초록색 설정속도 90, 카메라 70과 램프 62를 크게 나란히 배치하고 DM FACE와 기어 D를 분리했습니다.](https://raw.githubusercontent.com/wiki/TUNAISGOD/openpilot/images/tuna/c4-fork-speed.png)
 
 | 화면에서 찾을 곳 | 그림 읽기 |
 |---|---|
@@ -23,7 +25,7 @@
 
 ### 오른쪽 합류 120m 전
 
-![가상 콤마4 주행 화면. 오른쪽 합류 120m, 커브 68, 기어 D, 흰색 NOO와 빨간색 DM ALERT가 각각 다른 칸에 표시됨](https://raw.githubusercontent.com/wiki/TUNAISGOD/openpilot/images/tuna/c4-merge.png)
+![가상 콤마4 화면. 설정속도 80과 커브 68의 숫자 크기를 맞추고 오른쪽에 NOO와 DM ALERT를 표시합니다.](https://raw.githubusercontent.com/wiki/TUNAISGOD/openpilot/images/tuna/c4-merge-speed.png)
 
 `MERGE -> 120m`는 오른쪽 합류 안내입니다. `curve 68`은 커브에 관한 속도 표시이고, 비전 기반 선회 속도는 같은 자리에 `vturn`으로 나옵니다. `DM ALERT`는 운전자 주의 경고입니다. 실제로 큰 경고창이 표시되면 화면 구성이 달라질 수 있습니다.
 
