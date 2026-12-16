@@ -1,8 +1,30 @@
-# Jetson 모델 선택과 NOO 배지
+# 콤마4 내부 모델과 Jetson 모델 선택
 
 [위키 홈](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST) · [순정 내비와 Mapbox](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Map) · [수동 업데이트](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Updates)
 
 [**콤마4에서 T6w5와 V8이 보이는 모습 비교**](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Display)
+
+## Springbok과 Scarab 선택
+
+당근웹 **도구 → 외부 주행 모델 → 모델 변경**에서 두 선택을 별도로 저장합니다. 기존 T6w5와 내부 모델 설정은 직접 바꿀 때까지 유지됩니다.
+
+| 사용할 장치 | 선택 항목 | 적용 시점과 확인 방법 |
+|---|---|---|
+| 콤마4 단독 | **내부 주행 모델 → Scarab 1.0** | 다음 시동에 내부 모델을 불러옵니다. 외부 모델을 쓰지 않을 때 적용됩니다. 지난 주행 모델과 본체의 `SCARAB` 표시를 확인하세요. |
+| Jetson Orin | **Jetson Orin USB → Springbok 1.0** | 젯슨에 전용 엔진을 준비한 후 주차 상태에서 선택합니다. 다음 USB 연결에서 규격과 초기 추론을 확인합니다. 저장된 이름과 실제 호스트 실행 이름을 따로 확인하세요. |
+
+- Scarab 패키지가 없거나 선택 시 검증에 실패하면 저장되지 않습니다. 시동 시 로딩에 실패하면 CD210으로 복귀하고 `SCARAB ERROR`를 표시합니다.
+- Springbok을 준비하던 중 초기 추론이 실패하면 다음 주차 연결 때 이전 모델로 복귀를 시도합니다. 다시 시도하려면 기존 모델을 선택하고 주차 중 재연결한 뒤 Springbok을 선택하세요. 콤마의 Git Pull로 젯슨 엔진을 설치할 수 없습니다.
+- 두 모델에는 NOO용 지도·내비 명령 입력이 없습니다. 기존 T6w5와 CD210 조합의 내부 대기 전환 기능도 적용되지 않습니다. 이 포트에서 두 모델의 실차 동작과 주행 지연은 확인 전입니다.
+
+### Springbok이 선택되지 않거나 이전 이름이 보일 때
+
+1. **Jetson Orin USB**에 전용 엔진이 준비됐는지 확인합니다. 콤마4에 포함된 Scarab 파일은 Jetson용 엔진으로 사용할 수 없습니다.
+2. 콤마가 켜진 오프로드 상태 또는 **P단 정차·주행 보조 해제** 상태에서 선택합니다. 주차 조건을 벗어나면 새 엔진 요청과 남은 업로드를 중단합니다.
+3. 다음 USB 연결 시 **Jetlink 호스트에 보낸 선택**과 **Jetlink 호스트 실행 중**을 비교하세요. 예를 들어 Springbok을 저장했어도 실행 중에 T6w5가 보이면 아직 T6w5가 연결돼 있습니다.
+4. 기존 동시 대기 전환을 사용하려면 외부 T6w5와 내부 CD210 조합을 유지하세요. 내부 모델을 Scarab으로 바꿔도 Jetson 설정은 남습니다.
+
+[콤마4의 가상 화면에서 세 가지 표시 비교하기](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Display) · [Springbok 입출력 규격](https://github.com/TUNAISGOD/openpilot/blob/TUNA-RUST/tools/jetlink/springbok/spec.json)
 
 ## V8과 T6w5 선택
 
@@ -46,6 +68,8 @@
 - 추가 계산이 최근 8회 중 3회 이상 50ms에 도달하거나 한 번이라도 150ms에 도달하면 해당 모델 프로세스가 다시 시작될 때까지 추가 계산을 중단합니다.
 
 ## NOO 표시
+
+**다음 NOO 설명은 내비 입력을 지원하는 모델에 해당합니다.** Springbok과 Scarab에서는 이 기능을 사용할 수 없습니다.
 
 콤마3·4 주행 화면과 당근비전에서 내비 지도 입력 상태를 확인할 수 있습니다. 콤마4에서는 오른쪽 아래 운전자 모니터링(DM) 영역 위에 NOO 배지를 둡니다. Jetson 패널과 디버그 정보가 함께 보이면 배지 옆에 조향비와 도로명이 들어갈 수 있습니다.
 
@@ -94,7 +118,7 @@
 
 ## 콤마 업데이트의 범위
 
-콤마의 Git Pull은 Jetson에 TensorRT 엔진이나 서비스를 설치하지 않습니다. Jetson에 엔진이 이미 설치되어 있어야 해당 캐시를 확인할 수 있습니다. 모델 원본과 장치별 엔진 파일은 이 저장소에서 배포하지 않습니다.
+콤마의 Git Pull은 Jetson에 TensorRT 엔진이나 서비스를 설치하지 않습니다. Jetson에 엔진이 이미 설치되어 있어야 해당 캐시를 확인할 수 있습니다. Jetson용 Springbok 원본과 TensorRT 엔진은 이 업데이트에 포함되지 않습니다. 콤마4 단독용 Scarab 실행 파일은 함께 설치됩니다.
 
 - [NX4용 Jetson 보조 모듈과 서버 패치](https://github.com/TUNAISGOD/openpilot/blob/TUNA-RUST/tools/jetlink/nx4_ccnc/README.md)
 - [T6w5 엔진 준비와 검증](https://github.com/TUNAISGOD/openpilot/blob/TUNA-RUST/tools/jetlink/n16_kr_t6w5/README.md)

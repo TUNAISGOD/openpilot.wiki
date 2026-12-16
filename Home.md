@@ -29,11 +29,22 @@ TUNA-RUST는 투싼 NX4의 순정 내비·계기판과 콤마4, Jetson을 연동
 | 지하에서 지도가 사라지거나 램프를 지나고 있다면? | [차량 GPS, 마지막 위치, RAMP와 MERGE](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Map) |
 | `WAITING FOR ROUTE`와 `CHECKING ROUTE`는 어떻게 다른가요? | [새 경로 대기와 교차로 확인](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Mapbox) |
 | 순정 안내와 지도 방향이 같은데 왜 감속하지 않았을까? | [분기 감속 조건, CCNC 계기판과 차로변경](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Driving) |
+| Scarab과 Springbok은 어디서 선택하나요? | [내부 모델과 Jetson 모델 선택](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Jetson) · [실행 상태 확인](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Display) |
 | T6w5를 선택했는데 왜 V8이 보일까? | [Jetson USB 연결, 실제 실행 모델과 NOO 색상](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Jetson) |
 | 주행을 다시 확인하려면? | [시간대로 영상·로그 받기와 감속 원인 대조](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Logs) |
 | 설정 이름이나 메뉴 위치를 찾으려면? | [이 브랜치의 메뉴 259개를 한국어로 검색하기](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Settings) |
 
 ## 최근 변경
+
+**2026년 12월 16일 · [배포판 `4b39b7bf`](https://github.com/TUNAISGOD/openpilot/commit/4b39b7bfe31f6b6c364010830262aee828ad3551)**에서 콤마4 단독용 **Scarab 1.0**과 Jetson Orin USB용 **Springbok 1.0**을 따로 선택할 수 있습니다. 업데이트 후에도 기존 T6w5 선택이 유지됩니다.
+
+[![콤마4 가상 예시. 왼쪽은 흰색 SCARAB, 오른쪽은 jetSON Springbok 1.0과 지연값 대기 표시입니다. 아래의 빨간 SCARAB ERROR는 CD210 복귀 예시입니다.](https://raw.githubusercontent.com/wiki/TUNAISGOD/openpilot/images/tuna/c4-model-choices.png)](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Display)
+
+Scarab 실행 파일은 업데이트에 포함됩니다. Springbok은 Jetson에 전용 엔진을 따로 준비해야 합니다. 두 신규 모델은 NOO를 지원하지 않으며 실차 검증 전입니다.
+
+[장치별 모델 선택 방법](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Jetson) · [한국어 릴리스 노트와 콤마4 패키지](https://github.com/TUNAISGOD/openpilot/releases/tag/tuna-c4-52c57b88703ae46a9e5c938ba29304be6b99625f) · [수동 업데이트](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Updates)
+
+### 앞선 내비 표시 개선
 
 **2026년 12월 16일 · [배포판 `81e42e47`](https://github.com/TUNAISGOD/openpilot/commit/81e42e47fbe5a2604a3e5a7bb685bb5f11a36496)**에서 경로가 바뀌면 이전 회전과 초록색 NOO를 지우고 새 안내를 확인합니다. 당근비전의 감속 이유도 비전 커브 `VTURN`, 좌우회전 `TURN`, 내비 커브 `CURVE`, 연결로 `RAMP`로 구분합니다.
 

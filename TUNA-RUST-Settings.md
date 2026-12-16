@@ -2,6 +2,8 @@
 
 [위키 홈](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST) · [지도](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Map) · [계기판과 감속](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Driving) · [Jetson과 NOO](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Jetson) · [원본 로그](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Logs) · [수동 업데이트](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Updates)
 
+**주행 모델은 당근웹 도구에서 선택합니다.** **도구 → 외부 주행 모델 → 모델 변경**의 **내부 주행 모델**에서 콤마4 단독용 Scarab 1.0을, **Jetson Orin USB**에서 준비된 Springbok 1.0을 선택할 수 있습니다. 기본 내부 모델은 CD210입니다. 두 신규 모델은 NOO를 지원하지 않습니다. [기기별 조건과 복귀](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Jetson) · [본체 표시](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Display)
+
 당근 설정 메뉴에 등록된 **259개 항목**을 기기에 표시되는 이름과 설정 키로 정리했습니다. 브라우저에서 찾기 기능으로 `vNAVI`, `사각지대`, `NOO`와 같은 단어나 설정 키를 검색하세요. 항목 이름의 괄호 속 숫자는 메뉴 제목의 일부이며 현재 기기의 저장값과 다를 수 있습니다.
 
 | 메뉴 | 항목 수 | 주요 내용 |

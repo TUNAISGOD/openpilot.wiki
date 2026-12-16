@@ -2,7 +2,7 @@
 
 [기능별 안내](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST) · [Jetson 모델 선택](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Jetson) · [당근웹 지도](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Map) · [업데이트](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Updates)
 
-**오른쪽 위 첫 줄에서 연결된 모델 이름을 확인하세요.** 그 아래에는 지연시간과 콤마4 상태가 나옵니다. `NOO` 배지는 모델용 경로 지도가 들어오는지 보여 줍니다.
+**오른쪽 위에서 모델 이름을 확인하세요.** Jetson이 연결되면 이름 아래에 지연시간과 콤마4 상태가 나옵니다. `NOO` 배지는 모델용 경로 지도가 들어오는지 보여 줍니다.
 
 이 그림은 콤마4 주행 화면의 배치를 재현한 **설명용 예시**입니다. 시각, 온도, 지연시간, 도로명과 배경은 가상입니다. 설정에 따라 시계, 디버그 정보, 배지의 위치와 크기가 달라질 수 있습니다.
 
@@ -28,6 +28,22 @@
 `MERGE -> 120m`는 오른쪽 합류 안내입니다. `curve 68`은 커브에 관한 속도 표시이고, 비전 기반 선회 속도는 같은 자리에 `vturn`으로 나옵니다. `DM ALERT`는 운전자 주의 경고입니다. 실제로 큰 경고창이 표시되면 화면 구성이 달라질 수 있습니다.
 
 순정 안내 정보가 오래됐거나 외부 경로가 우선하면 순정 분기 안내가 사라질 수 있습니다. 분기와 합류 안내가 나타나는 조건은 [계기판과 감속 안내](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Driving)에서 확인하세요.
+
+## Scarab과 Springbok을 어떻게 구분하나요?
+
+![콤마4 가상 예시. 왼쪽은 흰색 SCARAB, 오른쪽은 jetSON Springbok 1.0과 지연값 대기 표시입니다. 아래의 빨간 SCARAB ERROR는 CD210 복귀 예시입니다.](https://raw.githubusercontent.com/wiki/TUNAISGOD/openpilot/images/tuna/c4-model-choices.png)
+
+**왼쪽은 콤마4 단독, 오른쪽은 Jetson 연결을 가정한 가상 화면**입니다. 아래 빨간 배지는 별도의 로딩 실패 예시입니다. 그림의 온도와 CPU 수치는 예시이며 `Latency -- ms`는 아직 표시할 지연값이 없다는 뜻입니다.
+
+| 오른쪽 위 표시 | 의미와 확인 방법 |
+|---|---|
+| 흰색 `SCARAB` | 내부 모델로 Scarab을 불러왔습니다. 당근웹 **지난 주행 모델**에서도 확인할 수 있습니다. |
+| 빨간색 `SCARAB ERROR` | 선택한 Scarab을 불러오지 못해 CD210으로 복귀했습니다. **지난 주행 모델** 옆의 실패 사유를 확인하세요. |
+| `jetSON Springbok 1.0` | 연결된 Jetson 모델의 식별값이 Springbok과 일치합니다. 당근웹에 저장한 이름만으로는 이 표시가 바뀌지 않습니다. |
+
+Jetlink 연결·복구나 외부 GPU 상태가 우선 표시되면 내부 모델 배지가 가려질 수 있습니다. 두 모델 모두 NOO용 지도와 내비 명령을 받지 않습니다. 안내가 보이더라도 모델이 목적지 경로를 따라간다는 뜻은 아닙니다.
+
+[모델 선택, 적용 시점과 복귀 방법](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Jetson)
 
 ## 1. T6w5가 연결됐을 때
 

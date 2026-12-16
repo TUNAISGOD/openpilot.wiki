@@ -1,6 +1,6 @@
 # TUNA-RUST 기능별 위키
 
-<!-- tuna-source 81e42e47fbe5a2604a3e5a7bb685bb5f11a36496 -->
+<!-- tuna-source 4b39b7bfe31f6b6c364010830262aee828ad3551 -->
 
 [**콤마4 화면 예시와 NOO 색상**](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Display) · [**Mapbox 상황별 그림 10장**](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Mapbox) · [지도 설정](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Map) · [**주차 후 수동 Git Pull**](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Updates)
 
@@ -9,6 +9,20 @@
 투싼 NX4 HEV PE, 콤마4, USB로 연결한 Jetson Orin Nano Super 조합을 중심으로 정리한 개인 배포판입니다. 다른 차량에서는 순정 내비 신호, 계기판 옵션과 사용할 수 있는 기능이 다릅니다. 이 브랜치의 기능은 운전자 보조용입니다. 화면 표시를 근거로 차량이 스스로 회전하거나 감속할 것으로 판단하지 마세요.
 
 ## 이번 버전의 변경점
+
+2026년 12월 16일 [배포판 `4b39b7bf`](https://github.com/TUNAISGOD/openpilot/commit/4b39b7bfe31f6b6c364010830262aee828ad3551) 기준입니다. [한국어 릴리스 노트와 콤마4 패키지](https://github.com/TUNAISGOD/openpilot/releases/tag/tuna-c4-52c57b88703ae46a9e5c938ba29304be6b99625f) · [빌드 소스 `52c57b88`](https://github.com/TUNAISGOD/openpilot/commit/52c57b88703ae46a9e5c938ba29304be6b99625f) · [당근웹 수동 Git Pull](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Updates)
+
+당근웹 **도구 → 외부 주행 모델 → 모델 변경**에서 두 장치의 선택을 각각 저장합니다. 기존 설정과 기본 내부 모델 CD210은 유지됩니다.
+
+| 기능 | 확인할 수 있는 변화 |
+|---|---|
+| [콤마4 단독](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Jetson) | **내부 주행 모델 → Scarab 1.0**을 선택하면 다음 시동에 내부 모델로 불러옵니다. |
+| [Jetson Orin USB](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Jetson) | 준비된 **Springbok 1.0**을 T6w5와 별도로 선택합니다. 저장한 이름과 실제로 연결된 모델을 구분합니다. |
+| [콤마4 화면 예시](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Display) | `SCARAB`, `SCARAB ERROR`와 `jetSON Springbok 1.0`의 의미를 비교할 수 있습니다. |
+
+두 신규 모델은 NOO를 지원하지 않습니다. 주행 중 내부 모델 동시 대기 전환은 기존 T6w5와 CD210 조합에 한정됩니다. 새 모델의 실차 동작과 50ms 이내 처리는 아직 확인하지 않았습니다.
+
+### 이전 배포판 `81e42e47`에서 이어지는 안내
 
 2026년 12월 16일 [배포판 `81e42e47`](https://github.com/TUNAISGOD/openpilot/commit/81e42e47fbe5a2604a3e5a7bb685bb5f11a36496) 기준입니다. [한국어 릴리스 노트와 콤마4 패키지](https://github.com/TUNAISGOD/openpilot/releases/tag/tuna-c4-3e0d086491257f7bf8b15620f55f6e75be548b95) · [빌드 소스 `3e0d0864`](https://github.com/TUNAISGOD/openpilot/commit/3e0d086491257f7bf8b15620f55f6e75be548b95) · [당근웹 수동 Git Pull](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Updates)
 
@@ -77,6 +91,8 @@
 | 분기 앞에서 경로선이 끊기거나 직진선이 짧아요 | [지도 탐색 거리와 회전 후 경로 유지](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Map) |
 | 순정 내비와 지도가 일치했는데 감속하지 않았어요 | [표시와 속도 제어의 조건](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Driving) |
 | 계기판의 주변 차량과 주황색 차선 표시가 궁금해요 | [CCNC 계기판과 차로변경](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Driving) |
+| Springbok이 목록에서 선택되지 않아요 | [Jetson의 엔진 준비와 주차 조건](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Jetson) |
+| 콤마4 단독으로 Scarab을 쓰고 싶어요 | [내부 모델 선택과 본체 표시](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Display) |
 | T6w5를 골랐는데 콤마에 V8이 떠요 | [선택한 모델과 실행 중인 모델](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Jetson) |
 | NOO 배지 색이 바뀌거나 사라져요 | [NOO 배지의 의미](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Jetson) |
 | 영상과 로그를 같은 시간대로 받아 비교하고 싶어요 | [대시캠 원본 다운로드 및 분석](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Logs) |
