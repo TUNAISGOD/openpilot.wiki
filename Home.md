@@ -32,19 +32,21 @@ TUNA-RUST는 투싼 NX4의 순정 내비·계기판과 콤마4, Jetson을 연동
 | Scarab과 Springbok은 어디서 선택하나요? | [내부 모델과 Jetson 모델 선택](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Jetson) · [실행 상태 확인](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Display) |
 | T6w5를 선택했는데 왜 V8이 보일까? | [Jetson USB 연결, 실제 실행 모델과 NOO 색상](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Jetson) |
 | 주행을 다시 확인하려면? | [시간대로 영상·로그 받기와 감속 원인 대조](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Logs) |
-| 설정 이름이나 메뉴 위치를 찾으려면? | [이 브랜치의 메뉴 259개를 한국어로 검색하기](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Settings) |
+| 설정 이름이나 메뉴 위치를 찾으려면? | [이 브랜치의 메뉴 260개를 한국어로 검색하기](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Settings) |
 
 ## 최근 변경
 
-**2026년 12월 16일 · [배포판 `d9d8160b`](https://github.com/TUNAISGOD/openpilot/commit/d9d8160b4bb00ceec42462bfec352779a204b3d1)**
+**2026년 12월 16일 · [배포판 `b0b9c57e`](https://github.com/TUNAISGOD/openpilot/commit/b0b9c57e42e7d37f09b6765170cb16e7a654eb20)**
 
-콤마4 설정속도 옆 감속·램프·커브 숫자를 키웠습니다. 투싼 NX4의 차간 단계 알림, 내비별 카메라 감속 시간과 Jetson 전방 모델 준비 방식도 바뀌었습니다.
+Jetson 주행 응답을 우선하고 지연이 발생한 프레임의 시간을 표시합니다. 외부 앱이 속도 정보만 보내는 동안에도 순정 NOO 경로를 확인합니다. 투싼 NX4에서는 멀리서 받은 본선 커브를 다시 확인하는 조건을 추가했습니다.
+
+[![콤마4 가상 예시. 경고 프레임의 지연 59.4ms를 보여 줍니다.](https://raw.githubusercontent.com/wiki/TUNAISGOD/openpilot/images/tuna/c4-link-delay.png)](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Display)
 
 [![콤마4 가상 예시. 왼쪽은 흰색 SCARAB, 오른쪽은 Springbok과 Jetson 온도, 지연시간을 보여 줍니다. 아래의 빨간 SCARAB ERROR는 CD210 복귀 예시입니다.](https://raw.githubusercontent.com/wiki/TUNAISGOD/openpilot/images/tuna/c4-model-choices-springbok.png)](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Display)
 
 Scarab 실행 파일은 업데이트에 포함됩니다. Springbok은 Jetson에 전용 엔진을 따로 준비해야 합니다. 두 신규 모델은 NOO를 지원하지 않으며 실차 검증 전입니다.
 
-[장치별 모델 선택 방법](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Jetson) · [한국어 릴리스 노트와 콤마4 패키지](https://github.com/TUNAISGOD/openpilot/releases/tag/tuna-c4-bc8b08ae9ca0f1202608b059b77e6ef4457fc32b) · [수동 업데이트](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Updates)
+[장치별 모델 선택 방법](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Jetson) · [한국어 릴리스 노트와 콤마4 패키지](https://github.com/TUNAISGOD/openpilot/releases/tag/tuna-c4-39cb66e258bf07f9cd1ca172914620aa8c747c76) · [수동 업데이트](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Updates)
 
 ### 앞선 내비 표시 개선
 
@@ -62,9 +64,9 @@ Scarab 실행 파일은 업데이트에 포함됩니다. Springbok은 Jetson에 
 
 [지도에서 회전 방향을 표시하는 조건](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Map) · [콤마4의 초록색 NOO와 주황색 테두리](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Display) · [모델 지도 확인 기록](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Logs)
 
-아래는 앞선 버전부터 표시하는 Jetlink 지연 안내의 가상 예시입니다.
+연결 상태가 불안정할 때는 아래와 같이 표시됩니다.
 
-[![외부 모델 응답 지연이 주황색 Link delay로 나타난 콤마4 화면](https://raw.githubusercontent.com/wiki/TUNAISGOD/openpilot/images/tuna/c4-link-delay.png)](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Display)
+[![Link unstable과 61.0ms가 보이는 콤마4 가상 화면](https://raw.githubusercontent.com/wiki/TUNAISGOD/openpilot/images/tuna/c4-link-unstable.png)](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Display)
 
 [Jetlink 지연 읽기](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Display) · [45초가 지나면 바뀌는 지도](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Mapbox) · [주차 후 수동 업데이트](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Updates) · [콤마4 실행 파일 묶음](https://github.com/TUNAISGOD/openpilot/releases/tag/tuna-c4-947247c4a31df837115bcd9f009ca602b14a3f92)
 

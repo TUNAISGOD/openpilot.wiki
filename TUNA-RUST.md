@@ -1,18 +1,18 @@
 # TUNA-RUST 기능별 위키
 
-<!-- tuna-source d9d8160b4bb00ceec42462bfec352779a204b3d1 -->
+<!-- tuna-source b0b9c57e42e7d37f09b6765170cb16e7a654eb20 -->
 
 [**콤마4 화면 예시와 NOO 색상**](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Display) · [**Mapbox 상황별 그림 10장**](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Mapbox) · [지도 설정](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Map) · [**주차 후 수동 Git Pull**](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Updates)
 
-[공개 브랜치](https://github.com/TUNAISGOD/openpilot/tree/TUNA-RUST) · [변경 이력](https://github.com/TUNAISGOD/openpilot/commits/TUNA-RUST) · [업데이트 방법](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Updates) · [한국어 설정 사전 259개](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Settings)
+[공개 브랜치](https://github.com/TUNAISGOD/openpilot/tree/TUNA-RUST) · [변경 이력](https://github.com/TUNAISGOD/openpilot/commits/TUNA-RUST) · [업데이트 방법](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Updates) · [한국어 설정 사전 260개](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Settings)
 
 투싼 NX4 HEV PE, 콤마4, USB로 연결한 Jetson Orin Nano Super 조합을 중심으로 정리한 개인 배포판입니다. 다른 차량에서는 순정 내비 신호, 계기판 옵션과 사용할 수 있는 기능이 다릅니다. 이 브랜치의 기능은 운전자 보조용입니다. 화면 표시를 근거로 차량이 스스로 회전하거나 감속할 것으로 판단하지 마세요.
 
 ## 이번 버전의 변경점
 
-2026년 12월 16일 [배포판 `d9d8160b`](https://github.com/TUNAISGOD/openpilot/commit/d9d8160b4bb00ceec42462bfec352779a204b3d1) 기준입니다. [한국어 릴리스 노트와 콤마4 패키지](https://github.com/TUNAISGOD/openpilot/releases/tag/tuna-c4-bc8b08ae9ca0f1202608b059b77e6ef4457fc32b) · [빌드 소스 `bc8b08ae`](https://github.com/TUNAISGOD/openpilot/commit/bc8b08ae9ca0f1202608b059b77e6ef4457fc32b) · [당근웹 수동 Git Pull](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Updates)
+2026년 12월 16일 [배포판 `b0b9c57e`](https://github.com/TUNAISGOD/openpilot/commit/b0b9c57e42e7d37f09b6765170cb16e7a654eb20) 기준입니다. [한국어 릴리스 노트와 콤마4 패키지](https://github.com/TUNAISGOD/openpilot/releases/tag/tuna-c4-39cb66e258bf07f9cd1ca172914620aa8c747c76) · [빌드 소스 `39cb66e2`](https://github.com/TUNAISGOD/openpilot/commit/39cb66e258bf07f9cd1ca172914620aa8c747c76) · [당근웹 수동 Git Pull](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Updates)
 
-콤마4 설정속도 옆 감속·램프·커브 숫자를 키웠습니다. 투싼 NX4의 차간 단계 알림, 내비별 카메라 감속 시간과 Jetson 전방 모델 준비 방식도 바뀌었습니다. [콤마4 가상 예시](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Display) · [내비와 차간거리](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Driving) · [Jetson 보조 인식](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Jetson)
+Jetson 주행 응답을 우선하고 지연이 발생한 프레임의 시간을 표시합니다. 외부 앱이 속도 정보만 보내는 동안에도 순정 NOO 경로를 확인합니다. 투싼 NX4에서는 멀리서 받은 본선 커브를 다시 확인하는 조건을 추가했습니다. [콤마4 가상 예시](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Display) · [내비와 차간거리](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Driving) · [Jetson 보조 인식](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Jetson)
 
 ### 기존 모델 선택과 연결 표시
 

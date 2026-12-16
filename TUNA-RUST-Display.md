@@ -116,9 +116,11 @@ Jetlink 연결·복구나 외부 GPU 상태가 우선 표시되면 내부 모델
 
 | 한 프레임이 50ms를 넘은 예 | 연속으로 50ms를 넘은 예 |
 |---|---|
-| ![T6w5 주황색 테두리와 Link delay 53ms](https://raw.githubusercontent.com/wiki/TUNAISGOD/openpilot/images/tuna/c4-link-delay.png) | ![N16 v8 주황색 테두리와 Link unstable 61ms](https://raw.githubusercontent.com/wiki/TUNAISGOD/openpilot/images/tuna/c4-link-unstable.png) |
+| ![T6w5 주황색 테두리와 Link delay 59.4ms](https://raw.githubusercontent.com/wiki/TUNAISGOD/openpilot/images/tuna/c4-link-delay.png) | ![N16 v8 주황색 테두리와 Link unstable 61.0ms](https://raw.githubusercontent.com/wiki/TUNAISGOD/openpilot/images/tuna/c4-link-unstable.png) |
 
 `Link delay`와 `Link unstable`은 두 모델 모두에서 나타날 수 있습니다. 같은 모델과 연결에서 최근 2초 이내에 확인한 상태만 표시합니다. 이미 연결 오류가 발생한 경우 오류 표시가 우선합니다. 급작스러운 단절은 사전 표시 없이 발생할 수 있습니다. 수동 조작 경고가 뜨면 즉시 직접 운전하고 주차한 뒤 [진단 기록](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Logs)을 확인하세요.
+
+위 두 화면은 가상 예시입니다. 경고 옆의 숫자는 해당 경고를 발생시킨 프레임의 처리 시간입니다. 예를 들어 59.4ms 뒤에 곧바로 37.9ms가 측정돼도 최대 2초 동안 `Link delay · 59.4 ms`가 보입니다. 경고가 끝나면 현재 수치로 돌아갑니다. 경고 프레임의 측정값이 없으면 문구만 표시합니다.
 
 ### 숫자가 사라지거나 빨갛게 보이면
 
