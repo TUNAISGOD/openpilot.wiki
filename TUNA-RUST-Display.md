@@ -31,6 +31,12 @@
 
 순정 안내 정보가 오래됐거나 외부 경로가 우선하면 순정 분기 안내가 사라질 수 있습니다. 분기와 합류 안내가 나타나는 조건은 [계기판과 감속 안내](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Driving)에서 확인하세요.
 
+## LS2 Nav v2 A0 연결 표시
+
+![콤마4 가상 화면 예시. 오른쪽 위에 LS2N A0와 젯슨 온도가 나타나고 첫 지연값을 기다리는 모습](https://raw.githubusercontent.com/wiki/TUNAISGOD/openpilot/images/tuna/c4-ls2-nav-v2.png)
+
+**가상 화면 예시**입니다. 당근웹에서 [LS2 Nav v2 A0](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Jetson)를 선택한 뒤 실제 연결된 모델이 일치하면 오른쪽 위에 **LS2N A0**가 표시됩니다. 설치만 마쳤다면 기존 모델 이름이 보입니다. `Latency -- ms`는 첫 지연값을 기다리는 상태입니다. 온도와 숫자는 설명용입니다.
+
 ## Springbok 연결 표시
 
 ![콤마4 가상 화면. 오른쪽 위에 Springbok과 젯슨 온도 54°C가 보이고 아래에 지연시간과 콤마 온도, CPU 사용률이 표시됩니다.](https://raw.githubusercontent.com/wiki/TUNAISGOD/openpilot/images/tuna/c4-springbok.png)

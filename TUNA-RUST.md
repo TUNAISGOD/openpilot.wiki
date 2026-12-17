@@ -1,6 +1,6 @@
 # TUNA-RUST 기능별 위키
 
-<!-- tuna-source b0b9c57e42e7d37f09b6765170cb16e7a654eb20 -->
+<!-- tuna-source 057a0d1de8b90d27b25275711da503a700542208 -->
 
 [**콤마4 화면 예시와 NOO 색상**](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Display) · [**Mapbox 상황별 그림 10장**](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Mapbox) · [지도 설정](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Map) · [**주차 후 수동 Git Pull**](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Updates)
 
@@ -10,21 +10,24 @@
 
 ## 이번 버전의 변경점
 
-2026년 12월 16일 [배포판 `b0b9c57e`](https://github.com/TUNAISGOD/openpilot/commit/b0b9c57e42e7d37f09b6765170cb16e7a654eb20) 기준입니다. [한국어 릴리스 노트와 콤마4 패키지](https://github.com/TUNAISGOD/openpilot/releases/tag/tuna-c4-39cb66e258bf07f9cd1ca172914620aa8c747c76) · [빌드 소스 `39cb66e2`](https://github.com/TUNAISGOD/openpilot/commit/39cb66e258bf07f9cd1ca172914620aa8c747c76) · [당근웹 수동 Git Pull](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Updates)
+2026년 12월 17일 [배포판 `057a0d1d`](https://github.com/TUNAISGOD/openpilot/commit/057a0d1de8b90d27b25275711da503a700542208) 기준입니다. [한국어 릴리스 노트와 콤마4 패키지](https://github.com/TUNAISGOD/openpilot/releases/tag/tuna-c4-dbfdda5320ce91bd94d81266be352001c0f675be) · [빌드 소스 `dbfdda53`](https://github.com/TUNAISGOD/openpilot/commit/dbfdda5320ce91bd94d81266be352001c0f675be) · [당근웹 수동 Git Pull](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Updates)
 
-Jetson 주행 응답을 우선하고 지연이 발생한 프레임의 시간을 표시합니다. 외부 앱이 속도 정보만 보내는 동안에도 순정 NOO 경로를 확인합니다. 투싼 NX4에서는 멀리서 받은 본선 커브를 다시 확인하는 조건을 추가했습니다. [콤마4 가상 예시](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Display) · [내비와 차간거리](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Driving) · [Jetson 보조 인식](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Jetson)
+당근웹 **Git Pull** 후 호환되는 Jetson Orin과 주차 중 USB로 연결하면 [LS2 Nav v2 A0](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Jetson) 엔진을 자동으로 준비합니다. 기존 모델 선택은 유지됩니다. LS2를 쓰려면 준비가 끝난 뒤 당근웹에서 직접 선택하세요. [콤마4 가상 예시](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Display) · [내비와 차간거리](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Driving) · [Jetson 보조 인식](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Jetson)
 
-### 기존 모델 선택과 연결 표시
+[LS2N A0 연결 화면 예시](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Display)
 
-당근웹 **도구 → 외부 주행 모델 → 모델 변경**에서는 정식 이름인 **Springbok 1.0**을 사용합니다. 두 장치의 선택을 각각 저장할 수 있습니다. 기존 설정과 기본 내부 모델 CD210은 유지됩니다.
+### 장치별 모델 선택과 연결 표시
+
+당근웹 **도구 → 외부 주행 모델 → 모델 변경**에서는 **LS2 Nav v2 A0**와 **Springbok 1.0**을 정식 이름으로 표시합니다. 두 장치의 선택을 각각 저장할 수 있습니다. 기존 설정과 기본 내부 모델 CD210은 유지됩니다.
 
 | 기능 | 확인할 수 있는 변화 |
 |---|---|
+| [LS2 Nav v2 A0](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Jetson) | 주차 중 자동으로 준비됩니다. 직접 선택 후 실제로 연결되면 콤마4에 **LS2N A0**가 표시됩니다. |
 | [콤마4 단독](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Jetson) | **내부 주행 모델 → Scarab 1.0**을 선택하면 다음 시동에 내부 모델로 불러옵니다. |
 | [Jetson Orin USB](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Jetson) | 준비된 **Springbok 1.0**을 T6w5와 별도로 선택합니다. 저장한 이름과 실제로 연결된 모델을 구분합니다. |
 | [콤마4 화면 예시](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Display) | `SCARAB`, `SCARAB ERROR`와 `Springbok`의 의미를 비교할 수 있습니다. |
 
-두 신규 모델은 NOO를 지원하지 않습니다. 주행 중 내부 모델 동시 대기 전환은 기존 T6w5와 CD210 조합에 한정됩니다. 새 모델의 실차 동작과 50ms 이내 처리는 아직 확인하지 않았습니다.
+Scarab과 Springbok은 NOO를 지원하지 않습니다. LS2는 지도 입력을 지원하며 실제 NOO 동작은 검증 전입니다. 주행 중 내부 모델 동시 대기 전환은 기존 T6w5와 CD210 조합에 한정됩니다. 새 모델의 실차 동작과 50ms 이내 처리는 아직 확인하지 않았습니다.
 
 ### 이전 배포판 `81e42e47`에서 이어지는 안내
 
@@ -86,6 +89,7 @@ Jetson 주행 응답을 우선하고 지연이 발생한 프레임의 시간을 
 | 상황 | 열어볼 문서 |
 |---|---|
 | 설정 이름을 보고 어떤 기능인지 알고 싶어요 | [메뉴별 한국어 설명과 설정 키](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Settings) |
+| LS2를 설치하고 선택하고 싶어요 | [LS2 Nav v2 A0 자동 설치와 모델 선택](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Jetson) |
 | 콤마4에서 ‘젯슨 지연’이 들렸어요 | [50ms 안내와 내부 모델 전환 조건](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Jetson) |
 | 자동 방향지시등을 취소하거나 사각지대 경고를 확인하고 싶어요 | [ATC 방향지시등과 BSD 경고](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Driving) |
 | 새 버전이 있어도 주차한 뒤 직접 받고 싶어요 | [처음 연결할 때와 다음 업데이트의 차이](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Updates) |
