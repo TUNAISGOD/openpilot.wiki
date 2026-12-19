@@ -36,6 +36,10 @@ TUNA-RUST는 투싼 NX4의 순정 내비·계기판과 콤마4, Jetson을 연동
 
 ## 최근 변경
 
+2026년 12월 19일 [배포판 `b418ff8b`](https://github.com/TUNAISGOD/openpilot/commit/b418ff8bebc78665c8590fce061bc22586d2dc7c) · [한국어 릴리스 노트와 콤마4 패키지](https://github.com/TUNAISGOD/openpilot/releases/tag/tuna-c4-e967cfd18170d90dd60534fd7b193d1590363a68) · [빌드 소스 `e967cfd1`](https://github.com/TUNAISGOD/openpilot/commit/e967cfd18170d90dd60534fd7b193d1590363a68) · [당근웹 수동 Git Pull](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Updates)
+
+CCNC 차선 표시나 차선 변경 차단을 켜면 콤마4의 [VISION 카드](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Display#vision-카드)가 표시용 인식 결과를 기준으로 상태를 보여 줍니다. **작동(ON)** 중에도 확인되지 않은 차선은 `?`로 보입니다. 작동 표시는 차선 변경 허가를 뜻하지 않습니다. **실기 미검증**입니다.
+
 **2026년 12월 17일 · [배포판 `057a0d1d`](https://github.com/TUNAISGOD/openpilot/commit/057a0d1de8b90d27b25275711da503a700542208)**
 
 당근웹 **Git Pull** 후 호환되는 Jetson Orin과 주차 중 USB로 연결하면 [LS2 Nav v2 A0](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Jetson) 엔진을 자동으로 준비합니다. 기존 모델 선택은 유지됩니다. LS2를 쓰려면 준비가 끝난 뒤 당근웹에서 직접 선택하세요.

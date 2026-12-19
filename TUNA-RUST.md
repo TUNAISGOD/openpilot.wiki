@@ -1,6 +1,6 @@
 # TUNA-RUST 기능별 위키
 
-<!-- tuna-source 057a0d1de8b90d27b25275711da503a700542208 -->
+<!-- tuna-source b418ff8bebc78665c8590fce061bc22586d2dc7c -->
 
 [**콤마4 화면 예시와 NOO 색상**](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Display) · [**Mapbox 상황별 그림 10장**](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Mapbox) · [지도 설정](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Map) · [**주차 후 수동 Git Pull**](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Updates)
 
@@ -9,6 +9,12 @@
 투싼 NX4 HEV PE, 콤마4, USB로 연결한 Jetson Orin Nano Super 조합을 중심으로 정리한 개인 배포판입니다. 다른 차량에서는 순정 내비 신호, 계기판 옵션과 사용할 수 있는 기능이 다릅니다. 이 브랜치의 기능은 운전자 보조용입니다. 화면 표시를 근거로 차량이 스스로 회전하거나 감속할 것으로 판단하지 마세요.
 
 ## 이번 버전의 변경점
+
+2026년 12월 19일 [배포판 `b418ff8b`](https://github.com/TUNAISGOD/openpilot/commit/b418ff8bebc78665c8590fce061bc22586d2dc7c) · [한국어 릴리스 노트와 콤마4 패키지](https://github.com/TUNAISGOD/openpilot/releases/tag/tuna-c4-e967cfd18170d90dd60534fd7b193d1590363a68) · [빌드 소스 `e967cfd1`](https://github.com/TUNAISGOD/openpilot/commit/e967cfd18170d90dd60534fd7b193d1590363a68) · [당근웹 수동 Git Pull](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Updates)
+
+CCNC 차선 표시나 차선 변경 차단을 쓰면 [VISION 카드](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Display#vision-카드)에서 표시용 인식 결과가 최신인지 확인할 수 있습니다. 왼쪽과 오른쪽 차선 표시는 각각 500ms가 지나면 만료됩니다. 설정 경로와 기본값, 차량 제어와 차선 변경 차단 동작은 그대로입니다. **실기 미검증**입니다.
+
+### 12월 17일 배포 내용
 
 2026년 12월 17일 [배포판 `057a0d1d`](https://github.com/TUNAISGOD/openpilot/commit/057a0d1de8b90d27b25275711da503a700542208) 기준입니다. [한국어 릴리스 노트와 콤마4 패키지](https://github.com/TUNAISGOD/openpilot/releases/tag/tuna-c4-dbfdda5320ce91bd94d81266be352001c0f675be) · [빌드 소스 `dbfdda53`](https://github.com/TUNAISGOD/openpilot/commit/dbfdda5320ce91bd94d81266be352001c0f675be) · [당근웹 수동 Git Pull](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Updates)
 
