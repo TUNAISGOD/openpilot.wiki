@@ -10,7 +10,7 @@
 
 ## 이번 버전의 변경점
 
-[Parallax Personal 3.10.4](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Jetson#parallax-personal-3104)를 Jetson에서 선택하고 **당근크루즈모드 3**을 켜면 콤마4에서 [자동 전환 상태](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Display#parallax-자동-전환)를 확인할 수 있습니다. 기본값 **0**은 기존 방식입니다. 실험 기능이며 실차 동작은 확인 전입니다.
+[NX4 CCNC 젯슨 모델 선택](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Jetson)에서 Parallax 4.0.7과 Springbock NOO v8의 차이와 복귀 방법을 확인하세요. 젯슨에 별도 설치가 필요합니다. 당근크루즈모드 기본값은 **0**입니다. [콤마4 실행 모델 표시](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Display#연결된-모델-확인)에서 두 이름을 비교할 수 있습니다.
 
 ### 12월 19일 배포 내용
 

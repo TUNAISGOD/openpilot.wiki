@@ -8,7 +8,9 @@
 
 ## Parallax 자동 전환
 
-**왼쪽 현재 속도 바로 위**의 주행 모드 자리를 보세요. 모드 3을 선택해도 `PX AUTO`가 계속 켜져 있지는 않습니다.
+**왼쪽 현재 속도 바로 위**의 주행 모드 자리를 보세요. 모드 3에서 흰색 `PX READY`는 자동 전환 대기 상태입니다. 해당 구간에서 제어 요청까지 확인되면 초록색 `PX AUTO`로 바뀝니다. 연결이 달라지거나 상태가 오래되면 이전 표시를 유지하지 않습니다.
+
+![가상 예시. 왼쪽 속도 위 흰색 PX READY는 자동 전환 대기 상태입니다.](https://raw.githubusercontent.com/wiki/TUNAISGOD/openpilot/images/tuna/c4-grid8-ready.png)
 
 | 초록색 `PX AUTO` | 주황색 `PX OFF` |
 |:---:|:---:|
@@ -17,15 +19,21 @@
 
 주행 모드 부분을 확대한 **가상 예시**입니다. 두 그림의 속도는 설명용이며 전환 기준이 아닙니다. 브레이크 홀드나 소프트 홀드 중에는 홀드 표시가 우선합니다. 차량 상태나 제어 정보가 늦게 들어오면 초록색 표시가 사라질 수 있습니다.
 
-**색상만 보고 정지나 회전을 예상하지 마세요.** `PX OFF`는 자동 전환의 일시정지를 뜻합니다. 크루즈 작동 여부는 별도로 확인하세요. [사용 조건과 LFA 버튼으로 다시 켜는 방법](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Jetson#parallax-personal-3104)
+**색상만 보고 정지나 회전을 예상하지 마세요.** `PX OFF`는 자동 전환의 일시정지를 뜻합니다. 크루즈 작동 여부는 별도로 확인하세요. [사용 조건과 LFA 버튼으로 다시 켜는 방법](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Jetson#콤마4와-설정-확인)
 
 **모드 3인데도 `PX AUTO`가 보이지 않으면** 먼저 연결된 모델과 크루즈 작동 상태를 확인하세요. 카메라 보정이 끝나지 않았거나 일반·광각 전방 영상이 함께 들어오지 않으면 기존 제어를 유지합니다.
 
 ### 연결된 모델 확인
 
-당근웹에서 선택한 **Parallax Personal 3.10.4**가 연결되면 오른쪽 위에 `jetSON Parallax`가 보입니다. 모델 이름만으로는 자동 전환 상태를 알 수 없습니다. 아래는 온도와 지연시간을 임의로 넣은 **가상 예시**입니다.
+오른쪽 위 이름은 젯슨에서 실행 중인 프로필입니다. 저장된 선택이나 모델 해시만으로는 표시하지 않습니다. 두 화면 모두 위치와 측정값을 임의로 만든 **가상 예시**입니다. 왼쪽 PX 표시는 제안 반영 상태이고 오른쪽 이름은 사용 중인 모델입니다. NOO v8도 PX 제안을 받을 수 있습니다. 모델 이름만으로는 제어가 활성화됐는지 알 수 없습니다.
 
-![콤마4 오른쪽 위 가상 예시. jetSON Parallax 아래에 지연시간과 콤마4 온도, CPU 사용률이 표시됩니다.](https://raw.githubusercontent.com/wiki/TUNAISGOD/openpilot/images/tuna/c4-px-model.png)
+**Parallax 4.0.7**은 `PX 4.0.7`로 표시합니다. 내비 경로를 사용하지 않습니다.
+
+![가상 예시. 콤마4 오른쪽 위에 PX 4.0.7과 지연시간, 온도 및 CPU 사용률이 보입니다.](https://raw.githubusercontent.com/wiki/TUNAISGOD/openpilot/images/tuna/c4-grid8-px.png)
+
+**Springbock NOO v8**은 `SB NOO v8`로 표시합니다. 별도 NOO 배지는 지도 입력 상태를 나타냅니다.
+
+![가상 예시. 콤마4 오른쪽 위에 SB NOO v8이 표시되고 아래에 초록 NOO 배지가 보입니다.](https://raw.githubusercontent.com/wiki/TUNAISGOD/openpilot/images/tuna/c4-grid8-noo.png)
 
 ## VISION 카드
 
