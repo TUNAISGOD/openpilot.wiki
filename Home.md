@@ -30,13 +30,18 @@ TUNA-RUST는 투싼 NX4의 순정 내비·계기판과 콤마4, Jetson을 연동
 | `WAITING FOR ROUTE`와 `CHECKING ROUTE`는 어떻게 다른가요? | [새 경로 대기와 교차로 확인](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Mapbox) |
 | 순정 안내와 지도 방향이 같은데 왜 감속하지 않았을까? | [분기 감속 조건, CCNC 계기판과 차로변경](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Driving) |
 | LS2, Scarab과 Springbok은 어디서 선택하나요? | [내부 모델과 Jetson 모델 선택](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Jetson) · [실행 상태 확인](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Display) |
+| 속도 위에 `PX AUTO` 또는 `PX OFF`가 떠요 | [두 표시의 차이](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Display#parallax-자동-전환) · [모드 3 설정과 일시정지](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Jetson#parallax-personal-3104) |
 | T6w5를 선택했는데 왜 V8이 보일까? | [Jetson USB 연결, 실제 실행 모델과 NOO 색상](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Jetson) |
 | 주행을 다시 확인하려면? | [시간대로 영상·로그 받기와 감속 원인 대조](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Logs) |
-| 설정 이름이나 메뉴 위치를 찾으려면? | [이 브랜치의 메뉴 260개를 한국어로 검색하기](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Settings) |
+| 설정 이름이나 메뉴 위치를 찾으려면? | [이 브랜치의 메뉴 266개를 한국어로 검색하기](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Settings) |
 
 ## 최근 변경
 
-2026년 12월 19일 [배포판 `b418ff8b`](https://github.com/TUNAISGOD/openpilot/commit/b418ff8bebc78665c8590fce061bc22586d2dc7c) · [한국어 릴리스 노트와 콤마4 패키지](https://github.com/TUNAISGOD/openpilot/releases/tag/tuna-c4-e967cfd18170d90dd60534fd7b193d1590363a68) · [빌드 소스 `e967cfd1`](https://github.com/TUNAISGOD/openpilot/commit/e967cfd18170d90dd60534fd7b193d1590363a68) · [당근웹 수동 Git Pull](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Updates)
+[Parallax Personal 3.10.4](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Jetson#parallax-personal-3104)를 Jetson에서 선택하고 **당근크루즈모드 3**을 켜면 콤마4에서 [자동 전환 상태](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Display#parallax-자동-전환)를 확인할 수 있습니다. 기본값 **0**은 기존 방식입니다. 실험 기능이며 실차 동작은 확인 전입니다.
+
+### 12월 19일 배포 내용
+
+2026년 12월 20일 [배포판 `a28425f7`](https://github.com/TUNAISGOD/openpilot/commit/a28425f7bcc9ff9a2adb34466a751eb7ae329364) · [한국어 릴리스 노트와 콤마4 패키지](https://github.com/TUNAISGOD/openpilot/releases/tag/tuna-c4-48d903aaa98b7f1890e5f4655dec07e72d016b11) · [빌드 소스 `48d903aa`](https://github.com/TUNAISGOD/openpilot/commit/48d903aaa98b7f1890e5f4655dec07e72d016b11) · [당근웹 수동 Git Pull](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Updates)
 
 CCNC 차선 표시나 차선 변경 차단을 켜면 콤마4의 [VISION 카드](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Display#vision-카드)가 표시용 인식 결과를 기준으로 상태를 보여 줍니다. **작동(ON)** 중에도 확인되지 않은 차선은 `?`로 보입니다. 작동 표시는 차선 변경 허가를 뜻하지 않습니다. **실기 미검증**입니다.
 

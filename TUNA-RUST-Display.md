@@ -6,6 +6,27 @@
 
 이 그림은 콤마4 주행 화면의 배치를 재현한 **설명용 예시**입니다. 시각, 온도, 지연시간, 도로명과 배경은 가상입니다. 설정에 따라 시계, 디버그 정보, 배지의 위치와 크기가 달라질 수 있습니다.
 
+## Parallax 자동 전환
+
+**왼쪽 현재 속도 바로 위**의 주행 모드 자리를 보세요. 모드 3을 선택해도 `PX AUTO`가 계속 켜져 있지는 않습니다.
+
+| 초록색 `PX AUTO` | 주황색 `PX OFF` |
+|:---:|:---:|
+| ![콤마4 왼쪽 가상 예시. 현재 속도 42 위에 초록색 PX AUTO가 보입니다.](https://raw.githubusercontent.com/wiki/TUNAISGOD/openpilot/images/tuna/c4-px-auto.png) | ![콤마4 왼쪽 가상 예시. 현재 속도 42 위에 주황색 PX OFF가 보입니다.](https://raw.githubusercontent.com/wiki/TUNAISGOD/openpilot/images/tuna/c4-px-off.png) |
+| Parallax 제안을 사용 중입니다. | 운전자가 자동 전환을 잠시 멈췄습니다. |
+
+주행 모드 부분을 확대한 **가상 예시**입니다. 두 그림의 속도는 설명용이며 전환 기준이 아닙니다. 브레이크 홀드나 소프트 홀드 중에는 홀드 표시가 우선합니다. 차량 상태나 제어 정보가 늦게 들어오면 초록색 표시가 사라질 수 있습니다.
+
+**색상만 보고 정지나 회전을 예상하지 마세요.** `PX OFF`는 자동 전환의 일시정지를 뜻합니다. 크루즈 작동 여부는 별도로 확인하세요. [사용 조건과 LFA 버튼으로 다시 켜는 방법](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Jetson#parallax-personal-3104)
+
+**모드 3인데도 `PX AUTO`가 보이지 않으면** 먼저 연결된 모델과 크루즈 작동 상태를 확인하세요. 카메라 보정이 끝나지 않았거나 일반·광각 전방 영상이 함께 들어오지 않으면 기존 제어를 유지합니다.
+
+### 연결된 모델 확인
+
+당근웹에서 선택한 **Parallax Personal 3.10.4**가 연결되면 오른쪽 위에 `jetSON Parallax`가 보입니다. 모델 이름만으로는 자동 전환 상태를 알 수 없습니다. 아래는 온도와 지연시간을 임의로 넣은 **가상 예시**입니다.
+
+![콤마4 오른쪽 위 가상 예시. jetSON Parallax 아래에 지연시간과 콤마4 온도, CPU 사용률이 표시됩니다.](https://raw.githubusercontent.com/wiki/TUNAISGOD/openpilot/images/tuna/c4-px-model.png)
+
 ## VISION 카드
 
 콤마4 mici 주행 화면 오른쪽 아래에서 카드 상단의 상태와 그 아래 왼쪽(`L`)·오른쪽(`R`) 차선을 따로 읽으세요. CCNC 차선 표시나 차선 변경 차단을 하나라도 켜면 카드가 제어용 차선 값(`xiaogeVision.lane.valid`) 대신 표시 전용 인식 결과(StripNet)를 기준으로 상태를 정합니다.
@@ -107,7 +128,7 @@ Jetlink 연결·복구나 외부 GPU 상태가 우선 표시되면 내부 모델
 
 ![콤마4 화면 예시. T6w5와 같은 위치에 jetSON N16 v8, 그 아래에 Latency 39.5 ms가 보임](https://raw.githubusercontent.com/wiki/TUNAISGOD/openpilot/images/tuna/c4-v8.png)
 
-**당근웹에서 T6w5를 골랐는데도 `jetSON N16 v8`이 보인다면** 아직 V8이 연결돼 있습니다. 주차 상태에서 당근웹의 **도구 → 외부 주행 모델 → Jetson Orin USB**를 엽니다.
+**당근웹에서 T6w5를 골랐는데도 `jetSON N16 v8`이 보인다면** 아직 V8이 연결돼 있습니다. 주차 상태에서 당근웹의 **도구 → 모델 변경 → 젯슨 모델**를 엽니다.
 
 1. **Jetlink 호스트에 보낸 선택**에서 요청한 모델을 확인합니다.
 2. **Jetlink 호스트 실행 중**에서 연결된 모델을 확인합니다. 재연결 대기 중에는 두 이름이 다를 수 있습니다.

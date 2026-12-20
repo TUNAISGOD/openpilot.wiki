@@ -2,15 +2,15 @@
 
 [위키 홈](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST) · [지도](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Map) · [계기판과 감속](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Driving) · [Jetson과 NOO](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Jetson) · [원본 로그](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Logs) · [수동 업데이트](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Updates)
 
-**주행 모델은 당근웹 도구에서 선택합니다.** **도구 → 외부 주행 모델 → 모델 변경**의 **내부 주행 모델**에서 콤마4 단독용 Scarab 1.0을, **Jetson Orin USB**에서 준비된 Springbok 1.0을 선택할 수 있습니다. 기본 내부 모델은 CD210입니다. 두 신규 모델은 NOO를 지원하지 않습니다. [기기별 조건과 복귀](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Jetson) · [본체 표시](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Display)
+**주행 모델은 당근웹 도구에서 선택합니다.** **도구 → 모델 변경**의 **내부 주행 모델**에서 콤마4 단독용 Scarab 1.0을, **Jetson Orin USB**에서 준비된 Springbok 1.0을 선택할 수 있습니다. 기본 내부 모델은 CD210입니다. 두 신규 모델은 NOO를 지원하지 않습니다. [기기별 조건과 복귀](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Jetson) · [본체 표시](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Display)
 
-당근 설정 메뉴에 등록된 **260개 항목**을 기기에 표시되는 이름과 설정 키로 정리했습니다. 브라우저에서 찾기 기능으로 `vNAVI`, `사각지대`, `NOO`와 같은 단어나 설정 키를 검색하세요. 항목 이름의 괄호 속 숫자는 메뉴 제목의 일부이며 현재 기기의 저장값과 다를 수 있습니다.
+당근 설정 메뉴에 등록된 **266개 항목**을 기기에 표시되는 이름과 설정 키로 정리했습니다. 브라우저에서 찾기 기능으로 `vNAVI`, `사각지대`, `NOO`와 같은 단어나 설정 키를 검색하세요. 항목 이름의 괄호 속 숫자는 메뉴 제목의 일부이며 현재 기기의 저장값과 다를 수 있습니다.
 
 | 메뉴 | 항목 수 | 주요 내용 |
 |---|---:|---|
-| [주행 제어](#주행-제어) | 170 | 시작 동작, 버튼, 차량 조향, 커브·턴, 속도와 차간거리 |
+| [주행 제어](#주행-제어) | 175 | 시작 동작, 버튼, 차량 조향, 커브·턴, 속도와 차간거리 |
 | [CCNC 설정](#ccnc-설정) | 7 | 계기판, 차선, 주변 차량과 차로변경 제한 |
-| [차량·하드웨어](#차량하드웨어) | 39 | 차종별 기능, 방향지시등, 레이더, 운전자 감시 |
+| [차량·하드웨어](#차량하드웨어) | 40 | 차종별 기능, 방향지시등, 레이더, 운전자 감시 |
 | [화면 표시](#화면-표시) | 35 | 차선·경로, 주행 화면과 외부 HUD |
 | [시스템](#시스템) | 9 | 녹화, 전원, 네트워크, 소리와 소프트웨어 |
 
@@ -54,7 +54,7 @@
 |---|---|
 | 크루즈버튼작동모드(0)<br>`CruiseButtonMode` | 크루즈 버튼을 일반 방식이나 사용자 지정 방식으로 동작시킵니다. |
 | 캔슬버튼작동모드(0)<br>`CancelButtonMode` | 취소 버튼이 속도 제어만 해제할지 조향 보조도 함께 해제할지 정합니다. |
-| LFA버튼작동모드(0)<br>`LfaButtonMode` | 차로 유지 보조 버튼으로 실행할 작업을 선택합니다. |
+| LFA버튼작동모드(0)<br>`LfaButtonMode` | 기본값은 0입니다. 2를 선택하면 Parallax 모드 3에서 짧게 눌러 자동 전환을 일시정지하거나 재개합니다. |
 | 패들시프트모드(0)<br>`PaddleMode` | 패들 입력을 크루즈·대기·감속 기능과 연결하는 방식을 정합니다. |
 
 ### 버튼·프리셋 → 속도 단위
@@ -89,7 +89,11 @@
 |---|---|
 | ONNX 차선·BSD 인식<br>`ShareData` | 카메라로 차선 종류를 분류합니다. 영상 기반 사각지대 인식은 따로 설정합니다. |
 | ONNX 연산 장치<br>`OnnxComputeMode` | 이전 인식기용 설정입니다. TUNA-RUST의 전방 인식은 전방 옵션을 켜면 Jetlink로 요청합니다. Jetson은 주차 상태에서 연결할 때 선택한 전방 모델을 준비합니다. |
+| 전방 정지선·횡단보도<br>`OnnxRoadEnabled` | 기본 꺼짐. 정지선 인식 결과는 회전 판단에 쓰일 수 있습니다. |
+| 전방 차량·장애물<br>`OnnxObstacleEnabled` | 기본 꺼짐. 전방 차량과 장애물을 감지합니다. |
 | ONNX 시각 BSD<br>`OnnxBsdEnabled` | 광각 영상으로 옆 차량을 인식합니다. 시각 BSD 연산 장치도 선택해야 합니다. 기본은 미사용이며 Jetson 또는 콤마 CPU를 선택할 수 있습니다. 차량 자체 사각지대 감지는 별도로 동작합니다. |
+| 시각 BSD 연산 장치<br>`OnnxBsdComputeMode` | 기본 미사용. 시각 BSD를 켠 뒤 Jetson 또는 콤마 CPU를 선택합니다. |
+| 시각 BSD 콤마 CPU 자동 대체<br>`OnnxBsdCpuFallback` | 기본 꺼짐. 연결된 Jetson의 보조 추론이 바쁠 때만 해당 프레임을 콤마 CPU에서 처리합니다. |
 | 차선 신뢰도 기준<br>`OnnxLaneThreshold` | 실선이나 점선으로 판정할 때 요구하는 최소 신뢰도입니다. |
 | 차선 계산 간격<br>`OnnxLaneIntervalMs` | 도로 카메라에서 차선 종류를 다시 계산하는 최소 간격입니다. |
 | BSD 신뢰도 기준<br>`OnnxBsdThreshold` | 광각 영상의 차량 후보를 사각지대 경고 대상으로 볼 최소 신뢰도입니다. |
@@ -312,6 +316,7 @@
 |---|---|
 | 크루즈연비제어(2km/h)<br>`CruiseEcoControl` | 하이브리드 차량의 전기 주행 전환을 고려해 목표속도를 일시적으로 조정합니다. |
 | 크루즈 코스팅 여유<br>`CruiseCoastingPercent` | 설정속도를 약간 넘었을 때 크루즈의 감속을 완화하는 범위를 정합니다. |
+| 당근크루즈모드<br>`CarrotCruiseMode` | 0은 기존 방식(기본), 3은 [Parallax 자동 전환](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Jetson#parallax-personal-3104)(실험)입니다. Jetson 전용 모델 선택과 크루즈 가감속 작동이 필요합니다. |
 | 당근크루즈감속도x0.01(-1)<br>`CarrotCruiseDecel` | 당근 크루즈의 감속도 설정입니다. |
 | 당근크루즈감속도ATCx0.01(-1)<br>`CarrotCruiseAtcDecel` | 자동 회전 보조 중 당근 크루즈에서 적용할 별도 감속도 설정입니다. |
 
@@ -389,6 +394,7 @@
 | 화면에서 보이는 항목 | 기능 |
 |---|---|
 | 레이더트랙,SCC레이더설정(0)<br>`EnableRadarTracks` | 앞차 추적에 사용할 레이더와 카메라 정보의 조합을 정합니다. |
+| 투싼 NX4 앞차 인식 보완<br>`TunaRadarGroup1` | 기본 꺼짐. Group 1 전방 레이더 모드 1·3에서 앞차가 잠시 사라지면 계속 측정 중인 이동 차량으로 한 프레임을 보완합니다. 가감속에 영향을 줄 수 있습니다. 주차 후 변경하고 재시작하세요. |
 | 레이더 좌우 반전<br>`RadarTrackFlip` | 전방 레이더가 보고하는 좌우 위치와 옆 방향 속도를 보정합니다. |
 | 코너레이더 사용(0)<br>`EnableCornerRadar` | 지원 차종의 코너 레이더 정보와 끼어드는 차량 감지 기능을 관리합니다. |
 
@@ -502,7 +508,7 @@
 
 | 화면에서 보이는 항목 | 기능 |
 |---|---|
-| 광각 전방 카메라 사용<br>`UseWideCamera` | 광각 카메라 입력을 사용할지 정합니다. 영상 녹화 범위는 따로 설정합니다. |
+| 광각 전방 카메라 사용<br>`UseWideCamera` | 기본 켜짐. Parallax 자동 전환에는 보정된 일반·광각 전방 영상이 모두 필요합니다. 광각 카메라가 고장 난 경우에만 끄고 변경 후 기기를 재부팅하세요. 영상 녹화 범위는 따로 설정합니다. |
 
 ### 네트워크·지도
 

@@ -1,16 +1,20 @@
 # TUNA-RUST 기능별 위키
 
-<!-- tuna-source b418ff8bebc78665c8590fce061bc22586d2dc7c -->
+<!-- tuna-source a28425f7bcc9ff9a2adb34466a751eb7ae329364 -->
 
 [**콤마4 화면 예시와 NOO 색상**](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Display) · [**Mapbox 상황별 그림 10장**](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Mapbox) · [지도 설정](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Map) · [**주차 후 수동 Git Pull**](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Updates)
 
-[공개 브랜치](https://github.com/TUNAISGOD/openpilot/tree/TUNA-RUST) · [변경 이력](https://github.com/TUNAISGOD/openpilot/commits/TUNA-RUST) · [업데이트 방법](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Updates) · [한국어 설정 사전 260개](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Settings)
+[공개 브랜치](https://github.com/TUNAISGOD/openpilot/tree/TUNA-RUST) · [변경 이력](https://github.com/TUNAISGOD/openpilot/commits/TUNA-RUST) · [업데이트 방법](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Updates) · [한국어 설정 사전 266개](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Settings)
 
 투싼 NX4 HEV PE, 콤마4, USB로 연결한 Jetson Orin Nano Super 조합을 중심으로 정리한 개인 배포판입니다. 다른 차량에서는 순정 내비 신호, 계기판 옵션과 사용할 수 있는 기능이 다릅니다. 이 브랜치의 기능은 운전자 보조용입니다. 화면 표시를 근거로 차량이 스스로 회전하거나 감속할 것으로 판단하지 마세요.
 
 ## 이번 버전의 변경점
 
-2026년 12월 19일 [배포판 `b418ff8b`](https://github.com/TUNAISGOD/openpilot/commit/b418ff8bebc78665c8590fce061bc22586d2dc7c) · [한국어 릴리스 노트와 콤마4 패키지](https://github.com/TUNAISGOD/openpilot/releases/tag/tuna-c4-e967cfd18170d90dd60534fd7b193d1590363a68) · [빌드 소스 `e967cfd1`](https://github.com/TUNAISGOD/openpilot/commit/e967cfd18170d90dd60534fd7b193d1590363a68) · [당근웹 수동 Git Pull](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Updates)
+[Parallax Personal 3.10.4](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Jetson#parallax-personal-3104)를 Jetson에서 선택하고 **당근크루즈모드 3**을 켜면 콤마4에서 [자동 전환 상태](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Display#parallax-자동-전환)를 확인할 수 있습니다. 기본값 **0**은 기존 방식입니다. 실험 기능이며 실차 동작은 확인 전입니다.
+
+### 12월 19일 배포 내용
+
+2026년 12월 20일 [배포판 `a28425f7`](https://github.com/TUNAISGOD/openpilot/commit/a28425f7bcc9ff9a2adb34466a751eb7ae329364) · [한국어 릴리스 노트와 콤마4 패키지](https://github.com/TUNAISGOD/openpilot/releases/tag/tuna-c4-48d903aaa98b7f1890e5f4655dec07e72d016b11) · [빌드 소스 `48d903aa`](https://github.com/TUNAISGOD/openpilot/commit/48d903aaa98b7f1890e5f4655dec07e72d016b11) · [당근웹 수동 Git Pull](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Updates)
 
 CCNC 차선 표시나 차선 변경 차단을 쓰면 [VISION 카드](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Display#vision-카드)에서 표시용 인식 결과가 최신인지 확인할 수 있습니다. 왼쪽과 오른쪽 차선 표시는 각각 500ms가 지나면 만료됩니다. 설정 경로와 기본값, 차량 제어와 차선 변경 차단 동작은 그대로입니다. **실기 미검증**입니다.
 
@@ -107,6 +111,7 @@ Scarab과 Springbok은 NOO를 지원하지 않습니다. LS2는 지도 입력을
 | 계기판의 주변 차량과 주황색 차선 표시가 궁금해요 | [CCNC 계기판과 차로변경](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Driving) |
 | Springbok이 목록에서 선택되지 않아요 | [Jetson의 엔진 준비와 주차 조건](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Jetson) |
 | 콤마4 단독으로 Scarab을 쓰고 싶어요 | [내부 모델 선택과 본체 표시](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Display) |
+| 속도 위에 `PX AUTO` 또는 `PX OFF`가 떠요 | [두 표시의 차이](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Display#parallax-자동-전환) · [모드 3 설정과 일시정지](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Jetson#parallax-personal-3104) |
 | T6w5를 골랐는데 콤마에 V8이 떠요 | [선택한 모델과 실행 중인 모델](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Jetson) |
 | NOO 배지 색이 바뀌거나 사라져요 | [NOO 배지의 의미](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Jetson) |
 | 영상과 로그를 같은 시간대로 받아 비교하고 싶어요 | [대시캠 원본 다운로드 및 분석](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Logs) |
