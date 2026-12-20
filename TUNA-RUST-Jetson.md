@@ -173,7 +173,7 @@
 
 ## 콤마 업데이트의 범위
 
-LS2 Nav v2 A0는 업데이트 후 호환되는 젯슨에서 서버 교체 없이 자동으로 엔진을 준비합니다. [Parallax 전환](#parallax-personal-3104)은 별도 선택입니다. Jetson용 Springbok 원본과 TensorRT 엔진은 이 업데이트에 포함되지 않습니다. 콤마4 단독용 Scarab 실행 파일은 함께 설치됩니다.
+LS2 Nav v2 A0는 업데이트 후 호환되는 젯슨에서 서버 교체 없이 자동으로 엔진을 준비합니다. [Parallax 전환](#당근크루즈모드와-lfa)은 별도 선택입니다. Jetson용 Springbok 원본과 TensorRT 엔진은 이 업데이트에 포함되지 않습니다. 콤마4 단독용 Scarab 실행 파일은 함께 설치됩니다.
 
 - [NX4용 Jetson 보조 모듈과 서버 패치](https://github.com/TUNAISGOD/openpilot/blob/TUNA-RUST/tools/jetlink/nx4_ccnc/README.md)
 - [T6w5 엔진 준비와 검증](https://github.com/TUNAISGOD/openpilot/blob/TUNA-RUST/tools/jetlink/n16_kr_t6w5/README.md)

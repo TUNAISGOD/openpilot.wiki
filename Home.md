@@ -8,7 +8,7 @@ TUNA-RUST는 투싼 NX4의 순정 내비·계기판과 콤마4, Jetson을 연동
 
 [![콤마4 가상 예시. 초록색 설정속도 90과 보라색 카메라 70, 램프 62가 같은 크기로 표시됩니다.](https://raw.githubusercontent.com/wiki/TUNAISGOD/openpilot/images/tuna/c4-fork-speed.png)](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Display)
 
-[**콤마4 예시 화면 전체 보기**](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Display) · [V8과 T6w5 전환](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Jetson) · [당근웹 지도 표시](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Map)
+[**콤마4 예시 화면 전체 보기**](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Display) · [젯슨 모델 전환](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Jetson) · [당근웹 지도 표시](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Map)
 
 위 그림은 가상 배경과 예시 수치로 구성했습니다. 오른쪽 위 첫 줄은 Jetson, 세 번째 줄은 콤마4의 상태입니다. 오른쪽 아래에는 운전자 모니터링(DM) 영상과 상태 문구가 표시됩니다. 바로 왼쪽에 램프·커브 속도가 나옵니다.
 
@@ -30,16 +30,18 @@ TUNA-RUST는 투싼 NX4의 순정 내비·계기판과 콤마4, Jetson을 연동
 | `WAITING FOR ROUTE`와 `CHECKING ROUTE`는 어떻게 다른가요? | [새 경로 대기와 교차로 확인](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Mapbox) |
 | 순정 안내와 지도 방향이 같은데 왜 감속하지 않았을까? | [분기 감속 조건, CCNC 계기판과 차로변경](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Driving) |
 | LS2, Scarab과 Springbok은 어디서 선택하나요? | [내부 모델과 Jetson 모델 선택](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Jetson) · [실행 상태 확인](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Display) |
-| 속도 위에 `PX AUTO` 또는 `PX OFF`가 떠요 | [두 표시의 차이](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Display#parallax-자동-전환) · [모드 3 설정과 일시정지](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Jetson#parallax-personal-3104) |
+| 속도 위에 `PX READY`, `PX AUTO` 또는 `PX OFF`가 떠요 | [PX 표시의 차이](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Display#parallax-자동-전환) · [모드 3 설정과 일시정지](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Jetson#당근크루즈모드와-lfa) |
 | T6w5를 선택했는데 왜 V8이 보일까? | [Jetson USB 연결, 실제 실행 모델과 NOO 색상](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Jetson) |
 | 주행을 다시 확인하려면? | [시간대로 영상·로그 받기와 감속 원인 대조](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Logs) |
 | 설정 이름이나 메뉴 위치를 찾으려면? | [이 브랜치의 메뉴 266개를 한국어로 검색하기](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Settings) |
 
 ## 최근 변경
 
-[Parallax Personal 3.10.4](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Jetson#parallax-personal-3104)를 Jetson에서 선택하고 **당근크루즈모드 3**을 켜면 콤마4에서 [자동 전환 상태](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Display#parallax-자동-전환)를 확인할 수 있습니다. 기본값 **0**은 기존 방식입니다. 실험 기능이며 실차 동작은 확인 전입니다.
+[Parallax 4.0.7과 Springbock NOO v8](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Jetson)은 NX4 CCNC를 유지하는 젯슨 패키지를 따로 설치한 뒤 선택하세요. [실행 모델과 PX READY 표시](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Display#연결된-모델-확인)를 확인하세요. 당근크루즈모드 기본값은 0이며, 실차 동작은 검증 전입니다.
 
-### 12월 19일 배포 내용
+[배포판 `329053de`](https://github.com/TUNAISGOD/openpilot/commit/329053dea2fb11b77d39ff3472dc06fcaf5de29f) · [한국어 릴리스 노트와 콤마4 패키지](https://github.com/TUNAISGOD/openpilot/releases/tag/tuna-c4-93544b2654aa4f1bd42b37f1a3f9425c35da15d5) · [빌드 소스 `93544b26`](https://github.com/TUNAISGOD/openpilot/commit/93544b2654aa4f1bd42b37f1a3f9425c35da15d5) · [당근웹 수동 Git Pull](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Updates)
+
+### 이전 배포 내용
 
 2026년 12월 20일 [배포판 `a28425f7`](https://github.com/TUNAISGOD/openpilot/commit/a28425f7bcc9ff9a2adb34466a751eb7ae329364) · [한국어 릴리스 노트와 콤마4 패키지](https://github.com/TUNAISGOD/openpilot/releases/tag/tuna-c4-48d903aaa98b7f1890e5f4655dec07e72d016b11) · [빌드 소스 `48d903aa`](https://github.com/TUNAISGOD/openpilot/commit/48d903aaa98b7f1890e5f4655dec07e72d016b11) · [당근웹 수동 Git Pull](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Updates)
 

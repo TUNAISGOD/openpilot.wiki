@@ -316,7 +316,7 @@
 |---|---|
 | 크루즈연비제어(2km/h)<br>`CruiseEcoControl` | 하이브리드 차량의 전기 주행 전환을 고려해 목표속도를 일시적으로 조정합니다. |
 | 크루즈 코스팅 여유<br>`CruiseCoastingPercent` | 설정속도를 약간 넘었을 때 크루즈의 감속을 완화하는 범위를 정합니다. |
-| 당근크루즈모드<br>`CarrotCruiseMode` | 0은 기존 방식(기본), 3은 [Parallax 자동 전환](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Jetson#parallax-personal-3104)(실험)입니다. Jetson 전용 모델 선택과 크루즈 가감속 작동이 필요합니다. |
+| 당근크루즈모드<br>`CarrotCruiseMode` | 0은 제안 끄기(기본), 1은 가감속·정지, 2는 허용된 조향까지, 3은 [조건부 자동 전환](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Jetson#당근크루즈모드와-lfa)입니다. NOO v8의 내비 경로 보정은 0에서도 가능합니다. |
 | 당근크루즈감속도x0.01(-1)<br>`CarrotCruiseDecel` | 당근 크루즈의 감속도 설정입니다. |
 | 당근크루즈감속도ATCx0.01(-1)<br>`CarrotCruiseAtcDecel` | 자동 회전 보조 중 당근 크루즈에서 적용할 별도 감속도 설정입니다. |
 
