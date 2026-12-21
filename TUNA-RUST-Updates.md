@@ -17,6 +17,12 @@ PC에서 개인 저장소에 변경을 올리고, 콤마에서는 주차 후 당
 
 ## 평소 업데이트
 
+**2026년 12월 21일** · [배포판 `7b6885ec`](https://github.com/TUNAISGOD/openpilot/commit/7b6885ec2dcd6ac13207b56c0bf056cc5974b271) · [한국어 릴리스 노트와 콤마4 ARM64 패키지](https://github.com/TUNAISGOD/openpilot/releases/tag/tuna-c4-3b1f911ac138164286e4dfb49f1ca08b6581e928) · [NX4 젯슨 패키지](https://github.com/TUNAISGOD/openpilot/releases/tag/nx4-jetson-2)
+
+Parallax 4.2.1은 주차 상태에서 LS2 Nav v2 A0와 CCNC가 Jetlink USB로 연결된 뒤 **도구 → Git Commands → Git Pull**을 눌러 준비합니다. 진행 창에서 **COMMA4**와 **JetSON**을 각각 확인하고, 두 장비가 정상 복귀하면 P단에서 모델을 선택하세요. 콤마4 약 250 MiB와 젯슨 약 207 MiB를 모두 받을 때 다운로드·준비 약 2–5분, 검증·설치·정상 복귀 약 2–5분으로 총 4–10분을 예상합니다. 20–50 Mbps에서의 추정이며 실측과 다를 수 있습니다. 기존 분리형 Springbock NOO v8은 이 릴리스에서도 같은 가중치를 사용합니다.
+
+아래에는 이전 배포와 공통 수동 업데이트 절차를 함께 안내합니다.
+
 2026년 12월 17일 [배포판 `057a0d1d`](https://github.com/TUNAISGOD/openpilot/commit/057a0d1de8b90d27b25275711da503a700542208) · [한국어 릴리스 노트와 ARM64 패키지](https://github.com/TUNAISGOD/openpilot/releases/tag/tuna-c4-dbfdda5320ce91bd94d81266be352001c0f675be)
 
 당근웹 **Git Pull** 후 호환되는 Jetson Orin과 주차 중 USB로 연결하면 [LS2 Nav v2 A0](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Jetson) 엔진을 자동으로 준비합니다. 기존 모델 선택은 유지됩니다. LS2를 쓰려면 준비가 끝난 뒤 당근웹에서 직접 선택하세요.
