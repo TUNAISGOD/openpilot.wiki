@@ -8,28 +8,28 @@
 
 ## Parallax 자동 전환
 
-**왼쪽 현재 속도 바로 위**의 주행 모드 자리를 보세요. 모드 3에서 흰색 `PX READY`는 자동 전환 대기 상태입니다. 해당 구간에서 제어 요청까지 확인되면 초록색 `PX AUTO`로 바뀝니다. 연결이 달라지거나 상태가 오래되면 이전 표시를 유지하지 않습니다.
+**모드 3에서는 왼쪽 현재 속도 위의 Carrot을 확인하세요.** 부팅 직후에는 꺼져 있습니다. LFA버튼작동모드를 2로 설정한 뒤 LFA를 짧게 눌렀다 떼면 대기하고, 다시 짧게 누르면 해제됩니다. 일반 크루즈는 별도로 켜야 합니다.
 
-![가상 예시. 왼쪽 속도 위 흰색 PX READY는 자동 전환 대기 상태입니다.](https://raw.githubusercontent.com/wiki/TUNAISGOD/openpilot/images/tuna/c4-grid8-ready.png)
+![가상 예시. 속도 42 위에 회색 Carrot이 보이며 오른쪽 위에는 PX 4.2.0이 표시됩니다.](https://raw.githubusercontent.com/wiki/TUNAISGOD/openpilot/images/tuna/c4-grid8-ready.png)
 
-| 초록색 `PX AUTO` | 주황색 `PX OFF` |
+**회색은 대기**입니다. 회전이나 분기를 감지해도 실제 제어 반영이 확인되기 전까지 회색입니다. 제어 정보가 늦어지거나 요청 구간이 달라지면 초록색 표시가 사라집니다.
+
+| 작동 중 | 해제 |
 |:---:|:---:|
-| ![콤마4 왼쪽 가상 예시. 현재 속도 42 위에 초록색 PX AUTO가 보입니다.](https://raw.githubusercontent.com/wiki/TUNAISGOD/openpilot/images/tuna/c4-px-auto.png) | ![콤마4 왼쪽 가상 예시. 현재 속도 42 위에 주황색 PX OFF가 보입니다.](https://raw.githubusercontent.com/wiki/TUNAISGOD/openpilot/images/tuna/c4-px-off.png) |
-| Parallax 제안을 사용 중입니다. | 운전자가 자동 전환을 잠시 멈췄습니다. |
+| ![콤마4 가상 예시. 속도 42 위에 초록색 Carrot이 보입니다.](https://raw.githubusercontent.com/wiki/TUNAISGOD/openpilot/images/tuna/c4-px-auto.png) | ![콤마4 가상 예시. 해제하면 속도 42 위의 표시가 사라집니다.](https://raw.githubusercontent.com/wiki/TUNAISGOD/openpilot/images/tuna/c4-px-off.png) |
+| 해당 구간에 Parallax 제안을 반영 중입니다. | LFA로 대기를 해제하면 표시가 사라집니다. |
 
-주행 모드 부분을 확대한 **가상 예시**입니다. 두 그림의 속도는 설명용이며 전환 기준이 아닙니다. 브레이크 홀드나 소프트 홀드 중에는 홀드 표시가 우선합니다. 차량 상태나 제어 정보가 늦게 들어오면 초록색 표시가 사라질 수 있습니다.
+브레이크 홀드와 소프트 홀드가 우선합니다. 차량·모델 정보가 오래되거나 연결이 바뀌어도 표시가 사라질 수 있습니다. 초록색 `CRUISE`는 당근크루즈 작동 표시입니다. 수동 모드 1·2에서도 나타날 수 있어 이 표시만으로 Parallax 조향 여부를 판단할 수 없습니다. 모드 3을 선택해도 PX가 연결되지 않으면 일반 당근크루즈가 작동할 수 있습니다.
 
-**색상만 보고 정지나 회전을 예상하지 마세요.** `PX OFF`는 자동 전환의 일시정지를 뜻합니다. 크루즈 작동 여부는 별도로 확인하세요. [사용 조건과 LFA 버튼으로 다시 켜는 방법](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Jetson#콤마4와-설정-확인)
-
-**모드 3인데도 `PX AUTO`가 보이지 않으면** 먼저 연결된 모델과 크루즈 작동 상태를 확인하세요. 카메라 보정이 끝나지 않았거나 일반·광각 전방 영상이 함께 들어오지 않으면 기존 제어를 유지합니다.
+모델 정보 지연이나 젯슨 연결 변경으로 모드 3 대기가 해제되면 자동으로 재개되지 않습니다. 연결이 정상으로 돌아온 뒤 LFA를 짧게 눌렀다 떼고 회색 `Carrot`이 다시 나타나는지 확인하세요. 색상만으로 조향이나 정차를 예상하지 마세요. [작동 조건과 설정](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Jetson#당근크루즈모드와-lfa)
 
 ### 연결된 모델 확인
 
-오른쪽 위 이름은 젯슨에서 실행 중인 프로필입니다. 저장된 선택이나 모델 해시만으로는 표시하지 않습니다. 두 화면 모두 위치와 측정값을 임의로 만든 **가상 예시**입니다. 왼쪽 PX 표시는 제안 반영 상태이고 오른쪽 이름은 사용 중인 모델입니다. NOO v8도 PX 제안을 받을 수 있습니다. 모델 이름만으로는 제어가 활성화됐는지 알 수 없습니다.
+오른쪽 위 이름은 젯슨에서 실행 중인 프로필입니다. 저장된 선택이나 모델 해시만으로는 표시하지 않습니다. 두 화면 모두 위치와 측정값을 임의로 만든 **가상 예시**입니다. 모드 3의 왼쪽 Carrot 표시는 제안 반영 상태이고 오른쪽 이름은 사용 중인 모델입니다. NOO v8도 PX 제안을 받을 수 있습니다. 모델 이름만으로는 제어가 활성화됐는지 알 수 없습니다.
 
-**Parallax 4.0.7**은 `PX 4.0.7`로 표시합니다. 내비 경로를 사용하지 않습니다.
+**Parallax 4.2.0**은 `PX 4.2.0`로 표시합니다. 내비 경로를 사용하지 않습니다.
 
-![가상 예시. 콤마4 오른쪽 위에 PX 4.0.7과 지연시간, 온도 및 CPU 사용률이 보입니다.](https://raw.githubusercontent.com/wiki/TUNAISGOD/openpilot/images/tuna/c4-grid8-px.png)
+![가상 예시. 분기까지 100m가 남았을 때 왼쪽에 초록색 Carrot, 오른쪽 위에 PX 4.2.0이 보입니다.](https://raw.githubusercontent.com/wiki/TUNAISGOD/openpilot/images/tuna/c4-grid8-px.png)
 
 **Springbock NOO v8**은 `SB NOO v8`로 표시합니다. 별도 NOO 배지는 지도 입력 상태를 나타냅니다.
 

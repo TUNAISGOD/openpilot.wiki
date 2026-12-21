@@ -1,12 +1,14 @@
 # TUNA-RUST 기능별 위키
 
-<!-- tuna-source 1d32817ca183e9b3c9e42d8398b9ee08f006bf08 -->
+<!-- tuna-source 993b856a86c26c1c1597bf96fc948e59f872c22f -->
 
 [**콤마4 화면 예시와 NOO 색상**](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Display) · [**Mapbox 상황별 그림 11장**](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Mapbox) · [지도 설정](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Map) · [**주차 후 수동 Git Pull**](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Updates)
 
 [공개 브랜치](https://github.com/TUNAISGOD/openpilot/tree/TUNA-RUST) · [변경 이력](https://github.com/TUNAISGOD/openpilot/commits/TUNA-RUST) · [업데이트 방법](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Updates) · [한국어 설정 사전 269개](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Settings)
 
-[설치 기준 커밋](https://github.com/TUNAISGOD/openpilot/commit/1d32817ca183e9b3c9e42d8398b9ee08f006bf08) · [순정 내비 ATC 설정](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Driving#순정-내비-감속이-작동하는-조건) · [젯슨 모델의 NOO 진단](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Jetson#noo-진단-읽기)
+모드 3은 부팅할 때 꺼져 있습니다. LFA버튼작동모드를 2로 설정하고 LFA를 짧게 눌렀다 떼면 **회색 Carrot**이 뜹니다. 일반 크루즈는 따로 켜세요. [초록색으로 바뀌는 조건과 화면 예시](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Display#parallax-자동-전환) · [고속 차로 중앙 보정 조건](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Jetson#고속-차로-중앙-보정)
+
+[설치 기준 커밋](https://github.com/TUNAISGOD/openpilot/commit/993b856a86c26c1c1597bf96fc948e59f872c22f) · [순정 내비 ATC 설정](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Driving#순정-내비-감속이-작동하는-조건) · [젯슨 모델의 NOO 진단](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Jetson#noo-진단-읽기)
 
 순정 진출 방향 지점과 분기 구간의 거리가 30m 넘게 다르면 해당 진출을 모델 경로로 쓰지 않습니다. [Mapbox 가상 예시](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Mapbox#길을-잘못-들거나-경로가-만료된-경우)에서 안내 만료 후 접근선이 사라졌다가 다시 보이는 조건을 확인하세요.
 
@@ -14,11 +16,13 @@
 
 ## 이번 버전의 변경점
 
-[NX4 CCNC 젯슨 모델 선택](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Jetson)에서 Parallax 4.0.7과 Springbock NOO v8의 차이와 복귀 방법을 확인하세요. 젯슨에 별도 설치가 필요합니다. 당근크루즈모드 기본값은 **0**입니다. [콤마4 실행 모델 표시](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Display#연결된-모델-확인)에서 두 이름을 비교할 수 있습니다.
+[NX4 CCNC 젯슨 모델 선택](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Jetson)에서 Parallax 4.2.0과 Springbock NOO v8의 차이와 복귀 방법을 확인하세요. 젯슨에 별도 설치가 필요합니다. 당근크루즈모드 기본값은 **0**입니다. [콤마4 실행 모델 표시](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Display#연결된-모델-확인)에서 두 이름을 비교할 수 있습니다.
 
-[이전 배포판 `329053de`](https://github.com/TUNAISGOD/openpilot/commit/329053dea2fb11b77d39ff3472dc06fcaf5de29f) · [한국어 릴리스 노트와 콤마4 패키지](https://github.com/TUNAISGOD/openpilot/releases/tag/tuna-c4-93544b2654aa4f1bd42b37f1a3f9425c35da15d5) · [빌드 소스 `93544b26`](https://github.com/TUNAISGOD/openpilot/commit/93544b2654aa4f1bd42b37f1a3f9425c35da15d5) · [당근웹 수동 Git Pull](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Updates)
+[이전 배포판 `1d32817c`](https://github.com/TUNAISGOD/openpilot/commit/1d32817ca183e9b3c9e42d8398b9ee08f006bf08) · [한국어 릴리스 노트와 콤마4 패키지](https://github.com/TUNAISGOD/openpilot/releases/tag/tuna-c4-1e5e7c05d7ba5ee188bd7c0c7b258ab3de0639d8) · [빌드 소스 `1e5e7c05`](https://github.com/TUNAISGOD/openpilot/commit/1e5e7c05d7ba5ee188bd7c0c7b258ab3de0639d8) · [당근웹 수동 Git Pull](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Updates)
 
 ### 이전 배포 내용
+
+[배포판 `329053de`](https://github.com/TUNAISGOD/openpilot/commit/329053dea2fb11b77d39ff3472dc06fcaf5de29f) · [한국어 릴리스 노트와 콤마4 패키지](https://github.com/TUNAISGOD/openpilot/releases/tag/tuna-c4-93544b2654aa4f1bd42b37f1a3f9425c35da15d5) · [빌드 소스 `93544b26`](https://github.com/TUNAISGOD/openpilot/commit/93544b2654aa4f1bd42b37f1a3f9425c35da15d5) · [당근웹 수동 Git Pull](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Updates)
 
 2026년 12월 20일 [배포판 `a28425f7`](https://github.com/TUNAISGOD/openpilot/commit/a28425f7bcc9ff9a2adb34466a751eb7ae329364) · [한국어 릴리스 노트와 콤마4 패키지](https://github.com/TUNAISGOD/openpilot/releases/tag/tuna-c4-48d903aaa98b7f1890e5f4655dec07e72d016b11) · [빌드 소스 `48d903aa`](https://github.com/TUNAISGOD/openpilot/commit/48d903aaa98b7f1890e5f4655dec07e72d016b11) · [당근웹 수동 Git Pull](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Updates)
 
@@ -117,7 +121,7 @@ Scarab과 Springbok은 NOO를 지원하지 않습니다. LS2는 지도 입력을
 | 계기판의 주변 차량과 주황색 차선 표시가 궁금해요 | [CCNC 계기판과 차로변경](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Driving) |
 | Springbok이 목록에서 선택되지 않아요 | [Jetson의 엔진 준비와 주차 조건](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Jetson) |
 | 콤마4 단독으로 Scarab을 쓰고 싶어요 | [내부 모델 선택과 본체 표시](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Display) |
-| 속도 위에 `PX READY`, `PX AUTO` 또는 `PX OFF`가 떠요 | [PX 표시의 차이](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Display#parallax-자동-전환) · [모드 3 설정과 일시정지](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Jetson#당근크루즈모드와-lfa) |
+| 속도 위의 Carrot이 회색이거나 초록색이에요 | [Carrot 색상의 의미](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Display#parallax-자동-전환) · [모드 3 설정과 LFA 조작](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Jetson#당근크루즈모드와-lfa) |
 | T6w5를 골랐는데 콤마에 V8이 떠요 | [선택한 모델과 실행 중인 모델](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Jetson) |
 | NOO 배지 색이 바뀌거나 사라져요 | [NOO 배지의 의미](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Jetson) |
 | 영상과 로그를 같은 시간대로 받아 비교하고 싶어요 | [대시캠 원본 다운로드 및 분석](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Logs) |
