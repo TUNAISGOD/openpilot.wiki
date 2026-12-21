@@ -12,6 +12,8 @@
 
 ![가상 예시. 속도 42 위에 회색 Carrot이 보이며 오른쪽 위에는 PX 4.2.0이 표시됩니다.](https://raw.githubusercontent.com/wiki/TUNAISGOD/openpilot/images/tuna/c4-grid8-ready.png)
 
+위 그림은 4.2.0 화면으로 대기 표시를 설명합니다. [4.2.1의 모델 이름](#연결된-모델-확인)은 아래에서 확인할 수 있습니다.
+
 **회색은 대기**입니다. 회전이나 분기를 감지해도 실제 제어 반영이 확인되기 전까지 회색입니다. 제어 정보가 늦어지거나 요청 구간이 달라지면 초록색 표시가 사라집니다.
 
 | 작동 중 | 해제 |
@@ -27,9 +29,9 @@
 
 오른쪽 위 이름은 젯슨에서 실행 중인 프로필입니다. 저장된 선택이나 모델 해시만으로는 표시하지 않습니다. 두 화면 모두 위치와 측정값을 임의로 만든 **가상 예시**입니다. 모드 3의 왼쪽 Carrot 표시는 제안 반영 상태이고 오른쪽 이름은 사용 중인 모델입니다. NOO v8도 PX 제안을 받을 수 있습니다. 모델 이름만으로는 제어가 활성화됐는지 알 수 없습니다.
 
-**Parallax 4.2.0**은 `PX 4.2.0`로 표시합니다. 내비 경로를 사용하지 않습니다.
+**Parallax 4.2.1**은 젯슨과 USB 연결을 확인한 뒤 `PX 4.2.1`로 표시합니다. 일반 Parallax에는 내비 경로 입력이 없습니다.
 
-![가상 예시. 분기까지 100m가 남았을 때 왼쪽에 초록색 Carrot, 오른쪽 위에 PX 4.2.0이 보입니다.](https://raw.githubusercontent.com/wiki/TUNAISGOD/openpilot/images/tuna/c4-grid8-px.png)
+![가상 예시. P단 정차 상태에서 콤마4 오른쪽 위에 PX 4.2.1과 설명용 지연시간이 표시됩니다.](https://raw.githubusercontent.com/wiki/TUNAISGOD/openpilot/images/tuna/c4-grid8-px421.png)
 
 **Springbock NOO v8**은 `SB NOO v8`로 표시합니다. 별도 NOO 배지는 지도 입력 상태를 나타냅니다.
 
