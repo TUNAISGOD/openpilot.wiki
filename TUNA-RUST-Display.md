@@ -37,6 +37,22 @@
 
 ![가상 예시. 콤마4 오른쪽 위에 SB NOO v8이 표시되고 아래에 초록 NOO 배지가 보입니다.](https://raw.githubusercontent.com/wiki/TUNAISGOD/openpilot/images/tuna/c4-grid8-noo.png)
 
+## 콤마4 기본 화면에서 감속 확인
+
+![콤마4 기본 화면 가상 예시. 램프 감속에는 목표 40, 회전 감속에는 목표 30, 비전 감속에는 목표 45가 표시됩니다.](https://raw.githubusercontent.com/wiki/TUNAISGOD/openpilot/images/tuna/c4-decel-hud.png)
+
+콤마4 기본 화면의 속도 패널에서 주행보조가 감속을 요청하면 **감속** 위에 원인을 표시합니다. 적용 중인 목표속도를 확인한 경우 왼쪽에 **목표** 속도를 표시합니다. 카메라·구간 제한 같은 속도 안내가 있으면 그 안내가 왼쪽에 우선합니다.
+
+| 표시 | 의미 |
+|---|---|
+| 램프 | 연결로에 맞춰 적용한 목표속도 |
+| 회전 | 좌회전·우회전 등 회전 안내에 맞춰 적용한 목표속도 |
+| 비전 | 전방 영상에서 추정한 커브에 맞춰 적용한 목표속도 |
+| 커브 · 내비 | 내비 커브 또는 경로·분기 안내에 맞춰 적용한 목표속도 |
+| 자동 | 감속 요청의 원인을 한 가지로 확인할 수 없는 경우 |
+
+앞차 추종과 목표속도 제한이 겹치면 원인을 확정할 수 있는 경우에만 구체적인 이름을 표시합니다. 주행보조가 감속을 요청하지 않거나 운전자가 페달로 개입하면 표시가 사라집니다. 이 상태는 주행보조의 요청을 나타내므로 실제 차량 속도는 별도로 확인하세요.
+
 ## VISION 카드
 
 콤마4 mici 주행 화면 오른쪽 아래에서 카드 상단의 상태와 그 아래 왼쪽(`L`)·오른쪽(`R`) 차선을 따로 읽으세요. CCNC 차선 표시나 차선 변경 차단을 하나라도 켜면 카드가 제어용 차선 값(`xiaogeVision.lane.valid`) 대신 표시 전용 인식 결과(StripNet)를 기준으로 상태를 정합니다.
@@ -219,6 +235,10 @@ Jetlink 연결·복구나 외부 GPU 상태가 우선 표시되면 내부 모델
 ![대형 지도 패널 가상 예시. 차례로 Recalculating route, Waiting for route, Waiting for position이 보입니다.](https://raw.githubusercontent.com/wiki/TUNAISGOD/openpilot/images/tuna/nav-panel-reroute.png)
 
 대형 지도 패널을 지원하는 화면의 가상 예시입니다. 콤마4 기본 화면은 위의 NOO 배지를 확인하세요. 지도 설정이 준비된 상태에서 `Recalculating route`는 경로 재탐색, `Waiting for route`는 새 경로 선택 대기, `Waiting for position`은 위치 대기를 뜻합니다. 재계산 중에 이전 위치와 회전선이 사라져도 재탐색 문구를 먼저 표시합니다.
+
+![대형 순정 내비 지도 패널 가상 예시. 회전 때 지도가 차량 방향을 따라가고, LAST FIX에서 마지막 방향을 유지한 뒤 신호가 돌아오면 부드럽게 방향을 맞춥니다.](https://raw.githubusercontent.com/wiki/TUNAISGOD/openpilot/images/tuna/stock-map-imu.png)
+
+순정 위치가 정상일 때 대형 패널은 콤마의 IMU 회전 정보를 화면 방향에만 반영합니다. `LAST FIX`에서는 마지막 방향을 유지하고, 위치 신호가 돌아오면 순정 방위로 서서히 맞춥니다. 적용 범위는 대형 순정 내비 지도 패널입니다.
 
 ## 7. 당근비전과 미니 HUD의 감속 이유
 

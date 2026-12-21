@@ -17,6 +17,10 @@ PC에서 개인 저장소에 변경을 올리고, 콤마에서는 주차 후 당
 
 ## 평소 업데이트
 
+**2026년 12월 21일 · 콤마4 감속 표시와 대형 순정 지도** · [배포판 `aacfc6a1`](https://github.com/TUNAISGOD/openpilot/commit/aacfc6a1d911f075863fa14523c8c8b6fdf99115) · [한국어 릴리스 노트와 콤마4 ARM64 패키지](https://github.com/TUNAISGOD/openpilot/releases/tag/tuna-c4-a0d446ca9937adb2597d996ecc33e56806d48e4e)
+
+주차 후 **도구 → Git Commands → Git Pull**을 실행하고 **COMMA4**가 정상 복귀하면 [기본 화면의 감속 표시](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Display#콤마4-기본-화면에서-감속-확인)를 확인하세요. 콤마4 패키지 약 250 MiB의 다운로드·준비는 약 1–3분, 검증·설치·정상 복귀는 약 1–3분으로 총 **2–6분**을 예상합니다. 20–50 Mbps 기준의 추정입니다. 기존 젯슨 패키지를 아직 받지 않았다면 두 장비가 모두 정상 복귀하는 데 총 **4–10분**을 예상합니다.
+
 **2026년 12월 21일** · [배포판 `7b6885ec`](https://github.com/TUNAISGOD/openpilot/commit/7b6885ec2dcd6ac13207b56c0bf056cc5974b271) · [한국어 릴리스 노트와 콤마4 ARM64 패키지](https://github.com/TUNAISGOD/openpilot/releases/tag/tuna-c4-3b1f911ac138164286e4dfb49f1ca08b6581e928) · [NX4 젯슨 패키지](https://github.com/TUNAISGOD/openpilot/releases/tag/nx4-jetson-2)
 
 Parallax 4.2.1은 주차 상태에서 LS2 Nav v2 A0와 CCNC가 Jetlink USB로 연결된 뒤 **도구 → Git Commands → Git Pull**을 눌러 준비합니다. 진행 창에서 **COMMA4**와 **JetSON**을 각각 확인하고, 두 장비가 정상 복귀하면 P단에서 모델을 선택하세요. 콤마4 약 250 MiB와 젯슨 약 207 MiB를 모두 받을 때 다운로드·준비 약 2–5분, 검증·설치·정상 복귀 약 2–5분으로 총 4–10분을 예상합니다. 20–50 Mbps에서의 추정이며 실측과 다를 수 있습니다. 기존 분리형 Springbock NOO v8은 이 릴리스에서도 같은 가중치를 사용합니다.
