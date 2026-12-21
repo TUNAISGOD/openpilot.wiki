@@ -237,7 +237,7 @@ Jetlink 연결·복구나 외부 GPU 상태가 우선 표시되면 내부 모델
 
 ## 8. TURN, RAMP, MERGE는 어디에 표시될까요?
 
-[**당근웹 Mapbox 예시 10장 보기**](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Mapbox)에서 실제 표시 문구와 회색 경로선의 변화를 나란히 확인할 수 있습니다.
+[**당근웹 Mapbox 예시 11장 보기**](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Mapbox)에서 실제 표시 문구와 회색 경로선의 변화를 나란히 확인할 수 있습니다.
 
 콤마4 속도 패널의 `FORK`·`MERGE`는 순정 안내 신호를 읽습니다. **당근웹 → 주행 화면 → 영역 2 → Mapbox** 또는 **내비게이션** 페이지에서는 실제 도로 연결과 차량 위치도 함께 확인합니다. 두 곳의 문구와 표시 시점은 서로 다를 수 있습니다.
 

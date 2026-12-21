@@ -4,7 +4,7 @@
 
 **주행 모델은 당근웹 도구에서 선택합니다.** **도구 → 모델 변경**의 **내부 주행 모델**에서 콤마4 단독용 Scarab 1.0을, **Jetson Orin USB**에서 준비된 Springbok 1.0을 선택할 수 있습니다. 기본 내부 모델은 CD210입니다. 두 신규 모델은 NOO를 지원하지 않습니다. [기기별 조건과 복귀](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Jetson) · [본체 표시](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Display)
 
-당근 설정 메뉴에 등록된 **266개 항목**을 기기에 표시되는 이름과 설정 키로 정리했습니다. 브라우저에서 찾기 기능으로 `vNAVI`, `사각지대`, `NOO`와 같은 단어나 설정 키를 검색하세요. 항목 이름의 괄호 속 숫자는 메뉴 제목의 일부이며 현재 기기의 저장값과 다를 수 있습니다.
+당근 설정 메뉴에 등록된 **269개 항목**을 기기에 표시되는 이름과 설정 키로 정리했습니다. 브라우저에서 찾기 기능으로 `vNAVI`, `사각지대`, `NOO`와 같은 단어나 설정 키를 검색하세요. 항목 이름의 괄호 속 숫자는 메뉴 제목의 일부이며 현재 기기의 저장값과 다를 수 있습니다.
 
 | 메뉴 | 항목 수 | 주요 내용 |
 |---|---:|---|
@@ -235,6 +235,9 @@
 | 경로턴속도반영비율(100%)<br>`MapTurnSpeedFactor` | 내비 경로의 굽이로 계산한 목표속도에 적용하는 비율입니다. |
 | 모델 주행속도 적용 비율<br>`ApplyModelSpeed` | 모델이 예상한 주행속도를 반영하는 정도입니다. |
 | vNAVI 경로주행<br>`VehicleNaviRouteDrive` | 순정 내비의 회전·진출 방향과 거리를 지도에서 대조합니다. 긴 화면 표시선과 모델 입력은 별도로 계산합니다. |
+| 순정 내비 ATC<br>`TunaStockAtcMode` | 기본 0은 기존 방식 유지, 1은 회전 안내, 2는 회전 안내와 감속, 3은 감속만 사용합니다. [작동 조건](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Driving#순정-내비-감속이-작동하는-조건) |
+| 순정 ATC 회전 속도<br>`VehicleNaviAtcTurnSpeed` | 모드 2·3의 시내 회전 목표속도입니다. 기본 20km/h, 범위 10~60km/h입니다. |
+| 순정 ATC 감속 여유<br>`VehicleNaviAtcTurnEnd` | 모드 2·3에서 회전 지점 몇 초 전에 목표속도에 도달할지 정합니다. 기본 6초, 범위 0~10초이며 최소 여유 거리는 8m입니다. |
 | 차량 내비 커브 감속 제어<br>`VehicleNaviCurveControl` | 지원 차량의 순정 내비가 보낸 전방 곡선 정보를 속도 계산에 반영합니다. |
 | 목적지 없는 예상 경로(MPP) 커브 감속<br>`VehicleNaviCurveMppControl` | 순정 목적지가 없을 때 차량이 예측한 경로의 곡선도 감속에 사용할지 정합니다. |
 | 진출 램프 사전 커브 감속(조건부)<br>`VehicleNaviRampCurveControl` | 순정 진출·곡선 정보와 방향지시등 등 조건을 확인해 램프 접근 속도 후보를 계산합니다. |
