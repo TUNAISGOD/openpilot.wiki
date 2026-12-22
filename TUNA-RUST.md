@@ -1,6 +1,6 @@
 # TUNA-RUST 기능별 위키
 
-<!-- tuna-source aacfc6a1d911f075863fa14523c8c8b6fdf99115 -->
+<!-- tuna-source f900e62c5cb1bcbc178ea6f0d7f7f67f049bfe4a -->
 
 [**콤마4 화면 예시와 NOO 색상**](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Display) · [**Mapbox 상황별 그림 11장**](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Mapbox) · [지도 설정](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Map) · [**주차 후 수동 Git Pull**](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Updates)
 
@@ -8,7 +8,7 @@
 
 모드 3은 부팅할 때 꺼져 있습니다. LFA버튼작동모드를 2로 설정하고 LFA를 짧게 눌렀다 떼면 **회색 Carrot**이 뜹니다. 일반 크루즈는 따로 켜세요. [초록색으로 바뀌는 조건과 화면 예시](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Display#parallax-자동-전환) · [고속 차로 중앙 보정 조건](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Jetson#고속-차로-중앙-보정)
 
-[설치 기준 커밋](https://github.com/TUNAISGOD/openpilot/commit/aacfc6a1d911f075863fa14523c8c8b6fdf99115) · [한국어 릴리스 노트와 콤마4 패키지](https://github.com/TUNAISGOD/openpilot/releases/tag/tuna-c4-a0d446ca9937adb2597d996ecc33e56806d48e4e) · [순정 내비 ATC 설정](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Driving#순정-내비-감속이-작동하는-조건) · [젯슨 모델의 NOO 진단](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Jetson#noo-진단-읽기)
+[설치 기준 `f900e62c5`](https://github.com/TUNAISGOD/openpilot/commit/f900e62c5cb1bcbc178ea6f0d7f7f67f049bfe4a) · [한국어 릴리스 노트와 콤마4 패키지](https://github.com/TUNAISGOD/openpilot/releases/tag/tuna-c4-995dfaf473bcaba6826994ae006ea13180e80fc1) · [순정 내비 ATC 설정](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Driving#순정-내비-감속이-작동하는-조건) · [젯슨 모델의 NOO 진단](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Jetson#noo-진단-읽기)
 
 순정 진출 방향 지점과 분기 구간의 거리가 30m 넘게 다르면 해당 진출을 모델 경로로 쓰지 않습니다. [Mapbox 가상 예시](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Mapbox#길을-잘못-들거나-경로가-만료된-경우)에서 안내 만료 후 접근선이 사라졌다가 다시 보이는 조건을 확인하세요.
 
@@ -16,9 +16,19 @@
 
 ## 이번 버전의 변경점
 
+**12월 22일 · Springbock NOO v8 r2와 CCNC 계기판 차선 표시**
+
+- [서명 배포 3](https://github.com/TUNAISGOD/openpilot/releases/tag/nx4-jetson-3)은 배포 2(PX421)가 설치된 페어링 기기용입니다. 주차 중 LS2와 CCNC의 USB 연결을 확인한 뒤 [당근웹 Git Pull](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Updates#평소-업데이트)을 실행하세요. 젯슨 설치가 끝나면 구형 NOO v8 엔진과 목록 항목이 제거됩니다. 구형 저장 선택은 LS2로 돌아갑니다.
+- 당근웹 **도구 → 모델 변경 → 젯슨 모델 → 변경 → Springbock NOO v8 r2**에서 직접 확인해야 전환됩니다. [오른쪽 위 `SB NOO r2` 가상 화면](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Display#연결된-모델-확인)에서 실제 실행 모델과 별도 NOO 표시를 구분하세요. 경로에 따라 조향이 달라질 수 있는 실험 모델이며 실기 GPU·USB 지연·주행은 미검증입니다.
+- [CCNC 계기판 순정형 표시](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Driving#ccnc-계기판과-hud)를 켠 경우 좌우 차선 위치를 부드럽게 바꾸고, 1km/h 미만에서는 직전 표시를 유지합니다. r2를 선택하지 않아도 적용됩니다.
+
+[빌드 소스 `995dfaf47`](https://github.com/TUNAISGOD/openpilot/commit/995dfaf473bcaba6826994ae006ea13180e80fc1) · [설치 조건과 복구 제한](https://github.com/TUNAISGOD/openpilot/releases/tag/tuna-c4-995dfaf473bcaba6826994ae006ea13180e80fc1) · [직전 설치본과의 차이](https://github.com/TUNAISGOD/openpilot/compare/a32a3bdee500bc62d6000c0b322fbd80b8d52b59...f900e62c5cb1bcbc178ea6f0d7f7f67f049bfe4a)
+
+### 함께 알아두면 좋은 표시
+
 [콤마4 기본 화면](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Display#콤마4-기본-화면에서-감속-확인)은 감속 요청 중 램프·회전·비전 등의 이유와 확인된 목표속도를 표시합니다. [대형 순정 지도 패널](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Display#6-지도-패널의-대기-문구)은 회전 중 IMU로 방향을 보완하고, 위치 신호가 돌아올 때 순정 방위로 부드럽게 복귀합니다.
 
-[NX4 CCNC 젯슨 모델 선택](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Jetson)에서 Parallax 4.2.1과 Springbock NOO v8의 차이와 복귀 방법을 확인하세요. 젯슨에 대응 패키지를 설치해야 합니다. 당근크루즈모드 기본값은 **0**입니다. [콤마4 실행 모델 표시](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Display#연결된-모델-확인)에서 두 이름을 비교할 수 있습니다.
+[NX4 CCNC 젯슨 모델 선택](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Jetson#nx4-ccnc와-grid8-모델-선택)에서 Parallax 4.2.1과 Springbock NOO v8 r2의 차이와 복귀 방법을 확인하세요. 당근크루즈모드 기본값은 **0**입니다.
 
 [이전 배포판 `1d32817c`](https://github.com/TUNAISGOD/openpilot/commit/1d32817ca183e9b3c9e42d8398b9ee08f006bf08) · [한국어 릴리스 노트와 콤마4 패키지](https://github.com/TUNAISGOD/openpilot/releases/tag/tuna-c4-1e5e7c05d7ba5ee188bd7c0c7b258ab3de0639d8) · [빌드 소스 `1e5e7c05`](https://github.com/TUNAISGOD/openpilot/commit/1e5e7c05d7ba5ee188bd7c0c7b258ab3de0639d8) · [당근웹 수동 Git Pull](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Updates)
 

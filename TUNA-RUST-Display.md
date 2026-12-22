@@ -27,15 +27,32 @@
 
 ### 연결된 모델 확인
 
-오른쪽 위 이름은 젯슨에서 실행 중인 프로필입니다. 저장된 선택이나 모델 해시만으로는 표시하지 않습니다. 두 화면 모두 위치와 측정값을 임의로 만든 **가상 예시**입니다. 모드 3의 왼쪽 Carrot 표시는 제안 반영 상태이고 오른쪽 이름은 사용 중인 모델입니다. NOO v8도 PX 제안을 받을 수 있습니다. 모델 이름만으로는 제어가 활성화됐는지 알 수 없습니다.
+오른쪽 위 이름으로 젯슨에서 실제로 실행되는 모델을 확인합니다. 왼쪽 `Carrot`은 모드 3의 제안 반영 상태, 별도 `NOO` 배지는 경로 지도 입력 상태를 나타냅니다. 모델 이름만으로 조향이나 감속이 활성화됐는지 알 수 없습니다.
 
 **Parallax 4.2.1**은 젯슨과 USB 연결을 확인한 뒤 `PX 4.2.1`로 표시합니다. 일반 Parallax에는 내비 경로 입력이 없습니다.
 
 ![가상 예시. P단 정차 상태에서 콤마4 오른쪽 위에 PX 4.2.1과 설명용 지연시간이 표시됩니다.](https://raw.githubusercontent.com/wiki/TUNAISGOD/openpilot/images/tuna/c4-grid8-px421.png)
 
-**Springbock NOO v8**은 `SB NOO v8`로 표시합니다. 별도 NOO 배지는 지도 입력 상태를 나타냅니다.
+**Springbock NOO v8 r2**를 선택하면 오른쪽 위 이름이 **`SB NOO r2`**로 바뀝니다. USB 연결의 모델과 실행 프로필, 검증된 모델 정보와 현재 정책이 일치하고 새 프레임을 확인해야 표시됩니다.
 
-![가상 예시. 콤마4 오른쪽 위에 SB NOO v8이 표시되고 아래에 초록 NOO 배지가 보입니다.](https://raw.githubusercontent.com/wiki/TUNAISGOD/openpilot/images/tuna/c4-grid8-noo.png)
+![가상 예시. 콤마4의 P단 정차 화면 오른쪽 위에 초록색 SB NOO r2와 Latency -- ms가 보이고 그 아래에 별도 NOO 배지가 있습니다.](https://raw.githubusercontent.com/wiki/TUNAISGOD/openpilot/images/tuna/c4-grid8-noo-r2.png)
+
+**설명용 가상 화면입니다.** 실제 주행 위치, 촬영 영상이나 차량 식별정보를 사용하지 않았습니다. 온도와 CPU 수치는 임의로 만든 값입니다. `Latency -- ms`는 다음 프레임에서 지연값을 기다리는 예시입니다. 실제 Orin의 r2 GPU 실행과 USB 왕복 지연은 아직 측정하지 못했습니다.
+
+| 오른쪽 위 표시 | 주차 중 확인할 내용 |
+|---|---|
+| `LS2N A0` | LS2가 연결돼 있습니다. 구형 NOO v8을 선택했던 기기는 r2 설치 후 LS2로 돌아갑니다. r2를 쓰려면 [젯슨 모델 선택](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Jetson#nx4-ccnc와-grid8-모델-선택)에서 직접 전환하세요. |
+| `jetSON READY` | 실제 실행 모델 확인을 기다리는 상태입니다. USB와 CCNC 연결, [당근웹 업데이트 결과](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Updates#평소-업데이트)를 확인하세요. |
+| `SB NOO r2` | r2 실행이 확인됐습니다. 아래의 `NOO` 색으로 지도 입력 상태를 따로 확인하세요. |
+| `SB NOO v8` | 구형 분리형 모델입니다. r2 설치가 끝나면 해당 모델이 목록에서 사라집니다. |
+
+<details>
+<summary>이전 배포의 SB NOO v8 화면과 비교</summary>
+
+
+![이전 배포 가상 예시. 콤마4 오른쪽 위에 SB NOO v8이 표시되고 아래에 초록 NOO 배지가 보입니다.](https://raw.githubusercontent.com/wiki/TUNAISGOD/openpilot/images/tuna/c4-grid8-noo.png)
+
+</details>
 
 ## 콤마4 기본 화면에서 감속 확인
 

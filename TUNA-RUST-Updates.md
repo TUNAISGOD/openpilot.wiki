@@ -17,6 +17,17 @@ PC에서 개인 저장소에 변경을 올리고, 콤마에서는 주차 후 당
 
 ## 평소 업데이트
 
+**2026년 12월 22일 · Springbock NOO v8 r2와 CCNC 계기판 차선 표시** · [설치본 `f900e62c5`](https://github.com/TUNAISGOD/openpilot/commit/f900e62c5cb1bcbc178ea6f0d7f7f67f049bfe4a) · [한국어 릴리스 노트와 콤마4 ARM64 패키지](https://github.com/TUNAISGOD/openpilot/releases/tag/tuna-c4-995dfaf473bcaba6826994ae006ea13180e80fc1) · [젯슨 서명 배포 3](https://github.com/TUNAISGOD/openpilot/releases/tag/nx4-jetson-3)
+
+1. 젯슨은 서명 배포 2(PX421)가 설치된 페어링 기기여야 합니다. `/run/carrot-data`에 **약 3.5GiB 이상** 확보하세요. 초기 검사는 약 2.7GiB만 확인합니다.
+2. 완전히 정차한 P단에서 EPB 체결, 주행 보조 해제와 `JetlinkMode=0`을 확인하세요. **도구 → 모델 변경 → 젯슨 모델 → 변경**에서 LS2 Nav v2 A0로 돌아가고, CCNC와 LS2의 USB 연결을 확인합니다. r2를 선택한 상태에서는 이후 젯슨 업데이트가 보류됩니다.
+3. 전원과 USB를 유지하고 **도구 → Git Commands → Git Pull**을 누릅니다. **COMMA4**와 **JetSON** 결과를 따로 확인하세요. 순간적인 정지 신호 상실이나 젯슨 상태 `warning`으로 설치가 보류될 수 있습니다. 미확인으로 표시되면 재부팅 전에 USB와 서비스 상태를 확인하세요.
+4. 준비 완료 안내에 따라 주차 중 재부팅하세요. 젯슨만 보류됐다면 LS2와 CCNC를 확인하고 Git Pull을 다시 실행하세요. 설치가 끝나면 구형 NOO v8 엔진은 제거됩니다. r2를 쓰려면 [젯슨 모델 선택](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Jetson#nx4-ccnc와-grid8-모델-선택)에서 직접 전환하고 [`SB NOO r2` 표시](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Display#연결된-모델-확인)를 확인하세요.
+
+20–50Mbps에서 약 1.05GB를 새로 받는 경우 **총 약 6–15분**으로 추정합니다. 다운로드·준비 약 4–10분과 검증·설치·재부팅·정상 복귀 약 2–5분을 합친 시간입니다. PC 빌드는 제외했으며 네트워크, 캐시와 엔진 재조립 속도에 따라 다릅니다. 이번 실험 배포의 실기 Git Pull, r2 GPU 검사, USB 실시간 지연과 주행은 미검증입니다.
+
+### 이전 배포별 안내
+
 **2026년 12월 21일 · 콤마4 감속 표시와 대형 순정 지도** · [배포판 `aacfc6a1`](https://github.com/TUNAISGOD/openpilot/commit/aacfc6a1d911f075863fa14523c8c8b6fdf99115) · [한국어 릴리스 노트와 콤마4 ARM64 패키지](https://github.com/TUNAISGOD/openpilot/releases/tag/tuna-c4-a0d446ca9937adb2597d996ecc33e56806d48e4e)
 
 주차 후 **도구 → Git Commands → Git Pull**을 실행하고 **COMMA4**가 정상 복귀하면 [기본 화면의 감속 표시](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Display#콤마4-기본-화면에서-감속-확인)를 확인하세요. 콤마4 패키지 약 250 MiB의 다운로드·준비는 약 1–3분, 검증·설치·정상 복귀는 약 1–3분으로 총 **2–6분**을 예상합니다. 20–50 Mbps 기준의 추정입니다. 기존 젯슨 패키지를 아직 받지 않았다면 두 장비가 모두 정상 복귀하는 데 총 **4–10분**을 예상합니다.

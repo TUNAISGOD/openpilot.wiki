@@ -37,15 +37,19 @@ TUNA-RUST는 투싼 NX4의 순정 내비·계기판과 콤마4, Jetson을 연동
 
 ## 최근 변경
 
+**12월 22일 · Springbock NOO v8 r2**를 주차 중 직접 선택하면 콤마4에서 [`SB NOO r2` 배지](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Display#연결된-모델-확인)를 확인할 수 있습니다. [수동 Git Pull](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Updates#평소-업데이트)로 젯슨 설치가 끝나면 구형 NOO v8이 제거됩니다. 이전에 구형을 골랐다면 LS2로 돌아가며, r2는 자동으로 켜지지 않습니다. 실기 검증 전 실험 모델입니다.
+
+CCNC 계기판 순정형 표시를 켠 차량에서는 좌우 차선 위치가 반복해서 튀는 현상을 줄였습니다. [적용 조건과 한계](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Driving#ccnc-계기판과-hud)를 확인하세요.
+
 [콤마4 감속 표시](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Display#콤마4-기본-화면에서-감속-확인)에서 램프·회전·비전 등 현재 감속 요청의 이유를 확인할 수 있습니다. [대형 순정 지도 패널](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Display#6-지도-패널의-대기-문구)은 회전 중 방향 추적과 위치 신호가 돌아올 때의 전환을 개선했습니다.
 
 모드 3은 부팅할 때 꺼져 있습니다. LFA버튼작동모드를 2로 설정하고 LFA를 짧게 눌렀다 떼면 **회색 Carrot**이 뜹니다. 일반 크루즈는 따로 켜세요. [초록색으로 바뀌는 조건과 화면 예시](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Display#parallax-자동-전환) · [고속 차로 중앙 보정 조건](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Jetson#고속-차로-중앙-보정)
 
-[설치 기준 커밋](https://github.com/TUNAISGOD/openpilot/commit/aacfc6a1d911f075863fa14523c8c8b6fdf99115) · [한국어 릴리스 노트와 콤마4 패키지](https://github.com/TUNAISGOD/openpilot/releases/tag/tuna-c4-a0d446ca9937adb2597d996ecc33e56806d48e4e) · [순정 내비 ATC 설정](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Driving#순정-내비-감속이-작동하는-조건) · [젯슨 모델의 NOO 진단](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Jetson#noo-진단-읽기)
+[설치 기준 `f900e62c5`](https://github.com/TUNAISGOD/openpilot/commit/f900e62c5cb1bcbc178ea6f0d7f7f67f049bfe4a) · [한국어 릴리스 노트와 콤마4 패키지](https://github.com/TUNAISGOD/openpilot/releases/tag/tuna-c4-995dfaf473bcaba6826994ae006ea13180e80fc1) · [순정 내비 ATC 설정](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Driving#순정-내비-감속이-작동하는-조건) · [젯슨 모델의 NOO 진단](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Jetson#noo-진단-읽기)
 
 순정 진출 방향 지점과 분기 구간의 거리가 30m 넘게 다르면 해당 진출을 모델 경로로 쓰지 않습니다. [Mapbox 가상 예시](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Mapbox#길을-잘못-들거나-경로가-만료된-경우)에서 안내 만료 후 접근선이 사라졌다가 다시 보이는 조건을 확인하세요.
 
-[Parallax 4.2.1과 Springbock NOO v8](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Jetson)은 주차 중 Git Pull로 대응 젯슨 패키지를 설치한 뒤 선택할 수 있습니다. [실행 모델과 Carrot 표시](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Display#연결된-모델-확인)를 확인하세요. 당근크루즈모드 기본값은 0이며, 실차 동작은 검증 전입니다.
+[젯슨 모델 선택과 복귀](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Jetson#nx4-ccnc와-grid8-모델-선택)에서 Parallax 4.2.1과 r2의 차이를 확인하세요. 당근크루즈모드 기본값은 0입니다.
 
 [이전 배포판 `1d32817c`](https://github.com/TUNAISGOD/openpilot/commit/1d32817ca183e9b3c9e42d8398b9ee08f006bf08) · [한국어 릴리스 노트와 콤마4 패키지](https://github.com/TUNAISGOD/openpilot/releases/tag/tuna-c4-1e5e7c05d7ba5ee188bd7c0c7b258ab3de0639d8) · [빌드 소스 `1e5e7c05`](https://github.com/TUNAISGOD/openpilot/commit/1e5e7c05d7ba5ee188bd7c0c7b258ab3de0639d8) · [당근웹 수동 Git Pull](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Updates)
 

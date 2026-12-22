@@ -319,7 +319,7 @@
 |---|---|
 | 크루즈연비제어(2km/h)<br>`CruiseEcoControl` | 하이브리드 차량의 전기 주행 전환을 고려해 목표속도를 일시적으로 조정합니다. |
 | 크루즈 코스팅 여유<br>`CruiseCoastingPercent` | 설정속도를 약간 넘었을 때 크루즈의 감속을 완화하는 범위를 정합니다. |
-| 당근크루즈모드<br>`CarrotCruiseMode` | 0은 제안 끄기(기본), 1은 가감속·정지, 2는 허용된 조향까지, 3은 [조건부 자동 전환](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Jetson#당근크루즈모드와-lfa)입니다. NOO v8의 내비 경로 보정은 0에서도 가능합니다. |
+| 당근크루즈모드<br>`CarrotCruiseMode` | 0은 제안 끄기(기본), 1은 가감속·정지, 2는 허용된 조향까지, 3은 [조건부 자동 전환](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Jetson#당근크루즈모드와-lfa)입니다. NOO v8 r2의 내비 경로 보정은 0에서도 가능합니다. |
 | 당근크루즈감속도x0.01(-1)<br>`CarrotCruiseDecel` | 당근 크루즈의 감속도 설정입니다. |
 | 당근크루즈감속도ATCx0.01(-1)<br>`CarrotCruiseAtcDecel` | 자동 회전 보조 중 당근 크루즈에서 적용할 별도 감속도 설정입니다. |
 
@@ -331,7 +331,7 @@
 
 | 화면에서 보이는 항목 | 기능 |
 |---|---|
-| CCNC 계기판 순정형 표시<br>`CcncClusterDisplay` | 지원 차량의 순정 계기판에 주행 보조 상태를 표시합니다. 차선·아이콘의 세부 설정이 따로 있습니다. |
+| CCNC 계기판 순정형 표시<br>`CcncClusterDisplay` | 기본 0·끔입니다. 켜면 지원 차량의 순정 계기판에 주행 보조 상태를 표시하고 [좌우 차선 위치의 흔들림](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Driving#ccnc-계기판과-hud)을 줄입니다. 차선·아이콘의 세부 설정이 따로 있습니다. |
 | CCNC 계기판 HDP 파란 핸들 아이콘<br>`CcncHdpIcon` | 크루즈 또는 조향 보조 중 계기판에 나타나는 양손 핸들 아이콘을 표시합니다. |
 | CCNC 계기판 신호등 배경<br>`CcncTrafficBackground` | 순정형 계기판의 신호등 배경을 표시할지 정합니다. |
 | 차선 색상·점선/실선<br>`CcncLaneMarkingDisplay` | Jetlink가 분류한 일반 차선의 흰색·황색과 실선·점선을 표시합니다. |
