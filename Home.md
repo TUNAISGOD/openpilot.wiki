@@ -6,11 +6,11 @@ TUNA-RUST는 투싼 NX4의 순정 내비·계기판과 콤마4, Jetson을 연동
 
 ## 콤마4 화면을 처음 보시나요?
 
-[![콤마4 가상 예시. 초록색 설정속도 90과 보라색 카메라 70, 램프 62가 같은 크기로 표시됩니다.](https://raw.githubusercontent.com/wiki/TUNAISGOD/openpilot/images/tuna/c4-fork-speed.png)](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Display)
+[![콤마4 가상 예시. 왼쪽 분기 300m 앞에서 녹색 아크가 설정 속도 100 위에 놓이고 보라색 Ramp 아래에 목표 속도 60이 보입니다.](https://raw.githubusercontent.com/wiki/TUNAISGOD/openpilot/images/tuna/c4-fork-speed.png)](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Display)
 
 [**콤마4 예시 화면 전체 보기**](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Display) · [젯슨 모델 전환](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Jetson) · [당근웹 지도 표시](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Map)
 
-위 그림은 가상 배경과 예시 수치로 구성했습니다. 오른쪽 위 첫 줄은 Jetson, 세 번째 줄은 콤마4의 상태입니다. 오른쪽 아래에는 운전자 모니터링(DM) 영상과 상태 문구가 표시됩니다. 바로 왼쪽에 램프·커브 속도가 나옵니다.
+위 그림은 가상 배경과 예시 수치로 구성했습니다. 오른쪽 위 첫 줄은 Jetson, 세 번째 줄은 콤마4의 상태입니다. 오른쪽 아래에는 운전자 모니터링(DM) 영상과 상태 문구가 표시됩니다. 기어 위의 [보라색 `Ramp`와 숫자 `60`](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Display#콤마4-기본-화면에서-감속-확인)은 순정 내비의 램프 목표 속도입니다. 초록색 `100`은 설정 속도입니다.
 
 ## 당근웹의 Mapbox 화면이 궁금하신가요?
 
@@ -37,6 +37,10 @@ TUNA-RUST는 투싼 NX4의 순정 내비·계기판과 콤마4, Jetson을 연동
 
 ## 최근 변경
 
+**12월 22일 · 콤마4 감속 표시**에서 앞차를 따라 속도를 줄일 때 뜨던 주황색 문구를 없앴습니다. 확인된 감속 사유와 목표 속도를 `Ramp`와 `60`처럼 두 줄로 보여 줍니다. [순정 내비·외부 내비·비전의 색과 숫자 비교](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Display#콤마4-기본-화면에서-감속-확인)에서 가상 예시 여섯 가지를 볼 수 있습니다. 이 변경은 콤마4 기본 화면에만 적용되며 실기 확인 전입니다.
+
+### 이전 배포에서 바뀐 내용
+
 **12월 22일 · Springbock NOO v8 r2**를 주차 중 직접 선택하면 콤마4에서 [`SB NOO r2` 배지](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Display#연결된-모델-확인)를 확인할 수 있습니다. [수동 Git Pull](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Updates#평소-업데이트)로 젯슨 설치가 끝나면 구형 NOO v8이 제거됩니다. 이전에 구형을 골랐다면 LS2로 돌아가며, r2는 자동으로 켜지지 않습니다. 실기 검증 전 실험 모델입니다.
 
 CCNC 계기판 순정형 표시를 켠 차량에서는 좌우 차선 위치가 반복해서 튀는 현상을 줄였습니다. [적용 조건과 한계](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Driving#ccnc-계기판과-hud)를 확인하세요.
@@ -45,7 +49,7 @@ CCNC 계기판 순정형 표시를 켠 차량에서는 좌우 차선 위치가 �
 
 모드 3은 부팅할 때 꺼져 있습니다. LFA버튼작동모드를 2로 설정하고 LFA를 짧게 눌렀다 떼면 **회색 Carrot**이 뜹니다. 일반 크루즈는 따로 켜세요. [초록색으로 바뀌는 조건과 화면 예시](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Display#parallax-자동-전환) · [고속 차로 중앙 보정 조건](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Jetson#고속-차로-중앙-보정)
 
-[설치 기준 `f900e62c5`](https://github.com/TUNAISGOD/openpilot/commit/f900e62c5cb1bcbc178ea6f0d7f7f67f049bfe4a) · [한국어 릴리스 노트와 콤마4 패키지](https://github.com/TUNAISGOD/openpilot/releases/tag/tuna-c4-995dfaf473bcaba6826994ae006ea13180e80fc1) · [순정 내비 ATC 설정](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Driving#순정-내비-감속이-작동하는-조건) · [젯슨 모델의 NOO 진단](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Jetson#noo-진단-읽기)
+[설치 기준 `7b1ac5b92`](https://github.com/TUNAISGOD/openpilot/commit/7b1ac5b92e8441d1b52dc98043e4f40cb2e86052) · [한국어 릴리스 노트와 콤마4 패키지](https://github.com/TUNAISGOD/openpilot/releases/tag/tuna-c4-ccb139f344e09f6977e2b59257073a78cb653234) · [순정 내비 ATC 설정](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Driving#순정-내비-감속이-작동하는-조건) · [젯슨 모델의 NOO 진단](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Jetson#noo-진단-읽기)
 
 순정 진출 방향 지점과 분기 구간의 거리가 30m 넘게 다르면 해당 진출을 모델 경로로 쓰지 않습니다. [Mapbox 가상 예시](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Mapbox#길을-잘못-들거나-경로가-만료된-경우)에서 안내 만료 후 접근선이 사라졌다가 다시 보이는 조건을 확인하세요.
 
