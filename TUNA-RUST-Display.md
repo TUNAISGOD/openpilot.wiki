@@ -54,6 +54,40 @@
 
 </details>
 
+## 깜빡이와 사각지대 안내
+
+**Parallax가 조향하는 동안 한쪽 깜빡이를 켜면 콤마4가 신호를 읽었다고 화면 위쪽에 알려 줍니다.** 화면에는 소문자로 `blinker seen`이라고 나옵니다. 켠 쪽 사각지대에 차가 감지되고 속도가 30km/h 이상이면 주황색 `car in blindspot`으로 바뀝니다.
+
+| 왼쪽 깜빡이 | 오른쪽 깜빡이 |
+|:---:|:---:|
+| ![콤마4 가상 예시. 화면 왼쪽 위에 초록색 왼쪽 화살표가 보이고 그 옆에 blinker seen 문구가 시계와 PX 4.2.1 배지 위에 겹쳐 나옵니다.](https://raw.githubusercontent.com/wiki/TUNAISGOD/openpilot/images/tuna/c4-blinker-left.png) | ![콤마4 가상 예시. 화면 오른쪽 위에 초록색 오른쪽 화살표가 보이고 왼쪽에 blinker seen 문구가 겹쳐 나옵니다.](https://raw.githubusercontent.com/wiki/TUNAISGOD/openpilot/images/tuna/c4-blinker-right.png) |
+
+**켠 쪽 사각지대에 차가 있을 때**
+
+![콤마4 가상 예시. 왼쪽 깜빡이를 켠 상태에서 화면 위쪽이 주황색으로 바뀌고 왼쪽에 차량 두 대 모양의 사각지대 아이콘, 오른쪽에 car in blindspot 문구가 나옵니다.](https://raw.githubusercontent.com/wiki/TUNAISGOD/openpilot/images/tuna/c4-blinker-blindspot.png)
+
+**가상 예시**입니다. 배경, 속도, 시각, 온도와 지연시간은 만든 값이며 실제 주행 위치나 영상을 쓰지 않았습니다. 실제 기기에서는 글자 굵기나 간격이 조금 다를 수 있습니다.
+
+| 표시 | 뜻 | 뜻하지 않는 것 |
+|---|---|---|
+| `Blinker seen` | 깜빡이 신호를 읽었습니다. | 차로 변경 승인, 옆 차로가 비었다는 확인 |
+| `Car in Blindspot` | 켠 쪽 사각지대에 차가 감지됐습니다. | 문구가 사라졌으니 안전하다는 확인 |
+
+### 뜨는 조건
+
+- Parallax 조향이 실제로 반영되고 있어야 합니다. [모드 3](#parallax-자동-전환)에서 대기 중이거나 속도만 제어할 때는 뜨지 않습니다.
+- 한쪽 깜빡이만 켜져 있어야 합니다. 비상등에는 반응하지 않습니다.
+- 다른 알림이 없어야 합니다. 기존 차로 변경 안내나 경고가 있으면 그 알림이 우선합니다.
+- 차량·제어·모델 정보가 모두 0.15초 이내의 최신 값이어야 합니다. 조건이 하나라도 풀리면 바로 사라집니다.
+
+**30km/h 미만에서는 사각지대에 차가 있어도 `Blinker seen`이 뜰 수 있습니다.** 문구와 관계없이 거울과 고개를 돌려 옆 차로를 직접 확인하세요.
+
+문구는 기존 차로 변경 안내처럼 시계, 배지 등 위쪽 정보 위에 겹쳐 그려집니다. 알림이 떠 있는 동안 오른쪽 아래 운전자 카메라 미리보기는 잠시 나오지 않습니다. 기존 알림에서도 같으며 운전자 모니터링은 계속 작동합니다.
+
+콤마4 본체에 자동으로 적용되며 따로 켤 설정은 없습니다. 차로 변경 시작 조건과 사각지대 차단, [ATC 사각지대 경고음](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Driving#사각지대-경고음은-언제-들리나요)은 바뀌지 않았습니다. 실제 기기에서 보이는 시점과 가독성은 아직 확인하지 않았습니다.
+
+[이 표시를 추가한 설치본 `fdb13ce12`](https://github.com/TUNAISGOD/openpilot/commit/fdb13ce12783a7ad2915bf86fb8c4422e1ca1676) · [한국어 릴리스 노트](https://github.com/TUNAISGOD/openpilot/releases/tag/tuna-c4-8c1abf0793e64ed0f2ae5c80d34a28790c7be3d3)
+
 ## 콤마4 기본 화면에서 감속 확인
 
 **기어 위 첫 줄은 감속 사유이고 그 아래 숫자는 목표 속도입니다.** 예를 들어 `Ramp` 아래에 `60`이 뜨면 램프에 맞춰 적용한 목표 속도가 60km/h라는 뜻입니다. 현재 속도는 왼쪽의 큰 흰색 숫자이고 설정 속도는 녹색 아크 아래 숫자입니다.
