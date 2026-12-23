@@ -17,16 +17,16 @@ PC에서 개인 저장소에 변경을 올리고, 콤마에서는 주차 후 당
 
 ## 평소 업데이트
 
-**2026년 12월 23일 · Parallax V4.2.11, 가속 페달과 정차 보조** · [설치본 `ac147518a`](https://github.com/TUNAISGOD/openpilot/commit/ac147518ae18cfabdad01205d04be26039feae0d) · [한국어 릴리스 노트와 콤마4 패키지](https://github.com/TUNAISGOD/openpilot/releases/tag/tuna-c4-852ba50438e22064c6d3d64da452163267f5deec) · [젯슨 서명 배포 5](https://github.com/TUNAISGOD/openpilot/releases/tag/nx4-jetson-5) · [가상 예시](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Display#연결된-모델-확인)
+**2026년 12월 23일 · Parallax V4.2.12와 좌회전하는 앞차** · [설치본 `a82a0cace`](https://github.com/TUNAISGOD/openpilot/commit/a82a0cacecbba34d75fc3f19459c70b8cb0a39df) · [한국어 릴리스 노트와 콤마4 패키지](https://github.com/TUNAISGOD/openpilot/releases/tag/tuna-c4-d3c4a7faef58cc33dcdf9987ae48e8c8700702d0) · [젯슨 서명 배포 6](https://github.com/TUNAISGOD/openpilot/releases/tag/nx4-jetson-6) · [가상 예시](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Display#연결된-모델-확인)
 
-**콤마4와 젯슨을 함께 업데이트합니다.** 한쪽만 바뀌면 LS2만 쓸 수 있습니다. **젯슨에 설치하면 V4.2.9가 삭제되며 Git Pull로 배포 4로 돌아갈 수 없습니다.**
+**콤마4와 젯슨을 함께 업데이트합니다.** 한쪽만 바뀌면 새 모델을 고를 수 없습니다. **젯슨에 설치하면 V4.2.11이 삭제되며 Git Pull로 배포 5로 돌아갈 수 없습니다.**
 
 1. **젯슨 모델을 먼저 LS2로 바꾸세요.** **도구 → 모델 변경 → 젯슨 모델 → 변경**에서 LS2 Nav v2 A0를 고르고, LS2와 CCNC의 USB 연결을 확인합니다. Parallax나 r2가 실행 중이면 젯슨 설치가 보류됩니다.
 2. 완전히 정차한 P단에서 EPB 체결, 주행 보조 해제와 `JetlinkMode=0`을 확인하세요.
-3. 젯슨은 서명 배포 2, 3, 4 가운데 하나가 설치된 페어링 기기여야 합니다. 젯슨 `/run/carrot-data`에 **약 3.6GiB 이상** 여유를 두세요. 초기 검사는 약 2.7GiB만 확인합니다. 콤마4에도 젯슨 파일을 받은 뒤 1GiB가 남아야 합니다.
-4. 전원과 USB를 유지하고 **도구 → Git Commands**에서 브랜치가 `TUNA-RUST`인지 확인한 뒤 **Git Pull**을 누르세요. 직전 [설치본 `f541b159d`](https://github.com/TUNAISGOD/openpilot/commit/f541b159d1183feecfcaff514808fd781386d1e9)을 정상 사용 중이라면 콤마4는 실행 파일 70개를 복사하고 XZ 21개, 57,566,732바이트(54.90 MiB)만 받습니다. 젯슨 파일은 793,426,850바이트(756.67 MiB)입니다.
+3. 젯슨은 서명 배포 2, 3, 4, 5 가운데 하나가 설치된 페어링 기기여야 합니다. 젯슨 `/run/carrot-data`에 **약 3.6GiB 이상** 여유를 두세요. 초기 검사는 약 2.7GiB만 확인합니다. 콤마4에도 젯슨 파일을 받은 뒤 1GiB가 남아야 합니다.
+4. 전원과 USB를 유지하고 **도구 → Git Commands**에서 브랜치가 `TUNA-RUST`인지 확인한 뒤 **Git Pull**을 누르세요. 직전 [설치본 `ac147518a`](https://github.com/TUNAISGOD/openpilot/commit/ac147518ae18cfabdad01205d04be26039feae0d)을 정상 사용 중이라면 콤마4는 실행 파일 77개를 복사하고 XZ 14개, 46,332,980바이트(44.19 MiB)만 받습니다. 젯슨 파일은 793,426,850바이트(756.67 MiB)입니다.
 5. **COMMA4**와 **JetSON** 결과를 따로 확인하고 안내에 따라 주차 중 재부팅하세요. 재부팅할 때까지는 LS2만 쓸 수 있습니다. 미확인으로 표시되면 재부팅 전에 USB와 젯슨 상태를 확인하세요.
-6. 두 장비가 정상 복귀하면 [모델을 다시 선택](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Jetson#nx4-ccnc와-grid8-모델-선택)하고 `PX 4.2.11` 또는 `SB NOO r2` 표시를 확인하세요. 이전 선택은 이어지지 않습니다.
+6. 두 장비가 정상 복귀하면 [모델을 다시 선택](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Jetson#nx4-ccnc와-grid8-모델-선택)하고 `PX 4.2.12` 또는 `SB NOO r2` 표시를 확인하세요. 이전 선택은 이어지지 않습니다.
 
 20–50Mbps에서 다운로드와 준비는 **약 3–8분**, 검증·설치·필요한 재부팅과 정상 복귀는 **약 3–6분**, 합계 **약 6–14분**으로 추정합니다. 젯슨 없이 콤마4만 업데이트하면 약 2–6분입니다. PC 빌드 시간은 제외했습니다. 저장 장치·통신 상태, 젯슨의 엔진 조립과 재시도에 따라 달라지며 실기 시간은 미측정입니다.
 
@@ -43,6 +43,8 @@ PC에서 개인 저장소에 변경을 올리고, 콤마에서는 주차 후 당
 USB가 준비되지 않으면 젯슨 버전을 알 수 없어, 이미 최신이어도 약 793MB를 먼저 받을 수 있습니다.
 
 ### 지난 버전에서 추가된 기능과 조건
+
+**2026년 12월 23일 · Parallax V4.2.11, 가속 페달과 정차 보조** · [설치본 `ac147518a`](https://github.com/TUNAISGOD/openpilot/commit/ac147518ae18cfabdad01205d04be26039feae0d) · [한국어 릴리스 노트와 패키지](https://github.com/TUNAISGOD/openpilot/releases/tag/tuna-c4-852ba50438e22064c6d3d64da452163267f5deec) · [젯슨 서명 배포 5](https://github.com/TUNAISGOD/openpilot/releases/tag/nx4-jetson-5)
 
 **2026년 12월 23일 · 당근웹 Git Pull 창** · [설치본 `f541b159d`](https://github.com/TUNAISGOD/openpilot/commit/f541b159d1183feecfcaff514808fd781386d1e9) · [한국어 릴리스 노트와 패키지](https://github.com/TUNAISGOD/openpilot/releases/tag/tuna-c4-13bb968b6e73690026ddda0efe439a4c77afc54d)
 
@@ -113,7 +115,7 @@ GitHub에 새 커밋이 생긴 시점, 콤마가 코드를 받은 시점, 새 �
 | 화면 또는 `/tmp/tuna-c4-install.log`에 보이는 문구 | 현재 단계 |
 |---|---|
 | `TUNA C4: preparing the update` | 인터넷 연결을 유지하세요. 이전 설치에 따라 시작 화면이 다를 수 있습니다. |
-| `21/91 binaries` | 이번 업데이트에서 실행 파일 21개를 증분으로 받는 예시입니다. 기기의 기존 파일에 따라 개수가 달라집니다. |
+| `14/91 binaries` | 이번 업데이트에서 실행 파일 14개를 증분으로 받는 예시입니다. 기기의 기존 파일에 따라 개수가 달라집니다. |
 | `downloading the release` | GitHub에서 전체 묶음을 가져옵니다. |
 | `verifying the ARM64 package` | 압축 파일과 내부 실행 파일의 목록과 해시를 확인합니다. |
 | `preparing assets` | 필요한 경우 기기에 포함된 모델·라이브러리를 준비합니다. |
