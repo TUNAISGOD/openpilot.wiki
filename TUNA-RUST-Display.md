@@ -12,7 +12,7 @@
 
 ![가상 예시. 속도 42 위에 회색 Carrot이 보이며 오른쪽 위에는 PX 4.2.0이 표시됩니다.](https://raw.githubusercontent.com/wiki/TUNAISGOD/openpilot/images/tuna/c4-grid8-ready.png)
 
-위 그림은 4.2.0 화면으로 대기 표시를 설명합니다. [V4.2.9의 모델 이름](#연결된-모델-확인)은 아래에서 확인할 수 있습니다.
+위 그림은 4.2.0 화면으로 대기 표시를 설명합니다. [V4.2.11의 모델 이름](#연결된-모델-확인)은 아래에서 확인할 수 있습니다.
 
 **회색은 대기**입니다. 회전이나 분기를 감지해도 실제 제어 반영이 확인되기 전까지 회색입니다. 제어 정보가 늦어지거나 요청 구간이 달라지면 초록색 표시가 사라집니다.
 
@@ -29,11 +29,11 @@
 
 오른쪽 위 이름으로 젯슨에서 실제로 실행되는 모델을 확인합니다. 왼쪽 `Carrot`은 모드 3의 제안 반영 상태, 별도 `NOO` 배지는 경로 지도 입력 상태를 나타냅니다. 모델 이름만으로 조향이나 감속이 활성화됐는지 알 수 없습니다.
 
-**Parallax V4.2.9**는 젯슨과 USB 연결을 확인한 뒤 `PX 4.2.9`로 표시합니다. 일반 Parallax에는 내비 경로 입력이 없습니다.
+**Parallax V4.2.11**은 젯슨과 USB 연결을 확인한 뒤 `PX 4.2.11`로 표시합니다. 일반 Parallax에는 내비 경로 입력이 없습니다.
 
-![가상 예시. P단 정차 상태에서 콤마4 오른쪽 위에 PX 4.2.9와 설명용 지연시간이 표시됩니다.](https://raw.githubusercontent.com/wiki/TUNAISGOD/openpilot/images/tuna/c4-grid8-px429.png)
+![가상 예시. P단 정차 상태에서 콤마4 오른쪽 위에 PX 4.2.11과 설명용 지연시간이 표시됩니다.](https://raw.githubusercontent.com/wiki/TUNAISGOD/openpilot/images/tuna/c4-grid8-px4211.png)
 
-**Springbock NOO v8 r2**를 선택하면 오른쪽 위 이름이 **`SB NOO r2`**로 바뀝니다. USB 연결의 모델과 실행 프로필, 검증된 모델 정보와 현재 정책이 일치하고 새 프레임을 확인해야 표시됩니다. [서명 배포 4](https://github.com/TUNAISGOD/openpilot/releases/tag/nx4-jetson-4)부터 내부 Parallax 가중치가 V4.2.9로 바뀌었지만 화면 이름은 그대로입니다. 버전은 당근웹의 모델 이름 **Springbock NOO v8 r2 (PX V4.2.9)**에서 확인하세요.
+**Springbock NOO v8 r2**를 선택하면 오른쪽 위 이름이 **`SB NOO r2`**로 바뀝니다. USB 연결의 모델과 실행 프로필, 검증된 모델 정보와 현재 정책이 일치하고 새 프레임을 확인해야 표시됩니다. [서명 배포 5](https://github.com/TUNAISGOD/openpilot/releases/tag/nx4-jetson-5)부터 내부 Parallax 가중치가 V4.2.11로 바뀌었지만 화면 이름은 그대로입니다. 버전은 당근웹의 모델 이름 **Springbock NOO v8 r2 (PX V4.2.11)**에서 확인하세요.
 
 ![가상 예시. 콤마4의 P단 정차 화면 오른쪽 위에 초록색 SB NOO r2와 Latency -- ms가 보이고 그 아래에 별도 NOO 배지가 있습니다.](https://raw.githubusercontent.com/wiki/TUNAISGOD/openpilot/images/tuna/c4-grid8-noo-r2.png)
 
@@ -41,14 +41,16 @@
 
 | 오른쪽 위 표시 | 주차 중 확인할 내용 |
 |---|---|
-| `LS2N A0` | LS2가 연결돼 있습니다. V4.2.9로 업데이트하면 이전 Parallax와 r2 선택이 풀리고 LS2로 돌아갑니다. 콤마4와 젯슨 중 한쪽만 업데이트됐을 때도 LS2만 쓸 수 있습니다. 다른 모델을 쓰려면 [젯슨 모델 선택](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Jetson#nx4-ccnc와-grid8-모델-선택)에서 직접 전환하세요. |
+| `LS2N A0` | LS2가 연결돼 있습니다. V4.2.11로 업데이트하면 이전 Parallax와 r2 선택이 풀리고 LS2로 돌아갑니다. 콤마4와 젯슨 중 한쪽만 업데이트됐을 때도 LS2만 쓸 수 있습니다. 다른 모델을 쓰려면 [젯슨 모델 선택](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Jetson#nx4-ccnc와-grid8-모델-선택)에서 직접 전환하세요. |
 | `jetSON READY` | 실제 실행 모델 확인을 기다리는 상태입니다. USB와 CCNC 연결, [당근웹 업데이트 결과](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Updates#평소-업데이트)를 확인하세요. |
-| `PX 4.2.9` | 단독 Parallax V4.2.9 실행이 확인됐습니다. 내비 경로는 받지 않습니다. |
+| `PX 4.2.11` | 단독 Parallax V4.2.11 실행이 확인됐습니다. 내비 경로는 받지 않습니다. |
 | `SB NOO r2` | r2 실행이 확인됐습니다. 아래의 `NOO` 색으로 지도 입력 상태를 따로 확인하세요. |
 | `SB NOO v8` | 구형 분리형 모델입니다. r2 설치가 끝나면 해당 모델이 목록에서 사라집니다. |
 
 <details>
-<summary>이전 배포의 PX 4.2.1, SB NOO v8 화면과 비교</summary>
+<summary>이전 배포의 PX 4.2.9, PX 4.2.1, SB NOO v8 화면과 비교</summary>
+
+![이전 배포 가상 예시. 콤마4 오른쪽 위에 PX 4.2.9가 표시됩니다.](https://raw.githubusercontent.com/wiki/TUNAISGOD/openpilot/images/tuna/c4-grid8-px429.png)
 
 ![이전 배포 가상 예시. 콤마4 오른쪽 위에 PX 4.2.1이 표시됩니다.](https://raw.githubusercontent.com/wiki/TUNAISGOD/openpilot/images/tuna/c4-grid8-px421.png)
 
@@ -62,7 +64,7 @@
 
 | 왼쪽 깜빡이 | 오른쪽 깜빡이 |
 |:---:|:---:|
-| ![콤마4 가상 예시. 화면 왼쪽 위에 초록색 왼쪽 화살표가 보이고 그 옆에 blinker seen 문구가 시계와 PX 4.2.9 배지 위에 겹쳐 나옵니다.](https://raw.githubusercontent.com/wiki/TUNAISGOD/openpilot/images/tuna/c4-blinker-left.png) | ![콤마4 가상 예시. 화면 오른쪽 위에 초록색 오른쪽 화살표가 보이고 왼쪽에 blinker seen 문구가 겹쳐 나옵니다.](https://raw.githubusercontent.com/wiki/TUNAISGOD/openpilot/images/tuna/c4-blinker-right.png) |
+| ![콤마4 가상 예시. 화면 왼쪽 위에 초록색 왼쪽 화살표가 보이고 그 옆에 blinker seen 문구가 시계와 PX 4.2.11 배지 위에 겹쳐 나옵니다.](https://raw.githubusercontent.com/wiki/TUNAISGOD/openpilot/images/tuna/c4-blinker-left.png) | ![콤마4 가상 예시. 화면 오른쪽 위에 초록색 오른쪽 화살표가 보이고 왼쪽에 blinker seen 문구가 겹쳐 나옵니다.](https://raw.githubusercontent.com/wiki/TUNAISGOD/openpilot/images/tuna/c4-blinker-right.png) |
 
 **켠 쪽 사각지대에 차가 있을 때**
 
