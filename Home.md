@@ -38,16 +38,24 @@ TUNA-RUST는 투싼 NX4의 순정 내비·계기판과 콤마4, Jetson을 연동
 
 ## 최근 변경
 
-**12월 23일 · Parallax V4.2.12와 좌회전하는 앞차**
+**12월 24일 · Parallax V4.2.14와 인터넷 없이 하는 젯슨 업데이트**
 
-- 젯슨의 Parallax와 Springbock NOO v8 r2가 V4.2.12 가중치를 씁니다. 단독 모델은 콤마4에 [`PX 4.2.12`](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Display#연결된-모델-확인)로 표시되고, r2는 `SB NOO r2`라는 이름을 그대로 씁니다. [가속 제안](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Jetson#가속-제안-비교)은 V4.2.11과 거의 같고 V4.2.9보다 큽니다. 당근크루즈모드 0에서는 이 제안을 쓰지 않습니다.
-- **업데이트하기 전에 젯슨 모델을 LS2로 바꾸세요.** 젯슨에 설치하면 V4.2.11이 삭제되며 Git Pull로 배포 5로 되돌릴 수 없습니다. 콤마4와 젯슨을 함께 업데이트한 뒤 주차 중에 [모델을 다시 골라야](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Jetson#nx4-ccnc와-grid8-모델-선택) 합니다. [업데이트 조건과 예상 시간](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Updates#평소-업데이트)
-- `SignalAssistMode`가 1 또는 2이면 직진·좌회전 겸용 차로에서 좌회전하는 앞차를 따라가려는 조향을 최대 3초 동안 줄입니다. 기본값 0에서는 달라지지 않습니다. **좌회전하려면 깜빡이를 켜세요.** [작동 조건과 한계](https://github.com/TUNAISGOD/openpilot/releases/tag/tuna-c4-d3c4a7faef58cc33dcdf9987ae48e8c8700702d0)
-- 고속도로 차로 안 흔들림과 보행자 앞에서 멈추지 않는 문제가 원본의 알려진 문제로 남아 있습니다. 투싼 NX4 실기 확인 전입니다.
+- 젯슨의 Parallax와 Springbock NOO v8 r2가 V4.2.14 가중치를 씁니다. 단독 모델은 콤마4에 [`PX 4.2.14`](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Display#연결된-모델-확인)로 표시되고, r2는 `SB NOO r2`라는 이름을 그대로 씁니다. [가속 제안](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Jetson#가속-제안-비교)은 V4.2.12보다 평균 0.43m/s² 강합니다. 당근크루즈모드 0에서는 이 제안을 쓰지 않습니다.
+- **원본에 새 주의 사항이 추가됐습니다.** 스스로 차로를 바꾸거나 회전할 수 있고, 잘못된 차로에서 진출하려 할 수 있습니다. 고속도로 차로 안 흔들림과 보행자 앞에서 멈추지 않는 문제도 남아 있습니다.
+- 콤마4와 젯슨을 함께 업데이트한 뒤 주차 중에 [모델을 다시 골라야](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Jetson#nx4-ccnc와-grid8-모델-선택) 합니다. 젯슨에 설치하면 V4.2.12가 삭제되며 배포 6으로 되돌릴 수 없습니다. [업데이트 조건과 예상 시간](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Updates#평소-업데이트)
+- 다음 Git Pull부터는 PC에서 콤마4에 미리 저장한 젯슨 파일을 [인터넷 없이 설치](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Updates#인터넷-없이-젯슨-설치하기)할 수 있습니다. 투싼 NX4 실기 확인 전입니다.
 
 ### 이전 배포에서 바뀐 내용
 
-**12월 23일 · Parallax V4.2.11, 가속 페달과 정차 보조**에서 젯슨 두 모델의 가중치를 바꿨습니다. 가속 페달로 감속을 넘겨도 뒤따르는 카메라·구간·커브 감속은 유지됩니다. 정차 보정을 켠 경우 앞차 뒤에서 마지막 제동이 부드러워지고 조금 더 가까이 설 수 있습니다. 모델은 이번 V4.2.12 배포가 대체합니다. [당시 릴리스 노트](https://github.com/TUNAISGOD/openpilot/releases/tag/tuna-c4-852ba50438e22064c6d3d64da452163267f5deec)
+**12월 23일 · Git Pull과 젯슨 연결 개선**
+
+- 콤마4에 옛 기록이 남아 Git Pull이 반복해서 실패하던 문제를 고쳤습니다. 젯슨은 모델을 LS2로 바꾸지 않아도, 시동을 끈 상태에서도 설치할 수 있습니다. [당시 릴리스 노트](https://github.com/TUNAISGOD/openpilot/releases/tag/tuna-c4-bb23014e2d7a9a254b20736c067af7362e9648e1)
+- 주행 중 젯슨 모델로 합류하는 데 필요한 시간을 5초에서 2초로 줄이고, r2가 밀리면 보조 영상 전송을 잠시 쉽니다. [당시 릴리스 노트](https://github.com/TUNAISGOD/openpilot/releases/tag/tuna-c4-47d0da786252aef7eabf21d579fbb9152177a593)
+- 같은 방향으로 레버를 고정해도 진행 중인 내비 회전을 유지합니다. 고정 레버로 회전을 판단하는 시험 기능(`LeverTurnIntent`)은 기본으로 꺼져 있습니다. [당시 릴리스 노트](https://github.com/TUNAISGOD/openpilot/releases/tag/tuna-c4-71c5954e7dd39c6e3b6dd0d166759c59ceae217c)
+
+**12월 23일 · Parallax V4.2.12와 좌회전하는 앞차**에서 `SignalAssistMode`가 1 또는 2이면 직진·좌회전 겸용 차로에서 좌회전하는 앞차를 따라가려는 조향을 최대 3초 동안 줄입니다. 기본값 0에서는 달라지지 않습니다. **좌회전하려면 깜빡이를 켜세요.** 모델은 이번 V4.2.14 배포가 대체합니다. [당시 릴리스 노트](https://github.com/TUNAISGOD/openpilot/releases/tag/tuna-c4-d3c4a7faef58cc33dcdf9987ae48e8c8700702d0)
+
+**12월 23일 · Parallax V4.2.11, 가속 페달과 정차 보조**에서 젯슨 두 모델의 가중치를 바꿨습니다. 가속 페달로 감속을 넘겨도 뒤따르는 카메라·구간·커브 감속은 유지됩니다. 정차 보정을 켠 경우 앞차 뒤에서 마지막 제동이 부드러워지고 조금 더 가까이 설 수 있습니다. 모델은 이후 배포가 대체했습니다. [당시 릴리스 노트](https://github.com/TUNAISGOD/openpilot/releases/tag/tuna-c4-852ba50438e22064c6d3d64da452163267f5deec)
 
 **12월 23일 · 당근웹 Git Pull 창**에서 시작 상태와 젯슨 설치가 보류된 이유를 보여 줍니다. 젯슨 USB가 아직 준비되지 않았으면 파일부터 받아 둡니다. [화면에 나오는 안내](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Updates#평소-업데이트)
 
@@ -70,11 +78,11 @@ CCNC 계기판 순정형 표시를 켠 차량에서는 좌우 차선 위치가 �
 
 모드 3은 부팅할 때 꺼져 있습니다. LFA버튼작동모드를 2로 설정하고 LFA를 짧게 눌렀다 떼면 **회색 Carrot**이 뜹니다. 일반 크루즈는 따로 켜세요. [초록색으로 바뀌는 조건과 화면 예시](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Display#parallax-자동-전환) · [고속 차로 중앙 보정 조건](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Jetson#고속-차로-중앙-보정)
 
-[설치 기준 `a82a0cace`](https://github.com/TUNAISGOD/openpilot/commit/a82a0cacecbba34d75fc3f19459c70b8cb0a39df) · [한국어 릴리스 노트와 콤마4 패키지](https://github.com/TUNAISGOD/openpilot/releases/tag/tuna-c4-d3c4a7faef58cc33dcdf9987ae48e8c8700702d0) · [젯슨 서명 배포 6](https://github.com/TUNAISGOD/openpilot/releases/tag/nx4-jetson-6) · [순정 내비 ATC 설정](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Driving#순정-내비-감속이-작동하는-조건) · [젯슨 모델의 NOO 진단](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Jetson#noo-진단-읽기)
+[설치 기준 `76bed0dee`](https://github.com/TUNAISGOD/openpilot/commit/76bed0dee36ada72d3d21286e6c684e58dbe0faa) · [한국어 릴리스 노트와 콤마4 패키지](https://github.com/TUNAISGOD/openpilot/releases/tag/tuna-c4-848658b4173d25340bfe24f2ec586d656162659e) · [젯슨 서명 배포 7](https://github.com/TUNAISGOD/openpilot/releases/tag/nx4-jetson-7) · [순정 내비 ATC 설정](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Driving#순정-내비-감속이-작동하는-조건) · [젯슨 모델의 NOO 진단](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Jetson#noo-진단-읽기)
 
 순정 진출 방향 지점과 분기 구간의 거리가 30m 넘게 다르면 해당 진출을 모델 경로로 쓰지 않습니다. [Mapbox 가상 예시](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Mapbox#길을-잘못-들거나-경로가-만료된-경우)에서 안내 만료 후 접근선이 사라졌다가 다시 보이는 조건을 확인하세요.
 
-[젯슨 모델 선택과 복귀](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Jetson#nx4-ccnc와-grid8-모델-선택)에서 Parallax V4.2.12와 r2의 차이를 확인하세요. 당근크루즈모드 기본값은 0입니다.
+[젯슨 모델 선택과 복귀](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Jetson#nx4-ccnc와-grid8-모델-선택)에서 Parallax V4.2.14와 r2의 차이를 확인하세요. 당근크루즈모드 기본값은 0입니다.
 
 [이전 배포판 `1d32817c`](https://github.com/TUNAISGOD/openpilot/commit/1d32817ca183e9b3c9e42d8398b9ee08f006bf08) · [한국어 릴리스 노트와 콤마4 패키지](https://github.com/TUNAISGOD/openpilot/releases/tag/tuna-c4-1e5e7c05d7ba5ee188bd7c0c7b258ab3de0639d8) · [빌드 소스 `1e5e7c05`](https://github.com/TUNAISGOD/openpilot/commit/1e5e7c05d7ba5ee188bd7c0c7b258ab3de0639d8) · [당근웹 수동 Git Pull](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Updates)
 

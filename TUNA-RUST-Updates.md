@@ -17,22 +17,34 @@ PC에서 개인 저장소에 변경을 올리고, 콤마에서는 주차 후 당
 
 ## 평소 업데이트
 
-**2026년 12월 23일 · Parallax V4.2.12와 좌회전하는 앞차** · [설치본 `a82a0cace`](https://github.com/TUNAISGOD/openpilot/commit/a82a0cacecbba34d75fc3f19459c70b8cb0a39df) · [한국어 릴리스 노트와 콤마4 패키지](https://github.com/TUNAISGOD/openpilot/releases/tag/tuna-c4-d3c4a7faef58cc33dcdf9987ae48e8c8700702d0) · [젯슨 서명 배포 6](https://github.com/TUNAISGOD/openpilot/releases/tag/nx4-jetson-6) · [가상 예시](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Display#연결된-모델-확인)
+**2026년 12월 24일 · Parallax V4.2.14와 인터넷 없이 하는 젯슨 업데이트** · [설치본 `76bed0dee`](https://github.com/TUNAISGOD/openpilot/commit/76bed0dee36ada72d3d21286e6c684e58dbe0faa) · [한국어 릴리스 노트와 콤마4 패키지](https://github.com/TUNAISGOD/openpilot/releases/tag/tuna-c4-848658b4173d25340bfe24f2ec586d656162659e) · [젯슨 서명 배포 7](https://github.com/TUNAISGOD/openpilot/releases/tag/nx4-jetson-7) · [가상 예시](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Display#연결된-모델-확인)
 
-**콤마4와 젯슨을 함께 업데이트합니다.** 한쪽만 바뀌면 새 모델을 고를 수 없습니다. **젯슨에 설치하면 V4.2.11이 삭제되며 Git Pull로 배포 5로 돌아갈 수 없습니다.**
+**콤마4와 젯슨을 함께 업데이트합니다.** 한쪽만 바뀌면 새 모델을 고를 수 없습니다. **젯슨에 설치하면 V4.2.12가 삭제되며 Git Pull로 배포 6으로 돌아갈 수 없습니다.**
 
-1. **젯슨 모델을 먼저 LS2로 바꾸세요.** **도구 → 모델 변경 → 젯슨 모델 → 변경**에서 LS2 Nav v2 A0를 고르고, LS2와 CCNC의 USB 연결을 확인합니다. Parallax나 r2가 실행 중이면 젯슨 설치가 보류됩니다.
-2. 완전히 정차한 P단에서 EPB 체결, 주행 보조 해제와 `JetlinkMode=0`을 확인하세요.
-3. 젯슨은 서명 배포 2, 3, 4, 5 가운데 하나가 설치된 페어링 기기여야 합니다. 젯슨 `/run/carrot-data`에 **약 3.6GiB 이상** 여유를 두세요. 초기 검사는 약 2.7GiB만 확인합니다. 콤마4에도 젯슨 파일을 받은 뒤 1GiB가 남아야 합니다.
-4. 전원과 USB를 유지하고 **도구 → Git Commands**에서 브랜치가 `TUNA-RUST`인지 확인한 뒤 **Git Pull**을 누르세요. 직전 [설치본 `ac147518a`](https://github.com/TUNAISGOD/openpilot/commit/ac147518ae18cfabdad01205d04be26039feae0d)을 정상 사용 중이라면 콤마4는 실행 파일 77개를 복사하고 XZ 14개, 46,332,980바이트(44.19 MiB)만 받습니다. 젯슨 파일은 793,426,850바이트(756.67 MiB)입니다.
+1. 직전 설치본이 `16d76b209`이면 젯슨 모델을 미리 바꾸지 않아도 됩니다. **`8214bd943`이면 먼저 LS2 Nav v2 A0로 바꾸고** [릴리스 노트의 준비 명령](https://github.com/TUNAISGOD/openpilot/releases/tag/tuna-c4-848658b4173d25340bfe24f2ec586d656162659e)을 한 번 실행하세요. 당근웹에 "젯슨 수신기 업데이트 필요"가 나올 때도 LS2로 바꾼 뒤 다시 누르거나 젯슨 수신기를 한 번 교체해야 합니다.
+2. 완전히 정차한 P단에서 주행 보조 해제와 `JetlinkMode=0`을 확인하세요. `16d76b209`부터는 시동을 끈 상태에서도 됩니다. 젯슨 전원과 USB 연결을 유지하고 설치 중에는 시동을 켜지 마세요.
+3. 젯슨은 서명 배포 2–6 가운데 하나가 설치된 페어링 기기여야 합니다. 젯슨 `/run/carrot-data`에 **약 3.6GiB 이상** 여유를 두세요. 콤마4에도 젯슨 파일을 받은 뒤 1GiB가 남아야 합니다.
+4. **도구 → Git Commands**에서 브랜치가 `TUNA-RUST`인지 확인한 뒤 **Git Pull**을 누르세요. 직전 [설치본 `16d76b209`](https://github.com/TUNAISGOD/openpilot/commit/16d76b209a0d457c4486d2928dc82263ac4f492d)을 정상 사용 중이라면 콤마4는 실행 파일 81개를 복사하고 XZ 10개, 35,301,280바이트(33.67 MiB)만 받습니다. 젯슨 파일은 794,847,186바이트(758.03 MiB)입니다.
 5. **COMMA4**와 **JetSON** 결과를 따로 확인하고 안내에 따라 주차 중 재부팅하세요. 재부팅할 때까지는 LS2만 쓸 수 있습니다. 미확인으로 표시되면 재부팅 전에 USB와 젯슨 상태를 확인하세요.
-6. 두 장비가 정상 복귀하면 [모델을 다시 선택](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Jetson#nx4-ccnc와-grid8-모델-선택)하고 `PX 4.2.12` 또는 `SB NOO r2` 표시를 확인하세요. 이전 선택은 이어지지 않습니다.
+6. 두 장비가 정상 복귀하면 [모델을 다시 선택](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Jetson#nx4-ccnc와-grid8-모델-선택)하고 `PX 4.2.14` 또는 `SB NOO r2` 표시를 확인하세요. 이전 선택은 이어지지 않습니다.
 
-20–50Mbps에서 다운로드와 준비는 **약 3–8분**, 검증·설치·필요한 재부팅과 정상 복귀는 **약 3–6분**, 합계 **약 6–14분**으로 추정합니다. 젯슨 없이 콤마4만 업데이트하면 약 2–6분입니다. PC 빌드 시간은 제외했습니다. 저장 장치·통신 상태, 젯슨의 엔진 조립과 재시도에 따라 달라지며 실기 시간은 미측정입니다.
+20–50Mbps에서 다운로드와 준비는 **약 3–8분**, 검증·설치·필요한 재부팅과 정상 복귀는 **약 3–6분**, 합계 **약 6–14분**으로 추정합니다. 젯슨 파일을 미리 저장했다면 약 4–8분, 콤마4만 업데이트하면 약 2–6분입니다. PC 빌드 시간은 제외했습니다. 저장 장치·통신 상태, 젯슨의 엔진 조립과 재시도에 따라 달라지며 실기 시간은 미측정입니다.
 
-콤마4가 전체 압축을 받아야 하는 경우 약 250.10 MiB를 받으며, 젯슨까지 합쳐 총 약 7–16분을 예상합니다. 되돌리기 전에 [복구 제한](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Jetson#nx4-ccnc와-grid8-모델-선택)을 먼저 확인하세요.
+콤마4가 전체 압축을 받아야 하는 경우 약 250.18 MiB를 받으며, 젯슨까지 합쳐 총 약 7–16분을 예상합니다. 되돌리기 전에 [복구 제한](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Jetson#nx4-ccnc와-grid8-모델-선택)을 먼저 확인하세요.
 
-**Git Pull 창에 나오는 안내** · [설치본 `f541b159d`](https://github.com/TUNAISGOD/openpilot/commit/f541b159d1183feecfcaff514808fd781386d1e9)부터 적용됩니다.
+### 인터넷 없이 젯슨 설치하기
+
+차에서 인터넷이 느리거나 끊길 때를 위해, PC에서 콤마4로 젯슨 파일을 미리 보내 둘 수 있습니다. **이 버전을 설치하고 재부팅한 뒤의 Git Pull부터** 인터넷 없이 설치됩니다. 이번 업데이트에는 인터넷이 한 번 필요하지만, 미리 저장한 젯슨 파일은 다시 받지 않습니다.
+
+1. PC와 콤마4를 같은 네트워크에 연결합니다. 젯슨 배포 파일 5개를 한 폴더에 두고 [`stage_comma_cache.py`](https://github.com/TUNAISGOD/openpilot/blob/76bed0dee36ada72d3d21286e6c684e58dbe0faa/tools/jetlink/nx4_ccnc/pull_update/stage_comma_cache.py)를 실행하세요. Windows에서는 WSL에서 실행합니다.
+2. 먼저 `--dry-run`을 붙여 확인하고, 이상이 없으면 빼고 다시 실행합니다. 중간에 끊기면 같은 명령으로 이어서 보냅니다.
+3. 도구가 인터넷 없이 설치할 수 있다고 알리면 **Git Pull**을 누르세요. 콤마4는 ‘오프라인 · 업데이트 확인 안 함’으로 나오고 젯슨 설치만 진행합니다.
+
+콤마4에 설치된 버전에 들어 있는 젯슨 배포만 설치할 수 있습니다. 도구가 아직 포함하지 않는다고 알리면 콤마4를 인터넷에 연결해 Git Pull을 한 번 눌러 콤마4부터 업데이트하세요. 주차 확인, 서명과 해시 검사는 온라인일 때와 같고, 설치에 성공하면 그 배포의 파일만 지웁니다. 받다 끊긴 파일은 자동으로 이어받습니다. 실제 기기에서는 아직 확인하지 않았습니다.
+
+### Git Pull 창에 나오는 안내
+
+[설치본 `f541b159d`](https://github.com/TUNAISGOD/openpilot/commit/f541b159d1183feecfcaff514808fd781386d1e9)부터 적용됩니다.
 
 | 상황 | 창에서 보이는 동작 |
 |---|---|
@@ -40,9 +52,17 @@ PC에서 개인 저장소에 변경을 올리고, 콤마에서는 주차 후 당
 | 55%에서 ‘다운로드 완료’로 보류 | 실패가 아닙니다. 표시된 사유를 해결하고 이어하기를 누르세요. 받은 파일은 다시 받지 않습니다. |
 | `JetlinkMode`가 0이 아님 | `JetlinkMode`를 0으로 바꾸라고 안내합니다. |
 
-USB가 준비되지 않으면 젯슨 버전을 알 수 없어, 이미 최신이어도 약 793MB를 먼저 받을 수 있습니다.
+USB가 준비되지 않으면 젯슨 버전을 알 수 없어, 이미 최신이어도 약 795MB를 먼저 받을 수 있습니다.
 
 ### 지난 버전에서 추가된 기능과 조건
+
+**2026년 12월 23일 · Git Pull 반복 실패 수정과 모델 전환 없는 젯슨 업데이트** · [설치본 `16d76b209`](https://github.com/TUNAISGOD/openpilot/commit/16d76b209a0d457c4486d2928dc82263ac4f492d) · [한국어 릴리스 노트와 패키지](https://github.com/TUNAISGOD/openpilot/releases/tag/tuna-c4-bb23014e2d7a9a254b20736c067af7362e9648e1)
+
+**2026년 12월 23일 · 젯슨 USB 경합 완화와 주행 중 합류 2초** · [설치본 `8214bd943`](https://github.com/TUNAISGOD/openpilot/commit/8214bd943507e3d56998d481374fec80d696d8ce) · [한국어 릴리스 노트와 패키지](https://github.com/TUNAISGOD/openpilot/releases/tag/tuna-c4-47d0da786252aef7eabf21d579fbb9152177a593)
+
+**2026년 12월 23일 · 내비 회전 유지와 고정 레버 회전 판단 시험 기능** · [설치본 `04e979234`](https://github.com/TUNAISGOD/openpilot/commit/04e979234f323f6b6597d833df24c0986ba6a508) · [한국어 릴리스 노트와 패키지](https://github.com/TUNAISGOD/openpilot/releases/tag/tuna-c4-71c5954e7dd39c6e3b6dd0d166759c59ceae217c)
+
+**2026년 12월 23일 · Parallax V4.2.12와 좌회전하는 앞차** · [설치본 `a82a0cace`](https://github.com/TUNAISGOD/openpilot/commit/a82a0cacecbba34d75fc3f19459c70b8cb0a39df) · [한국어 릴리스 노트와 패키지](https://github.com/TUNAISGOD/openpilot/releases/tag/tuna-c4-d3c4a7faef58cc33dcdf9987ae48e8c8700702d0) · [젯슨 서명 배포 6](https://github.com/TUNAISGOD/openpilot/releases/tag/nx4-jetson-6)
 
 **2026년 12월 23일 · Parallax V4.2.11, 가속 페달과 정차 보조** · [설치본 `ac147518a`](https://github.com/TUNAISGOD/openpilot/commit/ac147518ae18cfabdad01205d04be26039feae0d) · [한국어 릴리스 노트와 패키지](https://github.com/TUNAISGOD/openpilot/releases/tag/tuna-c4-852ba50438e22064c6d3d64da452163267f5deec) · [젯슨 서명 배포 5](https://github.com/TUNAISGOD/openpilot/releases/tag/nx4-jetson-5)
 
@@ -115,7 +135,7 @@ GitHub에 새 커밋이 생긴 시점, 콤마가 코드를 받은 시점, 새 �
 | 화면 또는 `/tmp/tuna-c4-install.log`에 보이는 문구 | 현재 단계 |
 |---|---|
 | `TUNA C4: preparing the update` | 인터넷 연결을 유지하세요. 이전 설치에 따라 시작 화면이 다를 수 있습니다. |
-| `14/91 binaries` | 이번 업데이트에서 실행 파일 14개를 증분으로 받는 예시입니다. 기기의 기존 파일에 따라 개수가 달라집니다. |
+| `10/91 binaries` | 이번 업데이트에서 실행 파일 10개를 증분으로 받는 예시입니다. 기기의 기존 파일에 따라 개수가 달라집니다. |
 | `downloading the release` | GitHub에서 전체 묶음을 가져옵니다. |
 | `verifying the ARM64 package` | 압축 파일과 내부 실행 파일의 목록과 해시를 확인합니다. |
 | `preparing assets` | 필요한 경우 기기에 포함된 모델·라이브러리를 준비합니다. |

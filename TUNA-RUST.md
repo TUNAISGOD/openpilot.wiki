@@ -1,6 +1,6 @@
 # TUNA-RUST 기능별 위키
 
-<!-- tuna-source a82a0cacecbba34d75fc3f19459c70b8cb0a39df -->
+<!-- tuna-source 76bed0dee36ada72d3d21286e6c684e58dbe0faa -->
 
 [**콤마4 화면 예시와 NOO 색상**](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Display) · [**Mapbox 상황별 그림 11장**](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Mapbox) · [지도 설정](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Map) · [**주차 후 수동 Git Pull**](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Updates)
 
@@ -8,7 +8,7 @@
 
 모드 3은 부팅할 때 꺼져 있습니다. LFA버튼작동모드를 2로 설정하고 LFA를 짧게 눌렀다 떼면 **회색 Carrot**이 뜹니다. 일반 크루즈는 따로 켜세요. [초록색으로 바뀌는 조건과 화면 예시](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Display#parallax-자동-전환) · [고속 차로 중앙 보정 조건](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Jetson#고속-차로-중앙-보정)
 
-[설치 기준 `a82a0cace`](https://github.com/TUNAISGOD/openpilot/commit/a82a0cacecbba34d75fc3f19459c70b8cb0a39df) · [한국어 릴리스 노트와 콤마4 패키지](https://github.com/TUNAISGOD/openpilot/releases/tag/tuna-c4-d3c4a7faef58cc33dcdf9987ae48e8c8700702d0) · [젯슨 서명 배포 6](https://github.com/TUNAISGOD/openpilot/releases/tag/nx4-jetson-6) · [순정 내비 ATC 설정](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Driving#순정-내비-감속이-작동하는-조건) · [젯슨 모델의 NOO 진단](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Jetson#noo-진단-읽기)
+[설치 기준 `76bed0dee`](https://github.com/TUNAISGOD/openpilot/commit/76bed0dee36ada72d3d21286e6c684e58dbe0faa) · [한국어 릴리스 노트와 콤마4 패키지](https://github.com/TUNAISGOD/openpilot/releases/tag/tuna-c4-848658b4173d25340bfe24f2ec586d656162659e) · [젯슨 서명 배포 7](https://github.com/TUNAISGOD/openpilot/releases/tag/nx4-jetson-7) · [순정 내비 ATC 설정](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Driving#순정-내비-감속이-작동하는-조건) · [젯슨 모델의 NOO 진단](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Jetson#noo-진단-읽기)
 
 순정 진출 방향 지점과 분기 구간의 거리가 30m 넘게 다르면 해당 진출을 모델 경로로 쓰지 않습니다. [Mapbox 가상 예시](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Mapbox#길을-잘못-들거나-경로가-만료된-경우)에서 안내 만료 후 접근선이 사라졌다가 다시 보이는 조건을 확인하세요.
 
@@ -16,23 +16,37 @@
 
 ## 이번 버전의 변경점
 
-**12월 23일 · Parallax V4.2.12와 좌회전하는 앞차**
+**12월 24일 · Parallax V4.2.14와 인터넷 없이 하는 젯슨 업데이트**
 
-- [서명 배포 6](https://github.com/TUNAISGOD/openpilot/releases/tag/nx4-jetson-6)으로 두 젯슨 모델의 Parallax 가중치를 V4.2.12로 바꿉니다. 카메라 영상을 처리하는 엔진은 그대로입니다. 당근웹에는 **Parallax V4.2.12**와 **Springbock NOO v8 r2 (PX V4.2.12)**로 나옵니다. [콤마4 가상 예시](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Display#연결된-모델-확인) · [이전 버전과 가속 제안 비교](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Jetson#가속-제안-비교)
-- **Git Pull 전에 LS2 Nav v2 A0로 바꾸세요.** 콤마4와 젯슨이 모두 업데이트돼야 두 모델을 고를 수 있습니다. 젯슨 설치가 끝난 뒤 콤마4를 재부팅할 때까지도 LS2만 쓸 수 있습니다. 업데이트 후에는 주차 중에 [다시 선택](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Jetson#nx4-ccnc와-grid8-모델-선택)하세요.
-- 젯슨 설치에 성공하면 V4.2.11(배포 5)과 이전 r2는 삭제되며 Git Pull로 되돌릴 수 없습니다.
-- 직진·좌회전 겸용 차로에서 앞차가 좌회전할 때, 모델이 따라가려는 왼쪽 조향을 최대 3초 동안 줄입니다. `SignalAssistMode`가 **1 또는 2**이고 레인리스로 8–50km/h로 달리며 최근 8초 안에 초록 신호를 본 경우에만 작동합니다. 기본값 0에서는 달라지지 않습니다.
-- **좌회전하려면 깜빡이를 켜세요.** 깜빡이 없이 돌면 좌회전이 잠깐 약해질 수 있습니다. [작동 조건과 한계](https://github.com/TUNAISGOD/openpilot/releases/tag/tuna-c4-d3c4a7faef58cc33dcdf9987ae48e8c8700702d0)
-- 정차와 재출발 사이의 방향지시등 유지는 이미 작동하던 기능이라 시험만 추가했습니다.
-- 콤마4는 직전 [설치본 `ac147518a`](https://github.com/TUNAISGOD/openpilot/commit/ac147518ae18cfabdad01205d04be26039feae0d)에서 정상적인 증분 업데이트라면 실행 파일 91개 중 14개, XZ 46,332,980바이트를 받습니다. 젯슨 파일은 793,426,850바이트입니다. [설치 조건과 예상 시간](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Updates#평소-업데이트) 실기 설치, 젯슨 GPU와 USB 지연, 주행은 미검증입니다.
+- [서명 배포 7](https://github.com/TUNAISGOD/openpilot/releases/tag/nx4-jetson-7)로 두 젯슨 모델의 Parallax 가중치를 V4.2.14로 바꿉니다. 카메라 영상을 처리하는 엔진은 그대로입니다. 당근웹에는 **Parallax V4.2.14**와 **Springbock NOO v8 r2 (PX V4.2.14)**로 나옵니다. [콤마4 가상 예시](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Display#연결된-모델-확인) · [이전 버전과 가속 제안 비교](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Jetson#가속-제안-비교)
+- 원본에서 고친 지도 입력은 Navigation Alpha 전용이라 투싼에서는 쓰이지 않습니다. r2가 외부 내비 경로를 받는 기능은 그대로입니다.
+- **원본에 '스스로 차로를 바꾸거나 회전할 수 있음', '잘못된 차로에서 진출하려 함'이라는 주의 사항이 추가됐습니다.** 핸들을 잡고 직접 확인하세요.
+- 콤마4와 젯슨이 모두 업데이트돼야 두 모델을 고를 수 있습니다. 업데이트 후에는 주차 중에 [다시 선택](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Jetson#nx4-ccnc와-grid8-모델-선택)하세요. 젯슨 설치에 성공하면 V4.2.12(배포 6)는 삭제되며 Git Pull로 되돌릴 수 없습니다.
+- PC에서 콤마4에 젯슨 파일을 미리 저장하면 [인터넷 없이 젯슨에 설치](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Updates#인터넷-없이-젯슨-설치하기)할 수 있습니다. 받다 끊긴 파일도 자동으로 이어받습니다. 이 버전을 설치하고 재부팅한 뒤의 Git Pull부터 적용됩니다.
+- r2가 실패하거나 늦어지면 실제 처리 시간과 원인을 기록합니다. 모델 출력은 그대로입니다.
+- 콤마4는 직전 [설치본 `16d76b209`](https://github.com/TUNAISGOD/openpilot/commit/16d76b209a0d457c4486d2928dc82263ac4f492d)에서 정상적인 증분 업데이트라면 실행 파일 91개 중 10개, XZ 35,301,280바이트를 받습니다. 젯슨 파일은 794,847,186바이트입니다. [설치 조건과 예상 시간](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Updates#평소-업데이트) 실기 설치, 젯슨 GPU와 USB 지연, 주행은 미검증입니다.
 
-[빌드 소스 `d3c4a7fae`](https://github.com/TUNAISGOD/openpilot/commit/d3c4a7faef58cc33dcdf9987ae48e8c8700702d0) · [배포 내용과 검증 결과](https://github.com/TUNAISGOD/openpilot/releases/tag/tuna-c4-d3c4a7faef58cc33dcdf9987ae48e8c8700702d0) · [직전 배포와 비교](https://github.com/TUNAISGOD/openpilot/compare/ac147518ae18cfabdad01205d04be26039feae0d...a82a0cacecbba34d75fc3f19459c70b8cb0a39df)
+[빌드 소스 `848658b41`](https://github.com/TUNAISGOD/openpilot/commit/848658b4173d25340bfe24f2ec586d656162659e) · [배포 내용과 검증 결과](https://github.com/TUNAISGOD/openpilot/releases/tag/tuna-c4-848658b4173d25340bfe24f2ec586d656162659e) · [직전 배포와 비교](https://github.com/TUNAISGOD/openpilot/compare/16d76b209a0d457c4486d2928dc82263ac4f492d...76bed0dee36ada72d3d21286e6c684e58dbe0faa)
 
 ### 앞선 배포에서 바뀐 내용
 
+**12월 23일 · Git Pull과 젯슨 연결 개선**
+
+- 콤마4에 옛 기록이 남아 Git Pull이 반복해서 실패하던 문제를 고쳤습니다. 젯슨은 모델을 LS2로 바꾸지 않아도, 시동을 끈 상태에서도 설치할 수 있습니다. [당시 릴리스 노트](https://github.com/TUNAISGOD/openpilot/releases/tag/tuna-c4-bb23014e2d7a9a254b20736c067af7362e9648e1)
+- 주행 중 젯슨 모델로 합류하는 데 필요한 시간을 5초에서 2초로 줄이고, r2가 밀리면 보조 영상 전송을 잠시 쉽니다. [당시 릴리스 노트](https://github.com/TUNAISGOD/openpilot/releases/tag/tuna-c4-47d0da786252aef7eabf21d579fbb9152177a593)
+- 같은 방향으로 레버를 고정해도 진행 중인 내비 회전을 유지합니다. 고정 레버로 회전을 판단하는 시험 기능(`LeverTurnIntent`)은 기본으로 꺼져 있습니다. [당시 릴리스 노트](https://github.com/TUNAISGOD/openpilot/releases/tag/tuna-c4-71c5954e7dd39c6e3b6dd0d166759c59ceae217c)
+
+**12월 23일 · Parallax V4.2.12와 좌회전하는 앞차**
+
+- [서명 배포 6](https://github.com/TUNAISGOD/openpilot/releases/tag/nx4-jetson-6)으로 두 젯슨 모델의 Parallax 가중치를 V4.2.12로 바꿨습니다. 이번 V4.2.14 배포가 이 버전을 대체합니다.
+- 직진·좌회전 겸용 차로에서 앞차가 좌회전할 때, 모델이 따라가려는 왼쪽 조향을 최대 3초 동안 줄입니다. `SignalAssistMode`가 **1 또는 2**이고 레인리스로 8–50km/h로 달리며 최근 8초 안에 초록 신호를 본 경우에만 작동합니다. 기본값 0에서는 달라지지 않습니다.
+- **좌회전하려면 깜빡이를 켜세요.** 깜빡이 없이 돌면 좌회전이 잠깐 약해질 수 있습니다. [작동 조건과 한계](https://github.com/TUNAISGOD/openpilot/releases/tag/tuna-c4-d3c4a7faef58cc33dcdf9987ae48e8c8700702d0)
+
+[설치본 `a82a0cace`](https://github.com/TUNAISGOD/openpilot/commit/a82a0cacecbba34d75fc3f19459c70b8cb0a39df) · [배포 내용과 검증 결과](https://github.com/TUNAISGOD/openpilot/releases/tag/tuna-c4-d3c4a7faef58cc33dcdf9987ae48e8c8700702d0)
+
 **12월 23일 · Parallax V4.2.11, 가속 페달과 정차 보조**
 
-- [서명 배포 5](https://github.com/TUNAISGOD/openpilot/releases/tag/nx4-jetson-5)로 두 젯슨 모델의 Parallax 가중치를 V4.2.11로 바꿨습니다. 이번 V4.2.12 배포가 이 버전을 대체합니다.
+- [서명 배포 5](https://github.com/TUNAISGOD/openpilot/releases/tag/nx4-jetson-5)로 두 젯슨 모델의 Parallax 가중치를 V4.2.11로 바꿨습니다. 이후 배포가 이 버전을 대체했습니다.
 - 방지턱 등에서 가속 페달을 밟아 감속을 넘기면 **그 감속만** 무시합니다. 페달을 떼면 뒤따르는 카메라·구간·커브 감속은 다시 적용됩니다.
 - 정차·출발 롱컨 보정(`StopGoLongAssist`)이 1 이상이면 정지 거리 안쪽에서 요구하던 최대 제동을 완화합니다. 조금 더 가까이 설 수 있습니다. 기본값 0에서는 달라지지 않습니다.
 - 업데이트 중 남은 Git 훅을 실행하지 않고, 브랜치를 바꿀 때 고른 브랜치만 받습니다.
@@ -79,7 +93,7 @@
 
 [콤마4 기본 화면](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Display#콤마4-기본-화면에서-감속-확인)은 주행 보조의 감속 요청과 일치하는 사유와 목표 속도를 표시합니다. [대형 순정 지도 패널](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Display#6-지도-패널의-대기-문구)은 회전 중 IMU로 방향을 보완하고, 위치 신호가 돌아올 때 순정 방위로 부드럽게 복귀합니다.
 
-[NX4 CCNC 젯슨 모델 선택](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Jetson#nx4-ccnc와-grid8-모델-선택)에서 Parallax V4.2.12와 Springbock NOO v8 r2의 차이와 복귀 방법을 확인하세요. 당근크루즈모드 기본값은 **0**입니다.
+[NX4 CCNC 젯슨 모델 선택](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Jetson#nx4-ccnc와-grid8-모델-선택)에서 Parallax V4.2.14와 Springbock NOO v8 r2의 차이와 복귀 방법을 확인하세요. 당근크루즈모드 기본값은 **0**입니다.
 
 [이전 배포판 `1d32817c`](https://github.com/TUNAISGOD/openpilot/commit/1d32817ca183e9b3c9e42d8398b9ee08f006bf08) · [한국어 릴리스 노트와 콤마4 패키지](https://github.com/TUNAISGOD/openpilot/releases/tag/tuna-c4-1e5e7c05d7ba5ee188bd7c0c7b258ab3de0639d8) · [빌드 소스 `1e5e7c05`](https://github.com/TUNAISGOD/openpilot/commit/1e5e7c05d7ba5ee188bd7c0c7b258ab3de0639d8) · [당근웹 수동 Git Pull](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Updates)
 
