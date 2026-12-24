@@ -4,13 +4,13 @@
 
 **주행 모델은 당근웹 도구에서 선택합니다.** **도구 → 모델 변경**의 **내부 주행 모델**에서 콤마4 단독용 Scarab 1.0을, **Jetson Orin USB**에서 준비된 Springbok 1.0을 선택할 수 있습니다. 기본 내부 모델은 CD210입니다. 두 신규 모델은 NOO를 지원하지 않습니다. [기기별 조건과 복귀](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Jetson) · [본체 표시](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Display)
 
-당근 설정 메뉴에 등록된 **269개 항목**을 기기에 표시되는 이름과 설정 키로 정리했습니다. 브라우저에서 찾기 기능으로 `vNAVI`, `사각지대`, `NOO`와 같은 단어나 설정 키를 검색하세요. 항목 이름의 괄호 속 숫자는 메뉴 제목의 일부이며 현재 기기의 저장값과 다를 수 있습니다.
+당근 설정 메뉴에 등록된 **274개 항목**을 기기에 표시되는 이름과 설정 키로 정리했습니다. 브라우저에서 찾기 기능으로 `vNAVI`, `사각지대`, `NOO`와 같은 단어나 설정 키를 검색하세요. 항목 이름의 괄호 속 숫자는 메뉴 제목의 일부이며 현재 기기의 저장값과 다를 수 있습니다.
 
 | 메뉴 | 항목 수 | 주요 내용 |
 |---|---:|---|
-| [주행 제어](#주행-제어) | 175 | 시작 동작, 버튼, 차량 조향, 커브·턴, 속도와 차간거리 |
+| [주행 제어](#주행-제어) | 181 | 시작 동작, 버튼, 차량 조향, 커브·턴, 속도와 차간거리 |
 | [CCNC 설정](#ccnc-설정) | 7 | 계기판, 차선, 주변 차량과 차로변경 제한 |
-| [차량·하드웨어](#차량하드웨어) | 40 | 차종별 기능, 방향지시등, 레이더, 운전자 감시 |
+| [차량·하드웨어](#차량하드웨어) | 42 | 차종별 기능, 방향지시등, 레이더, 운전자 감시 |
 | [화면 표시](#화면-표시) | 35 | 차선·경로, 주행 화면과 외부 HUD |
 | [시스템](#시스템) | 9 | 녹화, 전원, 네트워크, 소리와 소프트웨어 |
 
@@ -156,6 +156,8 @@
 | 레인모드: 커브속도(0)<br>`UseLaneLineCurveSpeed` | 곡선에서 차선 기준 주행을 유지할 수 있는 속도 기준입니다. |
 | 레인모드: 차선조절옵셋 (0)cm<br>`AdjustLaneOffset` | 도로 경계나 커브 안쪽으로 주행 경로를 보정합니다. |
 | 레인리스: 차선중앙 보정 (0)%<br>`LanelessCentering` | 차선에 고정하지 않고 주행할 때 한쪽으로 치우친 경로를 중앙 쪽으로 보정합니다. |
+| 차선중앙 보정: 세기 자동 (1)<br>`LanelessCenteringAuto` | 기본 1·켜짐입니다. 핸들 잔떨림을 재서 차선중앙 보정 세기를 50–100% 사이로 맞춥니다. 보정이 0이면 작동하지 않습니다. |
+| 차선중앙 보정: 학습된 세기 (80)%<br>`LanelessCenteringLearned` | 세기 자동이 학습한 값입니다. 모델이나 차를 바꿨다면 80으로 되돌려 다시 학습할 수 있습니다. |
 | Jetlink 차선변경 보강 (100)%<br>`JetlinkLaneChangeBoost` | 지원하는 Jetlink 모델의 차로변경 조향에서 도로 굽이 영향을 구분해 반영합니다. |
 | 포켓차로 앞 차로 유지 (0)%<br>`PocketLaneHold` | 왼쪽 회전 전용 차로가 열릴 때 기존 차로를 따라가도록 오른쪽 경계를 참고합니다. |
 | Jetlink 주행 중 합류(1)<br>`JetlinkJoinDriving` | 외부 모델이 준비된 뒤 주행 판단을 넘기는 시점과 조건을 정합니다. |
@@ -278,7 +280,7 @@
 
 | 화면에서 보이는 항목 | 기능 |
 |---|---|
-| StopDistance(600)cm<br>`StopDistanceCarrot` | 차량이 정지할 때 남겨 둘 거리 계산에 쓰는 기준값입니다. |
+| StopDistance(600)cm<br>`StopDistanceCarrot` | 차량이 정지할 때 남겨 둘 거리 계산에 쓰는 기준값입니다. [차간거리 기준선](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Display#차간거리-기준선과-p단-화면)에도 씁니다. |
 | 정지시작가속도x0.01(-50)<br>`StoppingAccel` | 정지 제어를 시작할 때의 가속도와 정지 목표 감속을 조정합니다. |
 | 정지출발민감도(50)x0.01<br>`VEgoStopping` | 계획 속도로 정지 상태 진입과 재출발을 구분하는 기준입니다. |
 | AChangeCostStarting<br>`AChangeCostStarting` | 정지했다가 출발할 때 가속도의 변화 폭을 제한합니다. |
@@ -297,10 +299,10 @@
 | 화면에서 보이는 항목 | 기능 |
 |---|---|
 | 갭 단계 수<br>`CruiseGapLevels` | 차간거리 버튼으로 순환할 단계 수를 정합니다. 차량이 지원하는 범위가 적용됩니다. |
-| TF(1): 차량간격시간1x0.01s(110)<br>`TFollowGap1` | 차간거리 1단계의 기본 시간 간격입니다. |
-| TF(2): 차량간격시간2x0.01s(120)<br>`TFollowGap2` | 차간거리 2단계의 기본 시간 간격입니다. |
-| TF(3): 차량간격시간3x0.01s(140)<br>`TFollowGap3` | 차간거리 3단계의 기본 시간 간격입니다. |
-| TF(4): 차량간격시간4x0.01s(160)<br>`TFollowGap4` | 차간거리 4단계의 기본 시간 간격입니다. |
+| TF(1): 차량간격시간1x0.01s(110)<br>`TFollowGap1` | 차간거리 1단계의 기본 시간 간격입니다. 화면의 차간거리 기준선에도 씁니다. |
+| TF(2): 차량간격시간2x0.01s(120)<br>`TFollowGap2` | 차간거리 2단계의 기본 시간 간격입니다. 화면의 차간거리 기준선에도 씁니다. |
+| TF(3): 차량간격시간3x0.01s(140)<br>`TFollowGap3` | 차간거리 3단계의 기본 시간 간격입니다. 화면의 차간거리 기준선에도 씁니다. |
+| TF(4): 차량간격시간4x0.01s(160)<br>`TFollowGap4` | 차간거리 4단계의 기본 시간 간격입니다. 화면의 차간거리 기준선에도 씁니다. |
 | 추종응답성 · 공통<br>`LeadAccelResponse` | 단계별 별도 지정이 없을 때 앞차의 속도 변화에 반응하는 정도입니다. |
 | TF1 추종응답성<br>`LeadAccelResponseTF1` | 차간거리 1단계에서 앞차를 따라가는 반응을 따로 정합니다. |
 | TF2 추종응답성<br>`LeadAccelResponseTF2` | 차간거리 2단계에서 앞차를 따라가는 반응을 따로 정합니다. |
@@ -320,6 +322,7 @@
 | 크루즈연비제어(2km/h)<br>`CruiseEcoControl` | 하이브리드 차량의 전기 주행 전환을 고려해 목표속도를 일시적으로 조정합니다. |
 | 크루즈 코스팅 여유<br>`CruiseCoastingPercent` | 설정속도를 약간 넘었을 때 크루즈의 감속을 완화하는 범위를 정합니다. |
 | 당근크루즈모드<br>`CarrotCruiseMode` | 0은 제안 끄기(기본), 1은 가감속·정지, 2는 허용된 조향까지, 3은 [조건부 자동 전환](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Jetson#당근크루즈모드와-lfa)입니다. NOO v8 r2의 내비 경로 보정은 0에서도 가능합니다. |
+| Parallax 고속 차로 중앙 보정<br>`ParallaxLaneAssist` | 기본 1·켜짐입니다. 당근크루즈모드 2·3에서 72km/h를 넘으면 차로 중앙 쪽으로 조금 보정합니다. 꺼도 [Parallax 조향](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Jetson#고속-차로-중앙-보정)은 유지됩니다. |
 | 당근크루즈감속도x0.01(-1)<br>`CarrotCruiseDecel` | 당근 크루즈의 감속도 설정입니다. |
 | 당근크루즈감속도ATCx0.01(-1)<br>`CarrotCruiseAtcDecel` | 자동 회전 보조 중 당근 크루즈에서 적용할 별도 감속도 설정입니다. |
 
@@ -331,7 +334,7 @@
 
 | 화면에서 보이는 항목 | 기능 |
 |---|---|
-| CCNC 계기판 순정형 표시<br>`CcncClusterDisplay` | 기본 0·끔입니다. 켜면 지원 차량의 순정 계기판에 주행 보조 상태를 표시하고 [좌우 차선 위치의 흔들림](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Driving#ccnc-계기판과-hud)을 줄입니다. 차선·아이콘의 세부 설정이 따로 있습니다. |
+| CCNC 계기판 순정형 표시<br>`CcncClusterDisplay` | 기본 0·끔입니다. 켜면 지원 차량의 순정 계기판에 주행 보조 상태를 표시하고 [좌우 차선 위치의 흔들림](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Driving#ccnc-계기판과-hud)을 줄입니다. 차선·아이콘의 세부 설정이 따로 있습니다. [차간거리 링 신호와 P단 숨김](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Driving#차간거리-링과-p단)도 이 설정을 켜야 적용됩니다. |
 | CCNC 계기판 HDP 파란 핸들 아이콘<br>`CcncHdpIcon` | 크루즈 또는 조향 보조 중 계기판에 나타나는 양손 핸들 아이콘을 표시합니다. |
 | CCNC 계기판 신호등 배경<br>`CcncTrafficBackground` | 순정형 계기판의 신호등 배경을 표시할지 정합니다. |
 | 차선 색상·점선/실선<br>`CcncLaneMarkingDisplay` | Jetlink가 분류한 일반 차선의 흰색·황색과 실선·점선을 표시합니다. |
@@ -378,6 +381,8 @@
 | 화면에서 보이는 항목 | 기능 |
 |---|---|
 | 깜빡이 레버로 회전/차선변경 구분 (km/h, 0=끔)<br>`BlinkerLatchedTurn` | 지원하는 현대 CAN-FD 차량에서 레버를 움직인 정도와 속도로 회전과 차로변경을 구분합니다. |
+| 고정 레버 회전 판단(시험)<br>`LeverTurnIntent` | 기본 0·꺼짐입니다. 레버를 고정한 채 교차로에 다가갈 때 회전인지 판단합니다. 실차 검증 전인 시험 기능입니다. |
+| 고정 레버 회전 판단 최고 속도(25)<br>`LeverTurnIntentMaxSpeed` | 고정 레버 회전 판단을 적용하는 최고 속도입니다. 기본값은 25km/h입니다. |
 | 원터치 차선변경 요청 5회 대기<br>`LaneChangeLeverWait` | 원터치 신호 직후 차로를 바꿀 수 없는 경우 요청을 유지하는 방식입니다. |
 
 ### CANFD·HDA
@@ -435,7 +440,7 @@
 | 디버그정보 표시<br>`ShowDebugUI` | 화면에 진단 정보를 추가로 표시합니다. |
 | TPMS정보 표시<br>`ShowTpms` | 타이어 공기압 정보를 표시할 위치입니다. 콤마4에는 적용되지 않습니다. |
 | 시간정보표시<br>`ShowDateTime` | 화면에 시각과 날짜 중 어떤 정보를 표시할지 정합니다. |
-| 패스끝표시<br>`ShowPathEnd` | 예상 주행 경로의 끝 지점을 표시합니다. |
+| 패스끝표시<br>`ShowPathEnd` | 기본 1·켜짐입니다. 당근비전에 설정한 차간거리의 [흰 선과 거리](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Display#설정한-차간거리의-흰-선)를 표시합니다. P단에서는 숨깁니다. |
 | 디바이스정보 표시<br>`ShowDeviceState` | 화면에 기기 상태 정보를 표시합니다. |
 | 차선정보<br>`ShowLaneInfo` | 주행 경로와 차선, 도로 가장자리 중 어떤 선을 그릴지 선택합니다. |
 | 레이더감지정보(0)<br>`ShowRadarInfo` | 레이더 물체와 상대 위치, 정지 차량의 표시 방식을 정합니다. |

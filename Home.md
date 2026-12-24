@@ -34,17 +34,30 @@ TUNA-RUST는 투싼 NX4의 순정 내비·계기판과 콤마4, Jetson을 연동
 | 속도 위의 Carrot이 회색이거나 초록색이에요 | [Carrot 색상의 의미](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Display#parallax-자동-전환) · [모드 3 설정과 LFA 조작](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Jetson#당근크루즈모드와-lfa) |
 | T6w5를 선택했는데 왜 V8이 보일까? | [Jetson USB 연결, 실제 실행 모델과 NOO 색상](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Jetson) |
 | 주행을 다시 확인하려면? | [시간대로 영상·로그 받기와 감속 원인 대조](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Logs) |
-| 설정 이름이나 메뉴 위치를 찾으려면? | [이 브랜치의 메뉴 269개를 한국어로 검색하기](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Settings) |
+| 앞차가 없는데 길 위에 흰 선이 보여요 | [설정한 차간거리 표시와 P단 화면](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Display#차간거리-기준선과-p단-화면) |
+| 설정 이름이나 메뉴 위치를 찾으려면? | [이 브랜치의 메뉴 274개를 한국어로 검색하기](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Settings) |
 
 ## 최근 변경
+
+**12월 24일 · 차간거리 기준선, P단 차량 숨김과 차로 중앙 보정 스위치**
+
+- 설정한 차간거리를 외부 클러스터와 당근비전에 흰 선으로 표시합니다. 앞차가 없거나 크루즈를 끈 상태에서도 같은 자리에 보입니다. [가상 예시와 계산 방법](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Display#차간거리-기준선과-p단-화면)
+- P단에서는 앞차와 주변 차량 표시, 차간거리 선을 숨깁니다. D·N·R단에서는 이전처럼 차량을 표시합니다.
+- 고속도로에서 Parallax가 차로 중앙으로 보정하는 기능을 끄고 켤 수 있습니다. 당근크루즈모드 2·3의 조향은 운전자가 핸들을 조작하거나 차로를 바꿀 때 기본 조향에 양보합니다. [작동 조건](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Jetson#고속-차로-중앙-보정)
+- 순정 계기판과 실제 주행은 확인 전입니다. [수동 업데이트와 예상 시간](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Updates#평소-업데이트)
+
+### 이전 배포에서 바뀐 내용
+
+**12월 24일 · 젯슨 배포 8과 아이폰 핫스팟 다운로드**
+
+- [서명 배포 8](https://github.com/TUNAISGOD/openpilot/releases/tag/nx4-jetson-8)은 r2가 늦어진 원인을 더 자세히 기록합니다. 모델과 주행 동작은 배포 7과 같습니다.
+- 등록된 아이폰 핫스팟의 프록시로 젯슨 파일을 받을 수 있습니다. 일반 Wi-Fi에서는 지금처럼 바로 받습니다. [당시 릴리스 노트](https://github.com/TUNAISGOD/openpilot/releases/tag/tuna-c4-2f2b7a98b10a3ef1fb9e4549c03aa6c7174797e5)
 
 **12월 24일 · 콤마4 Vturn 유지 표시와 cam 색상 구분**
 
 - 비전 커브의 목표 속도가 설정 속도보다 낮으면 콤마4에 `Vturn`이 계속 보입니다. 지금까지는 Parallax 개입, 앞차 추종, 속도 유지 중에 사라졌습니다.
 - 제한 사유는 초록색 설정 속도 바로 오른쪽에 나옵니다. 순정 내비 카메라 문구는 `HDA cam`에서 `cam`으로 바뀌었고, 순정은 보라색, 외부 내비는 주황색입니다. [여덟 가지 가상 예시와 표시 조건](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Display#콤마4-기본-화면에서-감속-확인)
-- 콤마4 기본 화면만 바뀌었습니다. 감속 제어와 젯슨은 그대로이며 실기 확인 전입니다. [수동 업데이트와 예상 시간](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Updates#평소-업데이트)
-
-### 이전 배포에서 바뀐 내용
+- 콤마4 기본 화면만 바뀌었습니다. 감속 제어와 젯슨은 그대로이며 실기 확인 전입니다. [수동 업데이트와 예상 시간](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Updates#평소-업데이트) [당시 릴리스 노트](https://github.com/TUNAISGOD/openpilot/releases/tag/tuna-c4-1f186a7b175d2cd9f829bcffc23cf2362a26ac4d)
 
 **12월 24일 · Parallax V4.2.14와 인터넷 없이 하는 젯슨 업데이트**
 
@@ -84,7 +97,7 @@ CCNC 계기판 순정형 표시를 켠 차량에서는 좌우 차선 위치가 �
 
 모드 3은 부팅할 때 꺼져 있습니다. LFA버튼작동모드를 2로 설정하고 LFA를 짧게 눌렀다 떼면 **회색 Carrot**이 뜹니다. 일반 크루즈는 따로 켜세요. [초록색으로 바뀌는 조건과 화면 예시](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Display#parallax-자동-전환) · [고속 차로 중앙 보정 조건](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Jetson#고속-차로-중앙-보정)
 
-[설치 기준 `1ad80a371`](https://github.com/TUNAISGOD/openpilot/commit/1ad80a3711582c2eca0ba5f6358dfc89ff7dd80a) · [한국어 릴리스 노트와 콤마4 패키지](https://github.com/TUNAISGOD/openpilot/releases/tag/tuna-c4-1f186a7b175d2cd9f829bcffc23cf2362a26ac4d) · [젯슨 서명 배포 7](https://github.com/TUNAISGOD/openpilot/releases/tag/nx4-jetson-7) · [순정 내비 ATC 설정](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Driving#순정-내비-감속이-작동하는-조건) · [젯슨 모델의 NOO 진단](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Jetson#noo-진단-읽기)
+[설치 기준 `098524bad`](https://github.com/TUNAISGOD/openpilot/commit/098524bad1c822c4bc4c4c80617a55f22834a542) · [한국어 릴리스 노트와 콤마4 패키지](https://github.com/TUNAISGOD/openpilot/releases/tag/tuna-c4-6b0736467ff486baabe07650d2d6de08d2493ef3) · [젯슨 서명 배포 8](https://github.com/TUNAISGOD/openpilot/releases/tag/nx4-jetson-8) · [순정 내비 ATC 설정](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Driving#순정-내비-감속이-작동하는-조건) · [젯슨 모델의 NOO 진단](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Jetson#noo-진단-읽기)
 
 순정 진출 방향 지점과 분기 구간의 거리가 30m 넘게 다르면 해당 진출을 모델 경로로 쓰지 않습니다. [Mapbox 가상 예시](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Mapbox#길을-잘못-들거나-경로가-만료된-경우)에서 안내 만료 후 접근선이 사라졌다가 다시 보이는 조건을 확인하세요.
 

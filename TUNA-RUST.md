@@ -1,14 +1,14 @@
 # TUNA-RUST 기능별 위키
 
-<!-- tuna-source 1ad80a3711582c2eca0ba5f6358dfc89ff7dd80a -->
+<!-- tuna-source 098524bad1c822c4bc4c4c80617a55f22834a542 -->
 
 [**콤마4 화면 예시와 NOO 색상**](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Display) · [**Mapbox 상황별 그림 11장**](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Mapbox) · [지도 설정](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Map) · [**주차 후 수동 Git Pull**](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Updates)
 
-[공개 브랜치](https://github.com/TUNAISGOD/openpilot/tree/TUNA-RUST) · [변경 이력](https://github.com/TUNAISGOD/openpilot/commits/TUNA-RUST) · [업데이트 방법](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Updates) · [한국어 설정 사전 269개](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Settings)
+[공개 브랜치](https://github.com/TUNAISGOD/openpilot/tree/TUNA-RUST) · [변경 이력](https://github.com/TUNAISGOD/openpilot/commits/TUNA-RUST) · [업데이트 방법](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Updates) · [한국어 설정 사전 274개](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Settings)
 
 모드 3은 부팅할 때 꺼져 있습니다. LFA버튼작동모드를 2로 설정하고 LFA를 짧게 눌렀다 떼면 **회색 Carrot**이 뜹니다. 일반 크루즈는 따로 켜세요. [초록색으로 바뀌는 조건과 화면 예시](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Display#parallax-자동-전환) · [고속 차로 중앙 보정 조건](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Jetson#고속-차로-중앙-보정)
 
-[설치 기준 `1ad80a371`](https://github.com/TUNAISGOD/openpilot/commit/1ad80a3711582c2eca0ba5f6358dfc89ff7dd80a) · [한국어 릴리스 노트와 콤마4 패키지](https://github.com/TUNAISGOD/openpilot/releases/tag/tuna-c4-1f186a7b175d2cd9f829bcffc23cf2362a26ac4d) · [젯슨 서명 배포 7](https://github.com/TUNAISGOD/openpilot/releases/tag/nx4-jetson-7) · [순정 내비 ATC 설정](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Driving#순정-내비-감속이-작동하는-조건) · [젯슨 모델의 NOO 진단](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Jetson#noo-진단-읽기)
+[설치 기준 `098524bad`](https://github.com/TUNAISGOD/openpilot/commit/098524bad1c822c4bc4c4c80617a55f22834a542) · [한국어 릴리스 노트와 콤마4 패키지](https://github.com/TUNAISGOD/openpilot/releases/tag/tuna-c4-6b0736467ff486baabe07650d2d6de08d2493ef3) · [젯슨 서명 배포 8](https://github.com/TUNAISGOD/openpilot/releases/tag/nx4-jetson-8) · [순정 내비 ATC 설정](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Driving#순정-내비-감속이-작동하는-조건) · [젯슨 모델의 NOO 진단](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Jetson#noo-진단-읽기)
 
 순정 진출 방향 지점과 분기 구간의 거리가 30m 넘게 다르면 해당 진출을 모델 경로로 쓰지 않습니다. [Mapbox 가상 예시](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Mapbox#길을-잘못-들거나-경로가-만료된-경우)에서 안내 만료 후 접근선이 사라졌다가 다시 보이는 조건을 확인하세요.
 
@@ -16,17 +16,33 @@
 
 ## 이번 버전의 변경점
 
+**12월 24일 · 차간거리 기준선, P단 차량 숨김과 차로 중앙 보정 스위치**
+
+- **차간거리 기준선** · 정지 거리와 선택한 단계의 차간 시간으로 계산한 거리에 흰 선을 긋습니다. 외부 클러스터, 대형 HUD와 당근비전에 적용됩니다. 앞차나 크루즈와 관계없이 보이며, 실제로 유지하는 거리와는 다를 수 있습니다. [가상 예시](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Display#차간거리-기준선과-p단-화면)
+- **P단** · 앞차와 주변 차량, 차간거리 선을 숨깁니다. 콤마4 기본 화면에서는 앞차 테두리와 주변 차량의 속도 숫자가 사라집니다.
+- **순정 계기판** · [`CCNC 계기판 순정형 표시`](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Driving#ccnc-계기판과-hud)를 켠 경우에만 앞차 없이도 차간 링 신호를 보내고, P단에서는 차량 신호를 비웁니다. 기본값은 꺼짐입니다. 계기판이 실제로 그리는지는 확인 전입니다.
+- **Parallax 조향** · `ParallaxLaneAssist`로 고속 차로 중앙 보정을 끌 수 있습니다. 스위치와 관계없이 당근크루즈모드 2·3은 운전자 조향, 차로 변경, 회전 뒤 핸들이 풀릴 때 기본 조향을 씁니다. [조건과 유지 시간](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Jetson#고속-차로-중앙-보정)
+- **r2의 교차로 회전** · 회전이 끝날 때까지 현재 안내를 잠시 유지합니다. 외부 내비 경로를 쓸 때만 해당합니다.
+- 직전 [설치본 `01b010951`](https://github.com/TUNAISGOD/openpilot/commit/01b0109513bd605432231e78940f3bd89d01d11d)에서 정상적인 증분 업데이트라면 실행 파일 91개 중 87개, XZ 175,724,384바이트를 받습니다. 젯슨에 배포 8이 설치돼 있으면 젯슨은 새로 받지 않습니다. [수동 업데이트와 예상 시간](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Updates#평소-업데이트) 실기 설치, 화면과 주행은 미검증입니다.
+
+[빌드 소스 `6b0736467`](https://github.com/TUNAISGOD/openpilot/commit/6b0736467ff486baabe07650d2d6de08d2493ef3) · [배포 내용과 검증 결과](https://github.com/TUNAISGOD/openpilot/releases/tag/tuna-c4-6b0736467ff486baabe07650d2d6de08d2493ef3) · [직전 배포와 비교](https://github.com/TUNAISGOD/openpilot/compare/01b0109513bd605432231e78940f3bd89d01d11d...098524bad1c822c4bc4c4c80617a55f22834a542)
+
+### 앞선 배포에서 바뀐 내용
+
+**12월 24일 · 젯슨 배포 8과 아이폰 핫스팟 다운로드**
+
+- [서명 배포 8](https://github.com/TUNAISGOD/openpilot/releases/tag/nx4-jetson-8)은 r2가 늦어진 원인을 더 자세히 기록합니다. 모델과 주행 동작은 배포 7과 같습니다.
+- 등록된 아이폰 핫스팟의 프록시로 젯슨 파일을 받을 수 있습니다. 일반 Wi-Fi에서는 지금처럼 바로 받습니다. [당시 릴리스 노트](https://github.com/TUNAISGOD/openpilot/releases/tag/tuna-c4-2f2b7a98b10a3ef1fb9e4549c03aa6c7174797e5)
+
 **12월 24일 · 콤마4 Vturn 유지 표시와 cam 색상 구분**
 
 - 비전 커브(`Vturn`)를 비롯한 제한 사유가 **설정 속도보다 낮은 동안 계속** 보입니다. Parallax 개입, 앞차 추종, 속도 유지, 가속 페달 조작 중에도 사라지지 않습니다. 이 칸은 "지금 감속 중"이 아니라 "설정 속도보다 낮은 제한이 걸려 있음"을 뜻합니다.
 - 제한 사유는 초록색 설정 속도 바로 오른쪽에 나옵니다. 하단의 `vNAVI`와 `NAVI`는 지금처럼 같은 자리에서 색만 다릅니다.
 - 순정 내비 카메라의 `HDA cam`을 `cam`으로 바꿨습니다. 순정은 보라색, 외부 내비는 주황색입니다. `HDA section`·`HDA bump`·`HDA school`·`N cam`·`T cam`은 그대로입니다. [여덟 가지 가상 예시와 표시 조건](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Display#콤마4-기본-화면에서-감속-확인)
 - 콤마4 기본 화면만 바뀌었습니다. 큰 화면 HUD, 당근비전, 감속 제어, 설정, DBC와 젯슨은 그대로입니다.
-- 직전 [설치본 `76bed0dee`](https://github.com/TUNAISGOD/openpilot/commit/76bed0dee36ada72d3d21286e6c684e58dbe0faa)에서 정상적인 증분 업데이트라면 실행 파일 91개 중 4개, XZ 18,681,824바이트를 받습니다. 젯슨에 배포 7이 설치돼 있으면 젯슨은 새로 받지 않습니다. [수동 업데이트와 예상 시간](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Updates#평소-업데이트) 실기 설치와 화면은 미검증입니다.
+- 직전 [설치본 `76bed0dee`](https://github.com/TUNAISGOD/openpilot/commit/76bed0dee36ada72d3d21286e6c684e58dbe0faa)에서 정상적인 증분 업데이트라면 실행 파일 91개 중 4개, XZ 18,681,824바이트를 받습니다. [수동 업데이트와 예상 시간](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Updates#평소-업데이트) 실기 설치와 화면은 미검증입니다.
 
 [빌드 소스 `1f186a7b1`](https://github.com/TUNAISGOD/openpilot/commit/1f186a7b175d2cd9f829bcffc23cf2362a26ac4d) · [배포 내용과 검증 결과](https://github.com/TUNAISGOD/openpilot/releases/tag/tuna-c4-1f186a7b175d2cd9f829bcffc23cf2362a26ac4d) · [직전 배포와 비교](https://github.com/TUNAISGOD/openpilot/compare/76bed0dee36ada72d3d21286e6c684e58dbe0faa...1ad80a3711582c2eca0ba5f6358dfc89ff7dd80a)
-
-### 앞선 배포에서 바뀐 내용
 
 **12월 24일 · Parallax V4.2.14와 인터넷 없이 하는 젯슨 업데이트**
 

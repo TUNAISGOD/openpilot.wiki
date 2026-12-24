@@ -33,7 +33,7 @@
 
 ![가상 예시. P단 정차 상태에서 콤마4 오른쪽 위에 PX 4.2.14와 설명용 지연시간이 표시됩니다.](https://raw.githubusercontent.com/wiki/TUNAISGOD/openpilot/images/tuna/c4-grid8-px4214.png)
 
-**Springbock NOO v8 r2**를 선택하면 오른쪽 위 이름이 **`SB NOO r2`**로 바뀝니다. USB 연결의 모델과 실행 프로필, 검증된 모델 정보와 현재 정책이 일치하고 새 프레임을 확인해야 표시됩니다. [서명 배포 7](https://github.com/TUNAISGOD/openpilot/releases/tag/nx4-jetson-7)부터 내부 Parallax 가중치가 V4.2.14로 바뀌었지만 화면 이름은 그대로입니다. 버전은 당근웹의 모델 이름 **Springbock NOO v8 r2 (PX V4.2.14)**에서 확인하세요.
+**Springbock NOO v8 r2**를 선택하면 오른쪽 위 이름이 **`SB NOO r2`**로 바뀝니다. USB 연결의 모델과 실행 프로필, 검증된 모델 정보와 현재 정책이 일치하고 새 프레임을 확인해야 표시됩니다. [서명 배포 7](https://github.com/TUNAISGOD/openpilot/releases/tag/nx4-jetson-7)부터 내부 Parallax 가중치가 V4.2.14로 바뀌었지만 화면 이름은 그대로입니다. [서명 배포 8](https://github.com/TUNAISGOD/openpilot/releases/tag/nx4-jetson-8)도 같은 모델입니다. 버전은 당근웹의 모델 이름 **Springbock NOO v8 r2 (PX V4.2.14)**에서 확인하세요.
 
 ![가상 예시. 콤마4의 P단 정차 화면 오른쪽 위에 초록색 SB NOO r2와 Latency -- ms가 보이고 그 아래에 별도 NOO 배지가 있습니다.](https://raw.githubusercontent.com/wiki/TUNAISGOD/openpilot/images/tuna/c4-grid8-noo-r2.png)
 
@@ -152,6 +152,42 @@
 설정 속도는 목표 속도보다 약 8px 아래에 놓입니다. 녹색 아크 양 끝의 중앙은 설정 속도와 맞고, 원본 그림에서 오른쪽으로 기운 작은 화살표는 중심보다 약 6–7px 오른쪽에 보입니다. 분기 안내의 검은 그림자와 아크 위쪽은 가깝습니다. 실제 콤마4의 시인성과 주행 중 표시 시점은 아직 확인하지 않았습니다.
 
 [이 화면을 적용한 설치본 `1ad80a371`](https://github.com/TUNAISGOD/openpilot/commit/1ad80a3711582c2eca0ba5f6358dfc89ff7dd80a) · [한국어 릴리스 노트](https://github.com/TUNAISGOD/openpilot/releases/tag/tuna-c4-1f186a7b175d2cd9f829bcffc23cf2362a26ac4d) · [이전 화면의 릴리스 노트](https://github.com/TUNAISGOD/openpilot/releases/tag/tuna-c4-ccb139f344e09f6977e2b59257073a78cb653234) · [감속 조건과 설정](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Driving#순정-내비-감속이-작동하는-조건)
+
+## 차간거리 기준선과 P단 화면
+
+**길 위의 흰 선은 설정한 차간거리입니다.** 앞차가 없거나 크루즈를 꺼도 D·N·R단이면 같은 자리에 보입니다. P단에서는 선과 앞차, 주변 차량을 모두 숨깁니다.
+
+![가상 예시 여섯 장면. 위쪽 외부 클러스터는 D단에서 크루즈와 앞차 유무에 관계없이 약 20.7m 앞에 흰 선이 있고, P단에서는 내 차만 보입니다. 아래쪽 순정 계기판 신호는 크루즈 중 파란 링, 크루즈가 꺼지면 흰 링이며 P단에는 링과 차량이 없습니다.](https://raw.githubusercontent.com/wiki/TUNAISGOD/openpilot/images/tuna/gap-line-gears.png)
+
+**가상 예시**입니다. 아래쪽 세 장면은 콤마4가 순정 계기판에 보내는 신호를 그림으로 옮긴 것입니다. 앞차가 없을 때 투싼 NX4 계기판과 앞유리 HUD가 링을 실제로 그리는지는 확인하지 못했습니다.
+
+### 선의 위치
+
+```text
+기준 거리(m) = 정지 거리(StopDistanceCarrot) ÷ 100 + 현재 속도(m/s) × 선택한 단계의 차간 시간(TFollowGap1~4) ÷ 100
+```
+
+정지 거리 400cm, 2단계 100(1.00초)이면 정차 중 4m, 36km/h에서 14m, 60km/h에서 약 20.7m, 100km/h에서 약 31.8m입니다. 설명용 값이며 권장 설정이 아닙니다.
+
+- **실제로 유지하는 거리와 다를 수 있습니다.** 속도별 배율, 주행 모드와 앞차 속도에 따른 보정은 넣지 않은 기준선입니다.
+- 설정을 바꾸면 약 1초 뒤에 반영됩니다. 값이 없거나 잘못되면 정지 거리 550cm, 단계별 110·120·140·160으로 계산합니다.
+- 휴대전화에 띄우는 외부 HUD는 아직 설정값을 읽지 않고 이 기본값을 씁니다.
+- 콤마4 기본 화면에는 이 선이 없습니다.
+
+### P단의 콤마4 화면
+
+![콤마4 가상 예시. D단에서 정차하면 앞차에 빨간 테두리, 옆 차량에 속도 36이 표시됩니다. P단에서는 테두리와 속도 숫자가 사라지고 카메라 영상은 그대로입니다.](https://raw.githubusercontent.com/wiki/TUNAISGOD/openpilot/images/tuna/c4-park-hide.png)
+
+**가상 예시**입니다. 카메라에 찍힌 차는 그대로 보이고, 그 위에 그리던 테두리와 속도 숫자만 숨깁니다. 표시가 없다고 주변에 차가 없는 것은 아니니 출발하기 전에 직접 확인하세요.
+
+| 화면 | 설정 | P단에서 |
+|---|---|---|
+| 외부 클러스터·대형 HUD | 따로 없음 | 흰 선과 차량 숨김 |
+| 당근비전 | [`ShowPathEnd`](#설정한-차간거리의-흰-선)는 흰 선만 켜고 끕니다. | 흰 선과 차량 상자 숨김 |
+| 콤마4 기본 화면 | 따로 없음 | 앞차 테두리와 주변 차량 속도 숨김 |
+| 순정 계기판 | [`CcncClusterDisplay`](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Driving#ccnc-계기판과-hud) 1에서만 적용 | 링과 차량 신호를 비움. 경고·차선·표지판은 유지 |
+
+실차에서 P단과 D단을 바꿀 때 표시가 바뀌는 시간은 재지 않았습니다. [이 화면을 적용한 설치본 `098524bad`](https://github.com/TUNAISGOD/openpilot/commit/098524bad1c822c4bc4c4c80617a55f22834a542) · [한국어 릴리스 노트](https://github.com/TUNAISGOD/openpilot/releases/tag/tuna-c4-6b0736467ff486baabe07650d2d6de08d2493ef3)
 
 ## VISION 카드
 
@@ -356,6 +392,14 @@ Jetlink 연결·복구나 외부 GPU 상태가 우선 표시되면 내부 모델
 | `ATC` · `ATC2` · `MODEL` | 종류가 불분명한 자동 회전 제어 · 다음 지점 감속 · 모델 감속 |
 
 회전이나 커브 감속이 끝나면 이전 이유를 지웁니다. 다른 데이터만 계속 들어올 때는 1초가 지난 회전 정보를 지웁니다. 리플레이는 재생 중인 기록의 시각을 사용합니다. 설정과 감속 계산 방식은 그대로입니다.
+
+### 설정한 차간거리의 흰 선
+
+![당근비전 가상 예시 네 장면. 60km/h에서 1단계는 15m, 3단계는 31m, 정차 중 D단은 4m에 흰 선과 거리가 있고, P단에는 선이 없습니다.](https://raw.githubusercontent.com/wiki/TUNAISGOD/openpilot/images/tuna/vision-gap-line.png)
+
+**가상 예시**입니다. 흰 선 옆의 `15 m`는 설정한 차간거리입니다. 앞차까지의 실제 거리가 아닙니다. 앞차가 없거나 크루즈를 꺼도 보이며, P단에서는 선과 차량 상자를 숨깁니다.
+
+**화면 표시 → 정보 표시 → 패스끝표시**(`ShowPathEnd`)로 켜고 끕니다. 기본값은 1(켜짐)입니다. 이전 버전에서는 이 설정이 저장되지 않아 선을 켤 수 없었습니다. [거리 계산 방법](#선의-위치)
 
 ## 8. TURN, RAMP, MERGE는 어디에 표시될까요?
 
