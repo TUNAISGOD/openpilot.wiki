@@ -1,6 +1,6 @@
 # TUNA-RUST 기능별 위키
 
-<!-- tuna-source 098524bad1c822c4bc4c4c80617a55f22834a542 -->
+<!-- tuna-source 38187677a36992c5fd4d6a6074625d0b15e32e27 -->
 
 [**콤마4 화면 예시와 NOO 색상**](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Display) · [**Mapbox 상황별 그림 11장**](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Mapbox) · [지도 설정](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Map) · [**주차 후 수동 Git Pull**](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Updates)
 
@@ -8,7 +8,7 @@
 
 모드 3은 부팅할 때 꺼져 있습니다. LFA버튼작동모드를 2로 설정하고 LFA를 짧게 눌렀다 떼면 **회색 Carrot**이 뜹니다. 일반 크루즈는 따로 켜세요. [초록색으로 바뀌는 조건과 화면 예시](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Display#parallax-자동-전환) · [고속 차로 중앙 보정 조건](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Jetson#고속-차로-중앙-보정)
 
-[설치 기준 `098524bad`](https://github.com/TUNAISGOD/openpilot/commit/098524bad1c822c4bc4c4c80617a55f22834a542) · [한국어 릴리스 노트와 콤마4 패키지](https://github.com/TUNAISGOD/openpilot/releases/tag/tuna-c4-6b0736467ff486baabe07650d2d6de08d2493ef3) · [젯슨 서명 배포 8](https://github.com/TUNAISGOD/openpilot/releases/tag/nx4-jetson-8) · [순정 내비 ATC 설정](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Driving#순정-내비-감속이-작동하는-조건) · [젯슨 모델의 NOO 진단](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Jetson#noo-진단-읽기)
+[설치 기준 `38187677a`](https://github.com/TUNAISGOD/openpilot/commit/38187677a36992c5fd4d6a6074625d0b15e32e27) · [한국어 릴리스 노트와 콤마4 패키지](https://github.com/TUNAISGOD/openpilot/releases/tag/tuna-c4-8f7e21f642436e900ac9190b8a539bf4a05efd3c) · [젯슨 서명 배포 8](https://github.com/TUNAISGOD/openpilot/releases/tag/nx4-jetson-8) · [순정 내비 ATC 설정](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Driving#순정-내비-감속이-작동하는-조건) · [젯슨 모델의 NOO 진단](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Jetson#noo-진단-읽기)
 
 순정 진출 방향 지점과 분기 구간의 거리가 30m 넘게 다르면 해당 진출을 모델 경로로 쓰지 않습니다. [Mapbox 가상 예시](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Mapbox#길을-잘못-들거나-경로가-만료된-경우)에서 안내 만료 후 접근선이 사라졌다가 다시 보이는 조건을 확인하세요.
 
@@ -16,18 +16,26 @@
 
 ## 이번 버전의 변경점
 
+**12월 25일 · 동적 추종거리 표시와 투싼 램프 감속 조건 개선**
+
+- **흰 선과 순정 링**은 앞차를 추적할 때 종방향 목표거리를 부드럽게 따라갑니다. 앞차가 없거나 목표거리가 0 이하면 설정 기준 거리로 돌아옵니다. 표시가 늦을 수 있어 제동 판단에 쓰면 안 됩니다. [끼어들기 가상 예시](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Display#차간거리-기준선과-p단-화면)
+- **본선에서 출구를 지날 때**는 출구 쪽 지시등이나 같은 경로에서 12초 이내의 기록이 있어야 순정 램프 감속 후보를 선택합니다. 경로를 다시 찾으면 기록을 지웁니다. 지시등 없이 진출하면 사전 감속이 늦어질 수 있습니다. [적용 조건과 기본값](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Driving#본선과-진출-램프의-감속-조건)
+- [직전 설치본 `098524bad`](https://github.com/TUNAISGOD/openpilot/commit/098524bad1c822c4bc4c4c80617a55f22834a542)에서는 XZ 8개, 29,904,932바이트(28.52 MiB)를 받습니다. 젯슨 배포 8은 그대로입니다. [주차 후 Git Pull과 예상 시간](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Updates#평소-업데이트) · 실기 설치, 표시와 주행은 미검증입니다.
+
+[빌드 소스 `8f7e21f64`](https://github.com/TUNAISGOD/openpilot/commit/8f7e21f642436e900ac9190b8a539bf4a05efd3c) · [배포 내용과 검증 결과](https://github.com/TUNAISGOD/openpilot/releases/tag/tuna-c4-8f7e21f642436e900ac9190b8a539bf4a05efd3c) · [직전 배포와 비교](https://github.com/TUNAISGOD/openpilot/compare/098524bad1c822c4bc4c4c80617a55f22834a542...38187677a36992c5fd4d6a6074625d0b15e32e27)
+
+### 앞선 배포에서 바뀐 내용
+
 **12월 24일 · 차간거리 기준선, P단 차량 숨김과 차로 중앙 보정 스위치**
 
-- **차간거리 기준선** · 정지 거리와 선택한 단계의 차간 시간으로 계산한 거리에 흰 선을 긋습니다. 외부 클러스터, 대형 HUD와 당근비전에 적용됩니다. 앞차나 크루즈와 관계없이 보이며, 실제로 유지하는 거리와는 다를 수 있습니다. [가상 예시](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Display#차간거리-기준선과-p단-화면)
+- **차간거리 기준선**을 도입했습니다. 12월 25일부터는 앞차가 없거나 목표거리가 유효하지 않을 때 이 기준을 사용합니다. [가상 예시](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Display#차간거리-기준선과-p단-화면)
 - **P단** · 앞차와 주변 차량, 차간거리 선을 숨깁니다. 콤마4 기본 화면에서는 앞차 테두리와 주변 차량의 속도 숫자가 사라집니다.
 - **순정 계기판** · [`CCNC 계기판 순정형 표시`](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Driving#ccnc-계기판과-hud)를 켠 경우에만 앞차 없이도 차간 링 신호를 보내고, P단에서는 차량 신호를 비웁니다. 기본값은 꺼짐입니다. 계기판이 실제로 그리는지는 확인 전입니다.
 - **Parallax 조향** · `ParallaxLaneAssist`로 고속 차로 중앙 보정을 끌 수 있습니다. 스위치와 관계없이 당근크루즈모드 2·3은 운전자 조향, 차로 변경, 회전 뒤 핸들이 풀릴 때 기본 조향을 씁니다. [조건과 유지 시간](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Jetson#고속-차로-중앙-보정)
 - **r2의 교차로 회전** · 회전이 끝날 때까지 현재 안내를 잠시 유지합니다. 외부 내비 경로를 쓸 때만 해당합니다.
-- 직전 [설치본 `01b010951`](https://github.com/TUNAISGOD/openpilot/commit/01b0109513bd605432231e78940f3bd89d01d11d)에서 정상적인 증분 업데이트라면 실행 파일 91개 중 87개, XZ 175,724,384바이트를 받습니다. 젯슨에 배포 8이 설치돼 있으면 젯슨은 새로 받지 않습니다. [수동 업데이트와 예상 시간](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Updates#평소-업데이트) 실기 설치, 화면과 주행은 미검증입니다.
+- [당시 설치본 `098524bad`](https://github.com/TUNAISGOD/openpilot/commit/098524bad1c822c4bc4c4c80617a55f22834a542)의 패키지와 설치 정보는 [12월 24일 릴리스](https://github.com/TUNAISGOD/openpilot/releases/tag/tuna-c4-6b0736467ff486baabe07650d2d6de08d2493ef3)에 있습니다.
 
-[빌드 소스 `6b0736467`](https://github.com/TUNAISGOD/openpilot/commit/6b0736467ff486baabe07650d2d6de08d2493ef3) · [배포 내용과 검증 결과](https://github.com/TUNAISGOD/openpilot/releases/tag/tuna-c4-6b0736467ff486baabe07650d2d6de08d2493ef3) · [직전 배포와 비교](https://github.com/TUNAISGOD/openpilot/compare/01b0109513bd605432231e78940f3bd89d01d11d...098524bad1c822c4bc4c4c80617a55f22834a542)
-
-### 앞선 배포에서 바뀐 내용
+[빌드 소스 `6b0736467`](https://github.com/TUNAISGOD/openpilot/commit/6b0736467ff486baabe07650d2d6de08d2493ef3) · [배포 내용과 검증 결과](https://github.com/TUNAISGOD/openpilot/releases/tag/tuna-c4-6b0736467ff486baabe07650d2d6de08d2493ef3) · [12월 24일 변경 비교](https://github.com/TUNAISGOD/openpilot/compare/01b0109513bd605432231e78940f3bd89d01d11d...098524bad1c822c4bc4c4c80617a55f22834a542)
 
 **12월 24일 · 젯슨 배포 8과 아이폰 핫스팟 다운로드**
 

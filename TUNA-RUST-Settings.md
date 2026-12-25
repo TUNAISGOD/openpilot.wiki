@@ -240,9 +240,9 @@
 | 순정 내비 ATC<br>`TunaStockAtcMode` | 기본 0은 기존 방식 유지, 1은 회전 안내, 2는 회전 안내와 감속, 3은 감속만 사용합니다. [작동 조건](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Driving#순정-내비-감속이-작동하는-조건) |
 | 순정 ATC 회전 속도<br>`VehicleNaviAtcTurnSpeed` | 모드 2·3의 시내 회전 목표속도입니다. 기본 20km/h, 범위 10~60km/h입니다. |
 | 순정 ATC 감속 여유<br>`VehicleNaviAtcTurnEnd` | 모드 2·3에서 회전 지점 몇 초 전에 목표속도에 도달할지 정합니다. 기본 6초, 범위 0~10초이며 최소 여유 거리는 8m입니다. |
-| 차량 내비 커브 감속 제어<br>`VehicleNaviCurveControl` | 지원 차량의 순정 내비가 보낸 전방 곡선 정보를 속도 계산에 반영합니다. |
+| 차량 내비 커브 감속 제어<br>`VehicleNaviCurveControl` | 기본 0·끔입니다. 켜면 지원 차량의 [순정 곡선과 램프 후보](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Driving#본선과-진출-램프의-감속-조건)를 속도 계산에 반영합니다. |
 | 목적지 없는 예상 경로(MPP) 커브 감속<br>`VehicleNaviCurveMppControl` | 순정 목적지가 없을 때 차량이 예측한 경로의 곡선도 감속에 사용할지 정합니다. |
-| 진출 램프 사전 커브 감속(조건부)<br>`VehicleNaviRampCurveControl` | 순정 진출·곡선 정보와 방향지시등 등 조건을 확인해 램프 접근 속도 후보를 계산합니다. |
+| 진출 램프 사전 커브 감속(조건부)<br>`VehicleNaviRampCurveControl` | 기본 1·켜짐입니다. 차량 내비 커브 감속 제어를 켜야 감속에 반영됩니다. 본선에서는 출구 쪽 지시등 또는 같은 경로에서 12초 이내인 기록이 필요합니다. |
 | 차량 내비 커브 목표속도 배율(100%)<br>`VehicleNaviCurveSpeedFactor` | 순정 내비의 곡선 목표속도에 적용하는 배율입니다. |
 | 차량 내비 커브 감속 완료 여유시간(3초)<br>`VehicleNaviCurveCtrlEnd` | 순정 곡선 지점에 도달하기 전까지 감속을 마칠 여유시간입니다. |
 | 차량 내비 분기·합류부 주행 보조<br>`VehicleNaviJunctionAssist` | 가까운 분기·합류 지점에서 가속 상한을 낮춥니다. 이 기능 자체는 제동을 요청하지 않습니다. |
@@ -299,10 +299,10 @@
 | 화면에서 보이는 항목 | 기능 |
 |---|---|
 | 갭 단계 수<br>`CruiseGapLevels` | 차간거리 버튼으로 순환할 단계 수를 정합니다. 차량이 지원하는 범위가 적용됩니다. |
-| TF(1): 차량간격시간1x0.01s(110)<br>`TFollowGap1` | 차간거리 1단계의 기본 시간 간격입니다. 화면의 차간거리 기준선에도 씁니다. |
-| TF(2): 차량간격시간2x0.01s(120)<br>`TFollowGap2` | 차간거리 2단계의 기본 시간 간격입니다. 화면의 차간거리 기준선에도 씁니다. |
-| TF(3): 차량간격시간3x0.01s(140)<br>`TFollowGap3` | 차간거리 3단계의 기본 시간 간격입니다. 화면의 차간거리 기준선에도 씁니다. |
-| TF(4): 차량간격시간4x0.01s(160)<br>`TFollowGap4` | 차간거리 4단계의 기본 시간 간격입니다. 화면의 차간거리 기준선에도 씁니다. |
+| TF(1): 차량간격시간1x0.01s(110)<br>`TFollowGap1` | 차간거리 1단계의 기본 시간 간격입니다. 앞차가 없을 때 표시할 기준 거리에도 씁니다. |
+| TF(2): 차량간격시간2x0.01s(120)<br>`TFollowGap2` | 차간거리 2단계의 기본 시간 간격입니다. 앞차가 없을 때 표시할 기준 거리에도 씁니다. |
+| TF(3): 차량간격시간3x0.01s(140)<br>`TFollowGap3` | 차간거리 3단계의 기본 시간 간격입니다. 앞차가 없을 때 표시할 기준 거리에도 씁니다. |
+| TF(4): 차량간격시간4x0.01s(160)<br>`TFollowGap4` | 차간거리 4단계의 기본 시간 간격입니다. 앞차가 없을 때 표시할 기준 거리에도 씁니다. |
 | 추종응답성 · 공통<br>`LeadAccelResponse` | 단계별 별도 지정이 없을 때 앞차의 속도 변화에 반응하는 정도입니다. |
 | TF1 추종응답성<br>`LeadAccelResponseTF1` | 차간거리 1단계에서 앞차를 따라가는 반응을 따로 정합니다. |
 | TF2 추종응답성<br>`LeadAccelResponseTF2` | 차간거리 2단계에서 앞차를 따라가는 반응을 따로 정합니다. |
@@ -334,7 +334,7 @@
 
 | 화면에서 보이는 항목 | 기능 |
 |---|---|
-| CCNC 계기판 순정형 표시<br>`CcncClusterDisplay` | 기본 0·끔입니다. 켜면 지원 차량의 순정 계기판에 주행 보조 상태를 표시하고 [좌우 차선 위치의 흔들림](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Driving#ccnc-계기판과-hud)을 줄입니다. 차선·아이콘의 세부 설정이 따로 있습니다. [차간거리 링 신호와 P단 숨김](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Driving#차간거리-링과-p단)도 이 설정을 켜야 적용됩니다. |
+| CCNC 계기판 순정형 표시<br>`CcncClusterDisplay` | 기본 0·끔입니다. 켜면 지원 차량의 순정 계기판에 주행 보조 상태를 표시하고 [좌우 차선 위치의 흔들림](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Driving#ccnc-계기판과-hud)을 줄입니다. 차선·아이콘의 세부 설정이 따로 있습니다. [동적 추종거리 링과 P단 숨김](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Driving#차간거리-링과-p단)도 이 설정을 켜야 적용됩니다. |
 | CCNC 계기판 HDP 파란 핸들 아이콘<br>`CcncHdpIcon` | 크루즈 또는 조향 보조 중 계기판에 나타나는 양손 핸들 아이콘을 표시합니다. |
 | CCNC 계기판 신호등 배경<br>`CcncTrafficBackground` | 순정형 계기판의 신호등 배경을 표시할지 정합니다. |
 | 차선 색상·점선/실선<br>`CcncLaneMarkingDisplay` | Jetlink가 분류한 일반 차선의 흰색·황색과 실선·점선을 표시합니다. |
@@ -440,7 +440,7 @@
 | 디버그정보 표시<br>`ShowDebugUI` | 화면에 진단 정보를 추가로 표시합니다. |
 | TPMS정보 표시<br>`ShowTpms` | 타이어 공기압 정보를 표시할 위치입니다. 콤마4에는 적용되지 않습니다. |
 | 시간정보표시<br>`ShowDateTime` | 화면에 시각과 날짜 중 어떤 정보를 표시할지 정합니다. |
-| 패스끝표시<br>`ShowPathEnd` | 기본 1·켜짐입니다. 당근비전에 설정한 차간거리의 [흰 선과 거리](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Display#설정한-차간거리의-흰-선)를 표시합니다. P단에서는 숨깁니다. |
+| 패스끝표시<br>`ShowPathEnd` | 기본 1·켜짐입니다. 당근비전에 동적 추종거리 또는 설정 기준 거리의 [흰 선과 거리](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Display#당근비전의-동적-추종거리)를 표시합니다. P단에서는 숨깁니다. |
 | 디바이스정보 표시<br>`ShowDeviceState` | 화면에 기기 상태 정보를 표시합니다. |
 | 차선정보<br>`ShowLaneInfo` | 주행 경로와 차선, 도로 가장자리 중 어떤 선을 그릴지 선택합니다. |
 | 레이더감지정보(0)<br>`ShowRadarInfo` | 레이더 물체와 상대 위치, 정지 차량의 표시 방식을 정합니다. |
