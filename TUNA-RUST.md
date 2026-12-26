@@ -1,6 +1,6 @@
 # TUNA-RUST 기능별 위키
 
-<!-- tuna-source 38187677a36992c5fd4d6a6074625d0b15e32e27 -->
+<!-- tuna-source dfb69066b5b18a3cd5a111849a827ff62c388ab6 -->
 
 [**콤마4 화면 예시와 NOO 색상**](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Display) · [**Mapbox 상황별 그림 11장**](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Mapbox) · [지도 설정](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Map) · [**주차 후 수동 Git Pull**](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Updates)
 
@@ -8,13 +8,28 @@
 
 모드 3은 부팅할 때 꺼져 있습니다. LFA버튼작동모드를 2로 설정하고 LFA를 짧게 눌렀다 떼면 **회색 Carrot**이 뜹니다. 일반 크루즈는 따로 켜세요. [초록색으로 바뀌는 조건과 화면 예시](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Display#parallax-자동-전환) · [고속 차로 중앙 보정 조건](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Jetson#고속-차로-중앙-보정)
 
-[설치 기준 `38187677a`](https://github.com/TUNAISGOD/openpilot/commit/38187677a36992c5fd4d6a6074625d0b15e32e27) · [한국어 릴리스 노트와 콤마4 패키지](https://github.com/TUNAISGOD/openpilot/releases/tag/tuna-c4-8f7e21f642436e900ac9190b8a539bf4a05efd3c) · [젯슨 서명 배포 8](https://github.com/TUNAISGOD/openpilot/releases/tag/nx4-jetson-8) · [순정 내비 ATC 설정](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Driving#순정-내비-감속이-작동하는-조건) · [젯슨 모델의 NOO 진단](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Jetson#noo-진단-읽기)
+[설치 기준 `dfb69066b`](https://github.com/TUNAISGOD/openpilot/commit/dfb69066b5b18a3cd5a111849a827ff62c388ab6) · [한국어 릴리스 노트와 콤마4 패키지](https://github.com/TUNAISGOD/openpilot/releases/tag/tuna-c4-68fde29149abbcb3bbad650fe902e96283ad962e) · [젯슨 서명 배포 8](https://github.com/TUNAISGOD/openpilot/releases/tag/nx4-jetson-8) · [순정 내비 ATC 설정](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Driving#순정-내비-감속이-작동하는-조건) · [젯슨 모델의 NOO 진단](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Jetson#noo-진단-읽기)
 
 순정 진출 방향 지점과 분기 구간의 거리가 30m 넘게 다르면 해당 진출을 모델 경로로 쓰지 않습니다. [Mapbox 가상 예시](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Mapbox#길을-잘못-들거나-경로가-만료된-경우)에서 안내 만료 후 접근선이 사라졌다가 다시 보이는 조건을 확인하세요.
 
 투싼 NX4 HEV PE, 콤마4, USB로 연결한 Jetson Orin Nano Super 조합을 중심으로 정리한 개인 배포판입니다. 다른 차량에서는 순정 내비 신호, 계기판 옵션과 사용할 수 있는 기능이 다릅니다. 이 브랜치의 기능은 운전자 보조용입니다. 화면 표시를 근거로 차량이 스스로 회전하거나 감속할 것으로 판단하지 마세요.
 
 ## 이번 버전의 변경점
+
+**12월 26일 · 콤마4 주행 모드와 지도·로그 전송**
+
+- 현재 속도 아래에서 [연비·안전·일반·고속의 색과 글자](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Display#현재-속도-아래의-주행-모드)를 확인하세요. `CRUISE`나 홀드가 떠도 유효한 주행 모드는 따로 표시합니다.
+- 일반 Wi-Fi에서는 직접 연결합니다. 등록된 아이폰 핫스팟에서 프록시 앱이 응답하면 [지도 타일과 길찾기](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Map#지도와-안내가-따로-보일-때), [로그 전송과 WebDAV](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Logs#아이폰-핫스팟에서-로그-전송)에도 해당 연결을 사용합니다. 지도와 내비 안내는 각각 확인하세요.
+- [직전 설치본 `1f5eeef89`](https://github.com/TUNAISGOD/openpilot/commit/1f5eeef899a84378ef7d3ba2dba741a766f15747)에서는 XZ 35개, 81,709,324바이트를 받습니다. 젯슨 배포 8은 유지합니다. [수동 Git Pull과 예상 시간](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Updates#평소-업데이트)
+
+[설치본 `dfb69066b`](https://github.com/TUNAISGOD/openpilot/commit/dfb69066b5b18a3cd5a111849a827ff62c388ab6) · [한국어 릴리스 노트](https://github.com/TUNAISGOD/openpilot/releases/tag/tuna-c4-68fde29149abbcb3bbad650fe902e96283ad962e) · [빌드 소스 `68fde2914`](https://github.com/TUNAISGOD/openpilot/commit/68fde29149abbcb3bbad650fe902e96283ad962e) · [직전 배포와 비교](https://github.com/TUNAISGOD/openpilot/compare/1f5eeef899a84378ef7d3ba2dba741a766f15747...dfb69066b5b18a3cd5a111849a827ff62c388ab6)
+
+### 직전 두 배포
+
+- [12월 26일 · 급커브 목표속도와 우회전 포켓 인식](https://github.com/TUNAISGOD/openpilot/releases/tag/tuna-c4-4327b0b0e110f554b13383fbbba9183751768e1a)에서 주행 보조 조건을 조정했습니다. 이번 배포는 그 조건을 유지합니다.
+- [12월 25일 · 아이폰 핫스팟을 통한 Git과 패키지 다운로드](https://github.com/TUNAISGOD/openpilot/releases/tag/tuna-c4-e62994fe488af9e16e8a0930d5034ac6c1d48258)를 적용하고 재부팅한 버전부터 수동 업데이트에도 프록시를 쓸 수 있습니다.
+
+### 12월 25일의 앞선 변경
 
 **12월 25일 · 동적 추종거리 표시와 투싼 램프 감속 조건 개선**
 
@@ -232,6 +247,8 @@ Scarab과 Springbok은 NOO를 지원하지 않습니다. LS2는 지도 입력을
 | 계기판의 주변 차량과 주황색 차선 표시가 궁금해요 | [CCNC 계기판과 차로변경](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Driving) |
 | Springbok이 목록에서 선택되지 않아요 | [Jetson의 엔진 준비와 주차 조건](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Jetson) |
 | 콤마4 단독으로 Scarab을 쓰고 싶어요 | [내부 모델 선택과 본체 표시](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Display) |
+| 속도 아래에 색이 있는 글자가 떠요 | [주행 모드 네 가지와 배지가 사라지는 조건](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Display#현재-속도-아래의-주행-모드) |
+| 아이폰 핫스팟에서 지도가 늦거나 전송이 멈춰요 | [지도와 안내](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Map#지도와-안내가-따로-보일-때) · [로그 전송](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Logs#아이폰-핫스팟에서-로그-전송) |
 | 속도 위의 Carrot이 회색이거나 초록색이에요 | [Carrot 색상의 의미](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Display#parallax-자동-전환) · [모드 3 설정과 LFA 조작](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Jetson#당근크루즈모드와-lfa) |
 | T6w5를 골랐는데 콤마에 V8이 떠요 | [선택한 모델과 실행 중인 모델](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Jetson) |
 | NOO 배지 색이 바뀌거나 사라져요 | [NOO 배지의 의미](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Jetson) |

@@ -113,6 +113,10 @@ B는 안내와 지도 도로를 대조하는 상태입니다. 순정 내비가 �
 
 ## 5. 지도가 안 보일 때 확인 순서
 
+일반 Wi-Fi나 등록된 아이폰 핫스팟을 쓰고 있다면 [콤마4가 지도와 안내를 따로 받는 조건](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Map#지도와-안내가-따로-보일-때)도 확인하세요. 이번 변경은 타일과 길찾기 통신에 적용합니다. 이 페이지의 지도 배치와 색상은 그대로입니다.
+
+[설치본 `dfb69066b`](https://github.com/TUNAISGOD/openpilot/commit/dfb69066b5b18a3cd5a111849a827ff62c388ab6) · [한국어 릴리스 노트](https://github.com/TUNAISGOD/openpilot/releases/tag/tuna-c4-68fde29149abbcb3bbad650fe902e96283ad962e)
+
 핫스팟이 끊겼다가 돌아오면 이전에 저장된 지도 조각부터 사용합니다. 요청이 실패하면 2초, 4초, 8초, 16초, 이후 최대 30초 간격으로 다시 시도합니다. 이전 버전이 저장한 0바이트 Mapbox 타일은 연결할 수 있을 때 다시 확인합니다. 서버에도 해당 도로가 없다면 빈 배경이 유지될 수 있습니다.
 
 `CHECKING ROUTE`가 오래 지속되면 [진단 기록 읽기](https://github.com/TUNAISGOD/openpilot/wiki/TUNA-RUST-Logs)에서 `mapsdTurn`의 보류 사유를 확인하세요. `tile_coverage`는 지도 범위 부족, `competing_junction`은 비슷한 분기가 여럿인 경우입니다. `confirmed`는 확인 성공, `cleared`는 확인 전 안내 해제입니다.
